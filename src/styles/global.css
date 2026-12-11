@@ -59,7 +59,7 @@ main { padding: 2.5rem 0 4rem; }
 .card p { margin: 0; color: var(--muted); font-size: .95rem; }
 .kicker { font-family: var(--mono); font-size: .78rem; color: var(--muted); text-transform: uppercase; letter-spacing: .06em; }
 .badge { display: inline-block; font-family: var(--mono); font-size: .75rem; padding: .1rem .5rem; border-radius: 99px; background: var(--panel-2); border: 1px solid var(--line); color: var(--text); }
-.badge.builder { border-color: #5a4a10; color: var(--accent); }
+.badge.has-builder { border-color: #5a4a10; color: var(--accent); }
 
 /* post list */
 .posts { list-style: none; padding: 0; margin: 0; }
