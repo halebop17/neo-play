@@ -1,0 +1,21 @@
+---
+import Base from '../layouts/Base.astro';
+import { SITE } from '../site';
+---
+<Base title="About">
+  <h1>About</h1>
+  <div class="prose">
+    <p>{SITE.tagline}</p>
+    <h2>How the ROM builders work</h2>
+    <p>
+      None of the original games' code, graphics or sound is hosted on this site. Each game page has a builder:
+      you give it your own copy of the original (a MAME romset or a disk image), the page checks it by checksum,
+      and then converts it into the Neo Geo version on your own computer. Nothing is uploaded.
+    </p>
+    <h2>Legal</h2>
+    <p>
+      These are unofficial, non-commercial fan projects. They are not endorsed by the owners of the original games or by SNK.
+      All trademarks and copyrights of the original games belong to their owners. No BIOS files are included.
+    </p>
+  </div>
+</Base>

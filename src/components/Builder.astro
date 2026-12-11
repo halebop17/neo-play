@@ -1,0 +1,117 @@
+---
+import { recipes } from '../builders';
+interface Props { id: string; }
+const { id } = Astro.props;
+const recipe = await recipes[id]();
+---
+<div class="builder" data-builder={id}>
+  <p style="margin-top:0">You need: <strong>{recipe.input.label}</strong></p>
+  <label class="drop">
+    <input type="file" multiple accept={recipe.input.accept} />
+    <div><strong>Choose your file</strong> or drop it here</div>
+    {recipe.input.hint && <div class="need">{recipe.input.hint}</div>}
+  </label>
+  <ul class="checks">
+    {recipe.input.files.map((f) => <li data-file={f.name}>{f.name}</li>)}
+  </ul>
+  <div class="row">
+    <button type="button" disabled>{recipe.ready ? `Build (v${recipe.version})` : 'Build (coming soon)'}</button>
+    <span class="status muted"></span>
+  </div>
+  <progress value="0" max="1" hidden></progress>
+  <div class="log" hidden></div>
+  <div class="outputs"></div>
+  <p class="notice">
+    Everything happens in your browser: your files are not uploaded anywhere.
+    This page contains none of the original game's code, graphics or sound; they are taken from your copy.
+  </p>
+  <details class="muted" style="font-size:.9rem">
+    <summary>What the build makes</summary>
+    <ul>{recipe.produces.map((p) => <li>{p}</li>)}</ul>
+  </details>
+</div>
+
+<script>
+  import { recipes } from '../builders';
+  import { expand, match, packZip } from '../builders/core/collect';
+
+  for (const root of document.querySelectorAll<HTMLElement>('.builder[data-builder]')) {
+    const id = root.dataset.builder!;
+    const input = root.querySelector<HTMLInputElement>('input[type=file]')!;
+    const drop = root.querySelector<HTMLElement>('.drop')!;
+    const button = root.querySelector<HTMLButtonElement>('button')!;
+    const status = root.querySelector<HTMLElement>('.status')!;
+    const bar = root.querySelector<HTMLProgressElement>('progress')!;
+    const log = root.querySelector<HTMLElement>('.log')!;
+    const outputs = root.querySelector<HTMLElement>('.outputs')!;
+    let found: Map<string, Uint8Array> | null = null;
+
+    const recipePromise = recipes[id]();
+
+    async function take(files: File[]) {
+      if (!files.length) return;
+      const recipe = await recipePromise;
+      status.textContent = 'Checking files…';
+      status.className = 'status muted';
+      outputs.replaceChildren();
+      const result = await match(recipe.input, await expand(files));
+      for (const li of root.querySelectorAll<HTMLElement>('.checks li')) {
+        const ok = result.found.has(li.dataset.file!);
+        li.className = ok ? 'ok' : 'bad';
+        li.title = ok ? `found: ${result.sources.get(li.dataset.file!)}` : 'not found';
+      }
+      if (result.missing.length) {
+        found = null;
+        status.textContent = `${result.missing.length} file(s) missing or a different version.`;
+        status.className = 'status err';
+      } else {
+        found = result.found;
+        status.textContent = recipe.ready ? 'All files found. Ready to build.' : 'All files found. Your copy is the right version; the build step is coming soon.';
+      }
+      button.disabled = !found || !recipe.ready;
+    }
+
+    input.addEventListener('change', () => take([...(input.files ?? [])]));
+    drop.addEventListener('dragover', (e) => { e.preventDefault(); drop.classList.add('over'); });
+    drop.addEventListener('dragleave', () => drop.classList.remove('over'));
+    drop.addEventListener('drop', (e) => {
+      e.preventDefault();
+      drop.classList.remove('over');
+      take([...(e.dataTransfer?.files ?? [])]);
+    });
+
+    button.addEventListener('click', async () => {
+      if (!found) return;
+      const recipe = await recipePromise;
+      button.disabled = true;
+      bar.hidden = false;
+      log.hidden = false;
+      log.textContent = '';
+      outputs.replaceChildren();
+      try {
+        const files = await recipe.build(found, {
+          progress(f, msg) { bar.value = f; if (msg) status.textContent = msg; },
+          log(msg) { log.textContent += msg + '\n'; log.scrollTop = log.scrollHeight; },
+        });
+        // Each output whose name ends in .zip is offered as its own download; the rest are bundled.
+        const singles = files.filter((f) => f.name.endsWith('.zip'));
+        const loose = files.filter((f) => !f.name.endsWith('.zip'));
+        if (loose.length) singles.push({ name: `${id}-${recipe.version}.zip`, data: packZip(loose) });
+        for (const f of singles) {
+          const a = document.createElement('a');
+          a.href = URL.createObjectURL(new Blob([f.data as BlobPart]));
+          a.download = f.name;
+          a.textContent = `⬇ ${f.name}`;
+          outputs.append(a);
+        }
+        status.textContent = 'Done.';
+        bar.value = 1;
+      } catch (err) {
+        status.textContent = (err as Error).message;
+        status.className = 'status err';
+      } finally {
+        button.disabled = false;
+      }
+    });
+  }
+</script>

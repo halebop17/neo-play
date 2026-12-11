@@ -1,0 +1,28 @@
+---
+import { getEntry, render } from 'astro:content';
+import Base from '../../layouts/Base.astro';
+import GameCard from '../../components/GameCard.astro';
+import { allPosts } from '../../lib';
+import { url } from '../../site';
+
+export async function getStaticPaths() {
+  return (await allPosts()).map((post) => ({ params: { slug: post.id }, props: { post } }));
+}
+const { post } = Astro.props;
+const game = post.data.game ? await getEntry(post.data.game) : undefined;
+const { Content } = await render(post);
+const date = post.data.date.toLocaleDateString('en-GB', { day: 'numeric', month: 'long', year: 'numeric' });
+---
+<Base title={post.data.title} description={post.data.summary}>
+  {game && <div class="kicker"><a href={url(`games/${game.id}/`)}>{game.data.title}</a></div>}
+  <h1>{post.data.title}</h1>
+  <p class="muted">{date}</p>
+  <article class="prose"><Content /></article>
+  {game && (
+    <>
+      <p class="notice">Questions and test reports go in the comments on the <a href={url(`games/${game.id}/#build`)}>game page</a>.</p>
+      <div style="max-width:320px;margin-top:1.5rem"><GameCard game={game} /></div>
+    </>
+  )}
+  <a class="back" href={url('devlog/')}>← All posts</a>
+</Base>

@@ -1,0 +1,22 @@
+---
+import type { CollectionEntry } from 'astro:content';
+import { url } from '../site';
+interface Props { game: CollectionEntry<'games'>; }
+const { game } = Astro.props;
+const d = game.data;
+const href = url(`games/${game.id}/`);
+---
+<article class="card">
+  <a class="thumb" href={href}>
+    {d.cover ? <img src={url(d.cover)} alt="" loading="lazy" /> : <span class="ph">{d.title}</span>}
+  </a>
+  <div class="body">
+    <div class="kicker">{d.platform}</div>
+    <h3><a href={href}>{d.title}</a></h3>
+    <p>{d.blurb}</p>
+    <p style="margin-top:.6rem">
+      <span class="badge">{d.status}</span>
+      {d.builder && <span class="badge builder">ROM builder</span>}
+    </p>
+  </div>
+</article>

@@ -1,0 +1,12 @@
+---
+import Base from '../../layouts/Base.astro';
+import PostList from '../../components/PostList.astro';
+import { allPosts } from '../../lib';
+import { url } from '../../site';
+const posts = await allPosts();
+---
+<Base title="Devlog">
+  <h1>Devlog</h1>
+  <p class="lede">Progress notes from every project. Also as an <a href={url('rss.xml')}>RSS feed</a>.</p>
+  <PostList posts={posts} />
+</Base>

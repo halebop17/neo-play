@@ -1,0 +1,42 @@
+---
+import '../styles/global.css';
+import { SITE, url } from '../site';
+
+interface Props { title?: string; description?: string; }
+const { title, description = SITE.tagline } = Astro.props;
+const fullTitle = title ? `${title} · ${SITE.name}` : SITE.name;
+const path = Astro.url.pathname;
+const nav = [
+  { href: url('games/'), label: 'Games' },
+  { href: url('devlog/'), label: 'Devlog' },
+  { href: url('about/'), label: 'About' },
+];
+---
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{fullTitle}</title>
+    <meta name="description" content={description} />
+    <link rel="icon" href={url('favicon.svg')} type="image/svg+xml" />
+    <link rel="alternate" type="application/rss+xml" title={`${SITE.name} devlog`} href={url('rss.xml')} />
+  </head>
+  <body>
+    <header class="site-header">
+      <div class="wrap">
+        <a class="logo" href={url()}>neo<span>-</span>play</a>
+        <nav>
+          {nav.map((n) => <a href={n.href} aria-current={path.startsWith(n.href) ? 'page' : undefined}>{n.label}</a>)}
+        </nav>
+      </div>
+    </header>
+    <main><div class="wrap"><slot /></div></main>
+    <footer class="site-footer">
+      <div class="wrap">
+        <span>© {new Date().getFullYear()} {SITE.author}. Unofficial fan projects; all original games belong to their owners.</span>
+        <span><a href={url('rss.xml')}>RSS</a> · <a href={SITE.itch}>itch.io</a> · <a href={SITE.github}>GitHub</a></span>
+      </div>
+    </footer>
+  </body>
+</html>

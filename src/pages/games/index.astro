@@ -1,0 +1,11 @@
+---
+import Base from '../../layouts/Base.astro';
+import GameCard from '../../components/GameCard.astro';
+import { allGames } from '../../lib';
+const games = await allGames();
+---
+<Base title="Games">
+  <h1>Games</h1>
+  <p class="lede">Each page has a ROM builder: bring your own copy of the original, and the page makes the Neo Geo version from it.</p>
+  <div class="cards">{games.map((g) => <GameCard game={g} />)}</div>
+</Base>

@@ -1,0 +1,55 @@
+---
+import { render } from 'astro:content';
+import Base from '../../layouts/Base.astro';
+import Builder from '../../components/Builder.astro';
+import Comments from '../../components/Comments.astro';
+import PostList from '../../components/PostList.astro';
+import { allGames, allPosts } from '../../lib';
+import { url } from '../../site';
+
+export async function getStaticPaths() {
+  return (await allGames()).map((game) => ({ params: { slug: game.id }, props: { game } }));
+}
+const { game } = Astro.props;
+const d = game.data;
+const { Content } = await render(game);
+const posts = (await allPosts()).filter((p) => p.data.game?.id === game.id);
+---
+<Base title={d.title} description={d.blurb}>
+  <div class="kicker">{d.platform}</div>
+  <h1>{d.title}</h1>
+  <p class="lede" style="margin-bottom:0">{d.blurb}</p>
+  <dl class="meta">
+    <dt>Ported from</dt><dd>{d.source}</dd>
+    <dt>Genre</dt><dd>{d.genre}</dd>
+    <dt>Status</dt><dd>{d.status}</dd>
+    {d.itch && <><dt>Also on</dt><dd><a href={d.itch}>itch.io</a></dd></>}
+  </dl>
+  {d.cover && <img src={url(d.cover)} alt={`${d.title} screenshot`} style="border-radius:8px;image-rendering:pixelated" />}
+
+  <div class="prose"><Content /></div>
+
+  {d.screenshots.length > 0 && (
+    <>
+      <h2>Screenshots</h2>
+      <div class="shots">{d.screenshots.map((s) => <img src={url(s)} alt="" loading="lazy" />)}</div>
+    </>
+  )}
+
+  {d.builder && (
+    <>
+      <h2 id="build">Build the game</h2>
+      <Builder id={d.builder} />
+    </>
+  )}
+
+  <h2>Development log</h2>
+  {posts.length ? <PostList posts={posts} /> : <p class="muted">No posts yet.</p>}
+
+  <h2>Comments and test reports</h2>
+  <p class="muted">A free GitHub account is needed to comment. Tell us your hardware, BIOS and what happened.</p>
+  <Comments term={`game:${game.id}`} />
+
+  {d.tags.length > 0 && <div class="tags">{d.tags.map((t) => <span class="badge">#{t}</span>)}</div>}
+  <a class="back" href={url('games/')}>← All games</a>
+</Base>
