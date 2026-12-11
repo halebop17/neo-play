@@ -3,7 +3,7 @@ export const SITE = {
   name: 'neo-play',
   tagline: 'Neo Geo recompilations and ports, with a builder that makes the ROM from your own copy of the original.',
   author: 'halebop',
-  itch: 'https://halebop.itch.io',   // TODO: your itch profile URL
+  itch: 'https://halebop17.itch.io',
   github: 'https://github.com/halebop17/neo-play',
 };
 
