@@ -1,0 +1,8 @@
+fzrec.js / fzrec.wasm: MAME 0.289 (https://www.mamedev.org), compiled to WebAssembly with only the Sega System 16A driver.
+MAME is free software, licensed under the GNU General Public License, version 2 or later.
+
+Source: MAME's tag mame0289 (https://github.com/mamedev/mame/tree/mame0289), with the patch and build script in
+https://github.com/halebop17/neo-play/tree/main/tools/mame-wasm (mame0289-batch.patch, build.sh).
+
+record-worker.js runs it in a Web Worker. fz_sndcap.lua (the recording script) is from the Fantasy Zone port.
+No ROM data is in this folder: the builder records from the player's own romset, in the player's browser.
