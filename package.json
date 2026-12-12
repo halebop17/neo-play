@@ -6,7 +6,8 @@
   "scripts": {
     "dev": "astro dev",
     "build": "astro build",
-    "preview": "astro preview"
+    "preview": "astro preview",
+    "leak-check": "node tools/leak-check.mjs --pair epr-7385a.43,epr-7382a.26 --pair epr-7386a.42,epr-7383a.25 --pair epr-7387.41,epr-7384.24 dist"
   },
   "dependencies": {
     "@astrojs/rss": "^4.0.20",

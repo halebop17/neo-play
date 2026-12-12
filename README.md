@@ -40,3 +40,11 @@ Rule: the site may only contain my own bytes (code, tables, recipes). Everything
 (code, graphics, sound) must be read from the player's files at build time.
 
 **Never commit original game files** (put local test copies in `test-roms/`, which is ignored).
+
+Before deploying a change to builder data (`public/data/`, `public/mame/`), check the built site for ROM data:
+
+    npm run build
+    npm run leak-check -- --roms <your fantzone.zip>
+
+It scans every file in `dist/` for 16-byte runs from the ROMs (also byte-swapped, and the 68000 program's even/odd
+chips interleaved) and exits with code 1 if it finds any.

@@ -45,3 +45,52 @@ export async function runPool<J extends object, R>(opts: {
   }
   return results;
 }
+
+/** A pool that takes jobs while it runs (run() returns that job's result); workers start when needed. close() ends them. */
+export function createPool<J extends object, R>(opts: { workers: number; spawn: () => Worker }): { run(job: J, transfer?: Transferable[]): Promise<R>; close(): void } {
+  type Task = { job: J; transfer: Transferable[]; resolve: (r: R) => void; reject: (e: Error) => void };
+  const queue: Task[] = [];
+  const idle: Worker[] = [], all: Worker[] = [];
+  const busy = new Map<Worker, Task>();
+  let closed = false;
+  const pump = () => {
+    while (queue.length && !closed) {
+      let w = idle.pop();
+      if (!w) {
+        if (all.length >= opts.workers) return;
+        w = opts.spawn();
+        all.push(w);
+        const me = w;
+        w.onmessage = ({ data }) => {
+          const t = busy.get(me)!;
+          busy.delete(me);
+          idle.push(me);
+          if (data.error) t.reject(new Error(data.error));
+          else t.resolve(data as R);
+          pump();
+        };
+        w.onerror = (e) => {
+          const t = busy.get(me);
+          busy.delete(me);
+          t?.reject(new Error(e.message || 'a worker failed'));
+          for (const q of queue.splice(0)) q.reject(new Error(e.message || 'a worker failed'));
+        };
+      }
+      const t = queue.shift()!;
+      busy.set(w, t);
+      w.postMessage({ id: 0, ...t.job }, t.transfer);
+    }
+  };
+  return {
+    run(job, transfer = []) {
+      if (closed) return Promise.reject(new Error('pool closed'));
+      return new Promise<R>((resolve, reject) => { queue.push({ job, transfer, resolve, reject }); pump(); });
+    },
+    close() {
+      closed = true;
+      for (const w of all) w.terminate();
+      for (const t of [...queue.splice(0), ...busy.values()]) t.reject(new Error('pool closed'));
+      busy.clear();
+    },
+  };
+}

@@ -1,4 +1,20 @@
+import { sha1 } from '../core/checksum';
 import type { Recipe } from '../core/types';
+
+// The release's cartridge files these steps must give (the V-ROM may differ by a last bit: see sound.ts)
+const RELEASE = {
+  c1: 'f9e151fac1c6c525d2cc24ddcf63b4457cec8903',
+  c2: '2bf699e1bff39adaa582bb66cb83c067f73358f6',
+  s1: '2e778082974d1100da53420bfe8b70ea6c177c40',
+  m1: 'a58a023636449c0500c8230fdba30136276b0665',
+};
+
+/** the builder's data files (numbers only, and the port's own M1): public/data/fantasy-zone */
+async function data(name: string): Promise<Uint8Array> {
+  const r = await fetch(`${import.meta.env.BASE_URL}data/fantasy-zone/${name}`);
+  if (!r.ok) throw new Error(`could not load ${name}: ${r.status}`);
+  return new Uint8Array(await r.arrayBuffer());
+}
 
 // MAME set "fantzone" (Fantasy Zone, Rev A). Checksums from the set the port was made from.
 const rom = (name: string, crc: string) => ({ name, crc, size: 0x8000 });
@@ -28,12 +44,43 @@ const recipe: Recipe = {
   produces: [
     'FantasyZone_MAME: fzneo.zip + software list (MAME, BackBit)',
     'FantasyZone_NeoSD: fantasyzone.neo (NeoSD, MiSTer)',
-    'FantasyZone_Darksoft: games/fantzone folder',
-    'FantasyZone_NeoGeoCD: CUE/BIN + CD audio',
+    'FantasyZone_Darksoft: games/fantzone folder (untested)',
+    'Neo Geo CD: later',
   ],
-  ready: false,
-  async build() {
-    throw new Error('The Fantasy Zone build step is not online yet.');
+  uses: [
+    { name: 'MAME 0.289', license: 'GPL-2.0-or-later', what: 'records the arcade sound board', source: 'mame/SOURCE.txt' },
+    { name: 'ngdevkit adpcmtool', license: 'LGPL-3.0-or-later', what: 'ADPCM encoders, ported to JavaScript', source: 'https://github.com/dciabrin/ngdevkit' },
+    { name: 'fflate', license: 'MIT', what: 'zip files', source: 'https://github.com/101arrowz/fflate' },
+  ],
+  ready: true,
+  async build(files, ctx) {
+    ctx.progress(0, 'Loading the build data…');
+    const [{ buildP1 }, { buildGfx }, { makeVrom }, { packageRelease }] = await Promise.all([
+      import('./prom'), import('./gfx'), import('./sound-browser'), import('./package'),
+    ]);
+    const [patch, plan, m1] = await Promise.all([data('p1-patch.bin'), data('gfx-plan.bin'), data('fz-m1.m1')]);
+    const check = async (name: keyof typeof RELEASE, b: Uint8Array) => {
+      if ((await sha1(b)) !== RELEASE[name]) throw new Error(`${name.toUpperCase()} came out different from the release: please report this`);
+    };
+
+    ctx.progress(0.01, 'Program…');
+    const p1 = await buildP1(files, patch);
+    ctx.log('Program (P1): identical to the release.');
+    ctx.progress(0.02, 'Graphics…');
+    const g = buildGfx(files, plan);
+    for (const k of ['c1', 'c2', 's1'] as const) await check(k, g[k]);
+    await check('m1', m1);
+    ctx.log('Graphics (C1, C2, S1) and sound driver (M1): identical to the release.');
+
+    const sound = await makeVrom(files, ctx, 0.04, 0.92);
+
+    ctx.progress(0.93, 'Packing the zips…');
+    const status = `STATUS: ${recipe.version}, built in your browser by the Neo Play ROM builder from your fantzone romset\n`
+      + `  * The game is identical to the ${recipe.version} release${sound.identical ? ', sound included' : '; the sound differs from it by a last bit in a few places (inaudible)'}.\n`
+      + '  * Reports are welcome (hardware, BIOS, what happened, a phone video).\n';
+    const out = await packageRelease({ p1, s1: g.s1, m1, v1: sound.vrom, c1: g.c1, c2: g.c2 }, recipe.version, status);
+    ctx.log(`Done: ${out.map((o) => `${o.name} (${(o.data.length / 1048576).toFixed(1)} MB)`).join(', ')}.`);
+    return out;
   },
 };
 

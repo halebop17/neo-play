@@ -3,6 +3,7 @@ import { recipes } from '../builders';
 interface Props { id: string; }
 const { id } = Astro.props;
 const recipe = await recipes[id]();
+const href = (src: string) => (/^https?:/.test(src) ? src : import.meta.env.BASE_URL + src);
 ---
 <div class="builder" data-builder={id}>
   <p style="margin-top:0">You need: <strong>{recipe.input.label}</strong></p>
@@ -29,6 +30,14 @@ const recipe = await recipes[id]();
     <summary>What the build makes</summary>
     <ul>{recipe.produces.map((p) => <li>{p}</li>)}</ul>
   </details>
+  {recipe.uses?.length ? (
+    <p class="muted" style="font-size:.9rem">
+      Built with free software:{' '}
+      {recipe.uses.map((u, i) => (
+        <>{i > 0 && '; '}<a href={href(u.source)}>{u.name}</a> ({u.license}, {u.what})</>
+      ))}.
+    </p>
+  ) : null}
 </div>
 
 <script>
@@ -47,6 +56,7 @@ const recipe = await recipes[id]();
     let found: Map<string, Uint8Array> | null = null;
     let checkId = 0; // only the newest file check may update the page
     let urls: string[] = [];
+    let building = false;
 
     const setStatus = (text: string, error = false) => {
       status.textContent = text;
@@ -62,6 +72,10 @@ const recipe = await recipes[id]();
 
     async function take(files: File[]) {
       if (!files.length) return;
+      if (building) {
+        setStatus('Please wait for the build to finish before choosing other files.', true);
+        return;
+      }
       const check = ++checkId;
       found = null;
       button.disabled = true;
@@ -101,8 +115,8 @@ const recipe = await recipes[id]();
     });
 
     button.addEventListener('click', async () => {
-      if (!found) return;
-      const recipe = await recipePromise;
+      if (!found || building) return;
+      building = true;
       button.disabled = true;
       bar.hidden = false;
       bar.value = 0;
@@ -111,6 +125,7 @@ const recipe = await recipes[id]();
       setStatus('Building…');
       clearOutputs();
       try {
+        const recipe = await recipePromise;
         const files = await recipe.build(found, {
           progress(f, msg) { bar.value = f; if (msg) setStatus(msg); },
           log(msg) { log.textContent += msg + '\n'; log.scrollTop = log.scrollHeight; },
@@ -132,6 +147,7 @@ const recipe = await recipes[id]();
       } catch (err) {
         setStatus((err as Error).message, true);
       } finally {
+        building = false;
         button.disabled = !found;
       }
     });

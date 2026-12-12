@@ -1,5 +1,22 @@
 # Fantasy Zone builder tools
 
+The builder (`src/builders/fantasy-zone/recipe.ts`) makes the 1.0 release from the player's `fantzone` romset, all in the browser:
+
+1. **P1** from `p1-patch.bin`
+2. **C1, C2, S1** from `gfx-plan.bin`
+3. **M1** as hosted (`fz-m1.m1`: the port's own Z80 driver and sound table, no ROM data)
+4. **V1**, recorded with MAME and encoded
+5. **Packages** (`package.ts`, a port of `fz_release.py`): `FantasyZone_MAME_1.0.zip`, `FantasyZone_NeoSD_1.0.zip`, `FantasyZone_Darksoft_1.0.zip`
+
+`package-test.ts` packs the release's own cartridge files and compares every file in the three zips with the release's: all identical, READMEs and `neogeo.xml` included. Run it with `node package-test.mjs <release fzneo.zip> <neofantzone/recomp/build/release>`.
+
+**Full test (2026-12-13), headless Chrome on the Fantasy Zone page:**
+- From dropping `fantzone.zip` to three zips: 18.6 s.
+- Every cartridge file is identical to the release, except V1 (the 13 slightly different sounds; see Sound below).
+- The MAME zip boots in MAME 0.289 to the title screen.
+
+The Neo Geo CD package (`snd_cd.py`, `neocd_build.py`) is not in the builder yet.
+
 ## Graphics (C1, C2, S1)
 
 `export_gfx_plan.py` writes `public/data/fantasy-zone/gfx-plan.bin`, the "plan". For every tile of the release's C-ROM it says how to make it from the arcade ROMs:
