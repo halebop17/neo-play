@@ -43,7 +43,11 @@ export async function makeVrom(files: Map<string, Uint8Array>, ctx: BuildContext
   // 2. encode each cut
   bar(RECORD_SHARE, 'Encoding the sound…');
   const parts = await runPool<{ index: number; wav: Uint8Array }, { bytes: Uint8Array }>({
-    jobs: SOUND.cuts.map((c, index) => ({ index, wav: wavs.get(c.cmd)! })),
+    jobs: SOUND.cuts.map((c, index) => {
+      const wav = wavs.get(c.cmd);
+      if (!wav) throw new Error(`no recording for sound command ${c.cmd}`);
+      return { index, wav };
+    }),
     workers: threads(8),
     spawn: () => new Worker(new URL('./encode.worker.ts', import.meta.url), { type: 'module' }),
     onResult: (_i, _r, done) => bar(RECORD_SHARE + (1 - RECORD_SHARE) * (done / SOUND.cuts.length), `Encoding the sound… ${done} of ${SOUND.cuts.length}`),

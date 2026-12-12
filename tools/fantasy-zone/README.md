@@ -10,6 +10,17 @@ The plan holds numbers only, no pixels (439 KB). Before writing it, the exporter
 
 `gfx-test.ts` runs the JS port (`src/builders/fantasy-zone/gfx.ts`): `node gfx-test.mjs fantzone.zip gfx-plan.bin`. Result (2026-12-12): C1, C2 and S1 are **identical to the 1.0 release**, in 54 ms.
 
+## Program (P1)
+
+`export_p1_patch.py` writes `public/data/fantasy-zone/p1-patch.bin`, a patch that makes the release's P1 from the arcade ROMs. The P1 is the arcade program, relocated, plus the port's own glue code and tables. The patch:
+- copies every stretch of 6 or more bytes the ROMs hold (277 KB)
+- fills runs of one byte (271 KB)
+- carries the rest as literals: the port's own code, colour table, hashes and layouts (500 KB)
+
+Before writing, the exporter applies the patch and checks it gives the release's P1 byte for byte. It also checks that no literal run holds 6 or more bytes in a row from the ROMs. The file is 335 KB, deflated. Run it after a new release build: `python3 export_p1_patch.py <folder with the recipe ROMs> <fz-p1.p1 from the release's fzneo.zip> ../../public/data/fantasy-zone/p1-patch.bin`
+
+`p1-test.ts` runs the JS port (`src/builders/fantasy-zone/prom.ts`): `node p1-test.mjs fantzone.zip p1-patch.bin`. Result (2026-12-13): `fz-p1.p1` is **identical to the 1.0 release**, in 16 ms. A 16-byte scan of the patch, both as stored and decompressed, finds nothing from the ROMs.
+
 ## Sound (V-ROM)
 
 The builder's sound step makes the Neo Geo V-ROM in the browser. It records every sound command from the player's own `fantzone` romset with MAME, compiled to WebAssembly ([../mame-wasm](../mame-wasm)). Then it resamples and ADPCM-encodes the recordings as `neofantzone/recomp/tools/snd_build.py` does.

@@ -61,7 +61,8 @@ export function readWav(data: Uint8Array, rate = SOUND.sr): Float64Array {
 function cutSamples(c: Cut, x: Float64Array): Float64Array {
   if (c.to > x.length) throw new Error(`${c.cmd}: the recording is too short (${x.length} samples, need ${c.to})`);
   const a = x.slice(c.from, c.to);
-  if (c.xfade) {                                          // noise loop: the tail crossfades into what comes before the start
+  if (c.xfade) {
+    if (c.from < c.xfade || c.xfade < 2) throw new Error(`${c.cmd}: bad crossfade in the cut list`);                                          // noise loop: the tail crossfades into what comes before the start
     const xf = c.xfade, step = 1 / (xf - 1);
     for (let i = 0; i < xf; i++) {
       const r = i === xf - 1 ? 1 : i * step;               // numpy linspace(0, 1, xf)

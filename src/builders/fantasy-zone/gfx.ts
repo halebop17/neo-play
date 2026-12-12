@@ -121,6 +121,7 @@ export function buildGfx(files: Map<string, Uint8Array>, plan: Uint8Array, progr
     if (u8() === 0) defs.push({ kind: 0, bank: u8(), addr: u16(), pitch: i16(), lines: u16() });
     else {
       const n = u16(), lines: [number, number, number, number][] = [];
+      if (!n) throw new Error(`graphics plan: logo image ${i} has no lines`);
       for (let k = 0; k < n; k++) lines.push([u16(), u8(), u16(), i16()]);
       defs.push({ kind: 1, lines });
     }
@@ -130,6 +131,7 @@ export function buildGfx(files: Map<string, Uint8Array>, plan: Uint8Array, progr
     let img = cache.get(i);
     if (img) return img;
     const d = defs[i];
+    if (!d) throw new Error(`graphics plan: no image ${i}`);
     if (d.kind === 0) {
       img = spriteImage(a, d.bank & 0x7f, d.addr, d.pitch, d.lines);
       if (d.bank & 0x80) {                                // shadow: a 50 % dither of the shape, index 1

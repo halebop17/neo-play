@@ -16,11 +16,15 @@ function init({ js, wasm }) {
 async function record({ set, zip, lua, env }) {
   const module = await compiled;
   const log = [];
-  const M = await MameModule({
+  // emscripten waits for done() forever: a failed instantiation (out of memory, often on phones) must fail the job instead
+  let failed;
+  const failure = new Promise((_, reject) => { failed = reject; });
+  const M = await Promise.race([failure, MameModule({
     print: (t) => log.push(t),
     printErr: (t) => log.push(t),
     instantiateWasm(imports, done) {
-      WebAssembly.instantiate(module, imports).then((inst) => done(inst, module));
+      WebAssembly.instantiate(module, imports).then((inst) => done(inst, module),
+        (e) => failed(new Error(`could not start MAME (${e?.message ?? e}); the browser may be out of memory`)));
       return {};
     },
     preRun: [(m) => {
@@ -29,7 +33,7 @@ async function record({ set, zip, lua, env }) {
       m.FS.writeFile(`/roms/${set}.zip`, zip);
       m.FS.writeFile('/rec.lua', lua);
     }],
-  });
+  })]);
   try {
     M.callMain([set, '-noreadconfig', '-rompath', '/roms', '-video', 'none', '-sound', 'none', '-nothrottle', '-skip_gameinfo',
       '-keyboardprovider', 'none', '-mouseprovider', 'none', '-joystickprovider', 'none', '-lightgunprovider', 'none',
