@@ -15,7 +15,7 @@ const recipe = await recipes[id]();
     {recipe.input.files.map((f) => <li data-file={f.name}>{f.name}</li>)}
   </ul>
   <div class="row">
-    <button type="button" disabled>{recipe.ready ? `Build (v${recipe.version})` : 'Build (coming soon)'}</button>
+    <button type="button" disabled>{recipe.ready ? `Build (${/^\d/.test(recipe.version) ? 'v' : ''}${recipe.version})` : 'Build (coming soon)'}</button>
     <span class="status muted"></span>
   </div>
   <progress value="0" max="1" hidden></progress>
@@ -45,28 +45,48 @@ const recipe = await recipes[id]();
     const log = root.querySelector<HTMLElement>('.log')!;
     const outputs = root.querySelector<HTMLElement>('.outputs')!;
     let found: Map<string, Uint8Array> | null = null;
+    let checkId = 0; // only the newest file check may update the page
+    let urls: string[] = [];
+
+    const setStatus = (text: string, error = false) => {
+      status.textContent = text;
+      status.className = error ? 'status err' : 'status muted';
+    };
+    const clearOutputs = () => {
+      urls.forEach((u) => URL.revokeObjectURL(u));
+      urls = [];
+      outputs.replaceChildren();
+    };
 
     const recipePromise = recipes[id]();
 
     async function take(files: File[]) {
       if (!files.length) return;
-      const recipe = await recipePromise;
-      status.textContent = 'Checking files…';
-      status.className = 'status muted';
-      outputs.replaceChildren();
-      const result = await match(recipe.input, await expand(files));
+      const check = ++checkId;
+      found = null;
+      button.disabled = true;
+      setStatus('Checking files…');
+      clearOutputs();
+      let result;
+      let recipe;
+      try {
+        recipe = await recipePromise;
+        result = await match(recipe.input, await expand(files));
+      } catch (err) {
+        if (check === checkId) setStatus(`Could not read the files: ${(err as Error).message}`, true);
+        return;
+      }
+      if (check !== checkId) return;
       for (const li of root.querySelectorAll<HTMLElement>('.checks li')) {
         const ok = result.found.has(li.dataset.file!);
         li.className = ok ? 'ok' : 'bad';
         li.title = ok ? `found: ${result.sources.get(li.dataset.file!)}` : 'not found';
       }
       if (result.missing.length) {
-        found = null;
-        status.textContent = `${result.missing.length} file(s) missing or a different version.`;
-        status.className = 'status err';
+        setStatus(`${result.missing.length} file(s) missing or a different version.`, true);
       } else {
         found = result.found;
-        status.textContent = recipe.ready ? 'All files found. Ready to build.' : 'All files found. Your copy is the right version; the build step is coming soon.';
+        setStatus(recipe.ready ? 'All files found. Ready to build.' : 'All files found. Your copy is the right version; the build step is coming soon.');
       }
       button.disabled = !found || !recipe.ready;
     }
@@ -85,12 +105,14 @@ const recipe = await recipes[id]();
       const recipe = await recipePromise;
       button.disabled = true;
       bar.hidden = false;
+      bar.value = 0;
       log.hidden = false;
       log.textContent = '';
-      outputs.replaceChildren();
+      setStatus('Building…');
+      clearOutputs();
       try {
         const files = await recipe.build(found, {
-          progress(f, msg) { bar.value = f; if (msg) status.textContent = msg; },
+          progress(f, msg) { bar.value = f; if (msg) setStatus(msg); },
           log(msg) { log.textContent += msg + '\n'; log.scrollTop = log.scrollHeight; },
         });
         // Each output whose name ends in .zip is offered as its own download; the rest are bundled.
@@ -100,17 +122,17 @@ const recipe = await recipes[id]();
         for (const f of singles) {
           const a = document.createElement('a');
           a.href = URL.createObjectURL(new Blob([f.data as BlobPart]));
+          urls.push(a.href);
           a.download = f.name;
           a.textContent = `⬇ ${f.name}`;
           outputs.append(a);
         }
-        status.textContent = 'Done.';
+        setStatus('Done.');
         bar.value = 1;
       } catch (err) {
-        status.textContent = (err as Error).message;
-        status.className = 'status err';
+        setStatus((err as Error).message, true);
       } finally {
-        button.disabled = false;
+        button.disabled = !found;
       }
     });
   }

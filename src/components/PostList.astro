@@ -4,7 +4,7 @@ import { getEntry } from 'astro:content';
 import { url } from '../site';
 interface Props { posts: CollectionEntry<'devlog'>[]; }
 const { posts } = Astro.props;
-const fmt = (d: Date) => d.toLocaleDateString('en-GB', { day: 'numeric', month: 'short', year: 'numeric' });
+const fmt = (d: Date) => d.toLocaleDateString('en-GB', { day: 'numeric', month: 'short', year: 'numeric', timeZone: 'UTC' });
 const rows = await Promise.all(posts.map(async (p) => ({ p, game: p.data.game ? await getEntry(p.data.game) : undefined })));
 ---
 <ul class="posts">

@@ -11,7 +11,7 @@ export async function getStaticPaths() {
 const { post } = Astro.props;
 const game = post.data.game ? await getEntry(post.data.game) : undefined;
 const { Content } = await render(post);
-const date = post.data.date.toLocaleDateString('en-GB', { day: 'numeric', month: 'long', year: 'numeric' });
+const date = post.data.date.toLocaleDateString('en-GB', { day: 'numeric', month: 'long', year: 'numeric', timeZone: 'UTC' });
 ---
 <Base title={post.data.title} description={post.data.summary}>
   {game && <div class="kicker"><a href={url(`games/${game.id}/`)}>{game.data.title}</a></div>}

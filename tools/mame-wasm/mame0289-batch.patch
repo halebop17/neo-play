@@ -1,0 +1,110 @@
+diff --git a/makefile b/makefile
+index fe983b80..0801595c 100644
+--- a/makefile
++++ b/makefile
+@@ -687,6 +687,10 @@ ifdef FORCE_DRC_C_BACKEND
+ PARAMS += --FORCE_DRC_C_BACKEND='$(FORCE_DRC_C_BACKEND)'
+ endif
+ 
++ifdef BATCH
++PARAMS += --BATCH='$(BATCH)'
++endif
++
+ ifdef NOWERROR
+ PARAMS += --NOWERROR='$(NOWERROR)'
+ endif
+diff --git a/scripts/genie.lua b/scripts/genie.lua
+index fa4a5bb6..b84aa355 100644
+--- a/scripts/genie.lua
++++ b/scripts/genie.lua
+@@ -289,6 +289,11 @@ newoption {
+ 	description = "Force DRC C backend.",
+ }
+ 
++newoption {
++	trigger = "BATCH",
++	description = "Emscripten: headless batch build (blocking main loop, MODULARIZE, callMain)",
++}
++
+ newoption {
+ 	trigger = "NOWERROR",
+ 	description = "NOWERROR",
+@@ -1105,6 +1110,25 @@ configuration { "asmjs" }
+ 		"ASIO_HAS_PTHREADS",
+ 		"SOUND_DISABLE_THREADING",
+ 	}
++	if _OPTIONS["BATCH"]=="1" then
++	defines { "MAME_BATCH" }
++	linkoptions {
++		"-Wl,--start-group",
++		"-s USE_SDL=3",
++		"-s USE_SDL_TTF=3",
++		"-s DEFAULT_LIBRARY_FUNCS_TO_INCLUDE=\"['\\$$ERRNO_CODES']\"",
++		"-s MODULARIZE=1",
++		"-s EXPORT_NAME=MameModule",
++		"-s INVOKE_RUN=0",
++		"-s ENVIRONMENT=worker,node",
++		"-s EXPORTED_FUNCTIONS=\"['_main','_malloc']\"",
++		"-s EXPORTED_RUNTIME_METHODS=\"['callMain','FS','ENV']\"",
++		"-s ALLOW_MEMORY_GROWTH=1",
++		"-s ERROR_ON_UNDEFINED_SYMBOLS=0",
++		"-s STACK_SIZE=5MB",
++		"-s EXCEPTION_CATCHING_ALLOWED=\"['_ZN15running_machine17start_all_devicesEv','_ZN8chd_file11open_commonEb','_ZN8chd_file13read_metadataEjjRNSt3__212basic_stringIcNS0_11char_traitsIcEENS0_9allocatorIcEEEE','_ZN8chd_file13read_metadataEjjRNSt3__26vectorIhNS0_9allocatorIhEEEE','_ZNK19netlist_mame_device19base_validity_checkER16validity_checker']\"",
++	}
++	else
+ 	linkoptions {
+ 		"-Wl,--start-group",
+ 		"-s USE_SDL=3",
+@@ -1125,6 +1149,7 @@ configuration { "asmjs" }
+ 		"--embed-file " .. _MAKE.esc(MAME_DIR) .. "artwork/lut-default.png@artwork/lut-default.png",
+ 		"--embed-file " .. _MAKE.esc(MAME_DIR) .. "artwork/slot-mask.png@artwork/slot-mask.png",
+ 	}
++	end
+ 	if _OPTIONS["OPTIMIZE"]~=nil then
+ 		if _OPTIONS["OPTIMIZE"]=="3" then
+ 			-- emcc's link-time -O3 is very slow, max out at -O2 for now
+diff --git a/scripts/src/main.lua b/scripts/src/main.lua
+index 70946f47..544ee302 100644
+--- a/scripts/src/main.lua
++++ b/scripts/src/main.lua
+@@ -84,7 +84,11 @@ end
+ 		targetextension ".exe"
+ 
+ 	configuration { "asmjs" }
+-		targetextension ".html"
++		if _OPTIONS["BATCH"]=="1" then
++			targetextension ".js"
++		else
++			targetextension ".html"
++		end
+ 
+ 	configuration { }
+ 
+diff --git a/src/emu/machine.cpp b/src/emu/machine.cpp
+index 2298119b..031648e4 100644
+--- a/src/emu/machine.cpp
++++ b/src/emu/machine.cpp
+@@ -400,7 +400,7 @@ int running_machine::run(bool quiet)
+ 
+ 		export_http_api();
+ 
+-#if defined(__EMSCRIPTEN__)
++#if defined(__EMSCRIPTEN__) && !defined(MAME_BATCH)
+ 		// break out to our async javascript loop and halt
+ 		emscripten_set_running_machine(this);
+ #endif
+diff --git a/src/osd/sdl3/osdsdl.cpp b/src/osd/sdl3/osdsdl.cpp
+index fc9cf7d3..6a6eebf3 100644
+--- a/src/osd/sdl3/osdsdl.cpp
++++ b/src/osd/sdl3/osdsdl.cpp
+@@ -310,6 +310,10 @@ void sdl_osd_interface::init(running_machine &machine)
+ #if defined(SDLMAME_MACOSX)
+ 	SDL_SetHintWithPriority(SDL_HINT_MAC_BACKGROUND_APP, "0", SDL_HINT_DEFAULT);
+ 	SDL_SetHintWithPriority(SDL_HINT_MOUSE_FOCUS_CLICKTHROUGH, "1", SDL_HINT_DEFAULT);
++#endif
++#if defined(MAME_BATCH)
++	// headless batch build (WebAssembly workers): never touch window/document
++	SDL_SetHint(SDL_HINT_VIDEO_DRIVER, "dummy");
+ #endif
+ 	/* Initialize SDL */
+ 
