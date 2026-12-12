@@ -1,5 +1,17 @@
 # Fantasy Zone builder tools
 
+## Graphics (C1, C2, S1)
+
+`export_gfx_plan.py` writes `public/data/fantasy-zone/gfx-plan.bin`, the "plan". For every tile of the release's C-ROM it says how to make it from the arcade ROMs:
+- a background block: four arcade tile codes, each with a pen → colour-index table
+- a sprite or logo tile: a 16×16 region of a sprite image (sprite ROM offset, pitch, line count; for the logo, its one-line strips), and its flip
+
+The plan holds numbers only, no pixels (439 KB). Before writing it, the exporter rebuilds C1/C2 from the plan and the ROMs and checks they are byte for byte the built ones. Run it after a new release build: `neofantzone/recomp/build/venv/bin/python export_gfx_plan.py ../../../neofantzone/recomp ../../public/data/fantasy-zone/gfx-plan.bin`
+
+`gfx-test.ts` runs the JS port (`src/builders/fantasy-zone/gfx.ts`): `node gfx-test.mjs fantzone.zip gfx-plan.bin`. Result (2026-12-12): C1, C2 and S1 are **identical to the 1.0 release**, in 54 ms.
+
+## Sound (V-ROM)
+
 The builder's sound step makes the Neo Geo V-ROM in the browser. It records every sound command from the player's own `fantzone` romset with MAME, compiled to WebAssembly ([../mame-wasm](../mame-wasm)). Then it resamples and ADPCM-encodes the recordings as `neofantzone/recomp/tools/snd_build.py` does.
 
 | File | What it is |
