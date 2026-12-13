@@ -100,12 +100,18 @@ const href = (src: string) => (/^https?:/.test(src) ? src : import.meta.env.BASE
 
     const recipePromise = recipes[id]();
 
-    async function take(files: File[]) {
-      if (!files.length) return;
+    // every file dropped or chosen on this page: a recipe can need files from several places (e.g. a disk image and a BIOS zip)
+    let dropped: File[] = [];
+    async function take(added: File[]) {
+      if (!added.length) return;
       if (building) {
         setStatus('Please wait for the build to finish before choosing other files.', true);
         return;
       }
+      const key = (f: File) => `${f.name}|${f.size}|${f.lastModified}`;
+      const have = new Set(dropped.map(key));
+      dropped = [...dropped, ...added.filter((f) => !have.has(key(f)))];
+      const files = dropped;
       const check = ++checkId;
       found = null;
       button.disabled = true;

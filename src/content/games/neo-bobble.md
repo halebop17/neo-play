@@ -4,7 +4,7 @@ blurb: The Sharp X68000 version of Bubble Bobble, running its original 68000 pro
 platform: Neo Geo CD
 source: Sharp X68000 (Dempa, 1989), disk image
 genre: Platform / puzzle
-status: Beta 3
+status: "0.5"
 order: 2
 original: Bubble Bobble
 origin: Sharp X68000
@@ -27,7 +27,9 @@ program on the Neo Geo CD and converts its video every frame (playfield, sprites
 X68000's own FM music, recorded and played as CD audio; the sound effects are the X68000's effects, played through
 the Neo Geo's ADPCM-A.
 
-## Status: beta
+## Status: 0.5 (beta)
+
+- New in 0.5: a short "halebop presents" intro after loading (about 3 seconds). Press A, B, C, D or START to skip it.
 
 - Tested in MAME (`neocdz`) and FBNeo (Neo Geo CDZ). Real Neo Geo CD reports are very welcome.
 - Played through the title, story screen and levels 1-5.
@@ -38,7 +40,7 @@ the Neo Geo's ADPCM-A.
 ## How to run
 
 - Neo Geo CD / CDZ with an optical drive emulator (SD Loader, NeoSD Pro in CD mode, …): copy the folder and mount `x68.cue`.
-- Burn it as a disc: data track `x68.bin` (MODE1/2352) plus the audio tracks, see `x68.cue`.
+- Burn it as a disc: open `x68.cue` in the burning program (data track `x68.bin`, MODE1/2352, plus the audio tracks).
 - MAME: `mame neocdz -cdrom x68.cue` with your own Neo Geo CD BIOS.
 - Loading takes a while: the BIOS reads the whole game into RAM.
 

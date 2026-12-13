@@ -18,7 +18,7 @@ if ! git apply --reverse --check $HERE/mame0289-batch.patch 2>/dev/null; then
 fi
 export EMSCRIPTEN="$(em-config EMSCRIPTEN_ROOT)"
 # Newer emscripten libc++ no longer includes these headers transitively; MAME 0.289 relies on it.
-emmake make SUBTARGET=$SUB SOURCES=$SRC BATCH=1 REGENIE=1 OPTIMIZE=3 NOWERROR=1 \
+emmake make SUBTARGET=$SUB SOURCES=$SRC BATCH=1 REGENIE=1 OPTIMIZE=3 NOWERROR=1 PRECOMPILE=0 \
   ARCHOPTS_CXX="-include cstdlib -include cmath -include vector -include algorithm -include cstring -include string" \
   -j$(( $(sysctl -n hw.ncpu) - 2 ))
 ls -la $MAME/$SUB.js $MAME/$SUB.wasm

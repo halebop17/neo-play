@@ -1,7 +1,9 @@
 // MAME (WebAssembly, batch build: tools/mame-wasm) in a worker: runs a machine with a Lua script and returns MAME's -wavwrite recording.
 // A classic worker, because the emscripten loader is a plain script (importScripts). The .wasm is compiled once per worker.
-//   in:  {init: {js, wasm}}  then  {id, set, zip, lua, env}   (zip: the romset as bytes; env: variables the Lua script reads)
-//   out: {id, wav} or {id, error}
+//   in:  {init: {js, wasm}}  then  {id, set, zip, lua, env, files?, args?, channel?}
+//        zip: the romset as bytes (as /roms/<set>.zip); env: variables the Lua script reads; files: more files {path: bytes} (e.g. a disk
+//        image); args: more MAME arguments (e.g. ['-flop1', '/disk.dim']); channel: return only this channel of the recording
+//   out: {id, wav} or, with channel, {id, pcm (Int16Array, 48 kHz), log (the script's printed lines)}; or {id, error}
 let compiled;
 
 function init({ js, wasm }) {
@@ -13,7 +15,7 @@ function init({ js, wasm }) {
     }).then((b) => WebAssembly.compile(b)));
 }
 
-async function record({ set, zip, lua, env }) {
+async function record({ set, zip, lua, env, files, args, channel }) {
   const module = await compiled;
   const log = [];
   // emscripten waits for done() forever: a failed instantiation (out of memory, often on phones) must fail the job instead
@@ -32,27 +34,50 @@ async function record({ set, zip, lua, env }) {
       m.FS.mkdir('/roms');
       m.FS.writeFile(`/roms/${set}.zip`, zip);
       m.FS.writeFile('/rec.lua', lua);
+      for (const [path, data] of Object.entries(files ?? {})) m.FS.writeFile(path, data);
     }],
   })]);
   try {
     M.callMain([set, '-noreadconfig', '-rompath', '/roms', '-video', 'none', '-sound', 'none', '-nothrottle', '-skip_gameinfo',
       '-keyboardprovider', 'none', '-mouseprovider', 'none', '-joystickprovider', 'none', '-lightgunprovider', 'none',
-      '-samplerate', '48000', '-wavwrite', '/rec.wav', '-autoboot_script', '/rec.lua']);
+      '-samplerate', '48000', '-wavwrite', '/rec.wav', '-autoboot_script', '/rec.lua', ...(args ?? [])]);
   } catch (e) {
     if (e?.name !== 'ExitStatus') throw e;
   }
+  let wav;
   try {
-    return M.FS.readFile('/rec.wav');
+    wav = M.FS.readFile('/rec.wav');
   } catch {
     throw new Error(`MAME made no recording: ${log.slice(-5).join(' / ')}`);
   }
+  if (channel === undefined) return { wav };
+  M.FS.unlink('/rec.wav');
+  return { pcm: oneChannel(wav, channel), log };
+}
+
+// one channel of a 16-bit PCM WAV
+function oneChannel(wav, ch) {
+  const dv = new DataView(wav.buffer, wav.byteOffset, wav.byteLength);
+  let p = 12, channels = 0;
+  while (p + 8 <= wav.length) {
+    const id = String.fromCharCode(wav[p], wav[p + 1], wav[p + 2], wav[p + 3]), n = dv.getUint32(p + 4, true);
+    if (id === 'fmt ') channels = dv.getUint16(p + 10, true);
+    if (id === 'data') {
+      const frames = Math.floor(Math.min(n, wav.length - p - 8) / (2 * channels));
+      const out = new Int16Array(frames);
+      for (let i = 0; i < frames; i++) out[i] = dv.getInt16(p + 8 + 2 * (i * channels + ch), true);
+      return out;
+    }
+    p += 8 + n + (n & 1);
+  }
+  throw new Error('the recording is not a WAV file');
 }
 
 onmessage = async ({ data }) => {
   if (data.init) { init(data.init); return; }
   try {
-    const wav = await record(data);
-    postMessage({ id: data.id, wav }, [wav.buffer]);
+    const r = await record(data);
+    postMessage({ id: data.id, ...r }, [(r.wav ?? r.pcm).buffer]);
   } catch (e) {
     postMessage({ id: data.id, error: String(e?.message ?? e) });
   }

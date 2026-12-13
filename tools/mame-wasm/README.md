@@ -3,7 +3,7 @@
 The builders record the original game's music and effects in the player's browser by running the original sound
 program in MAME, exactly as the release tools do with `mame -wavwrite` on the desktop.
 
-- `build.sh`: builds MAME 0.289 for WebAssembly with a single driver, in batch mode.
+- `build.sh`: builds MAME 0.289 for WebAssembly with a single driver, in batch mode (`PRECOMPILE=0`: with the extra `-include`s, the precompiled emu.h is not used and the build fails).
 - `mame0289-batch.patch`: our changes to MAME 0.289 (`BATCH=1` build option):
   - the emulation runs in MAME's normal blocking loop until the Lua script exits, instead of one frame per
     browser animation frame (so a 300 s recording takes seconds, inside a Web Worker);
@@ -15,6 +15,7 @@ program in MAME, exactly as the release tools do with `mame -wavwrite` on the de
 | Game | Subtarget | Driver | Check against the desktop captures |
 |---|---|---|---|
 | Fantasy Zone | `fzrec` | `src/mame/sega/segas16a.cpp` | c81 identical; c90, c8F: a few samples differ by 1 LSB (float rounding, native FMA) |
+| Neo Bobble | `x68rec` | `src/mame/sharp/x68k.cpp` | `x68000 -bios ipl11` (needs only cgrom.dat + iplromxv.dat); runs ~4.5x real time under Node. The X68000's sound is not sample-exact from run to run (here or native): music 0.997 correlation with the 0.5 release's recordings; see tools/neo-bobble |
 
 ## License
 
