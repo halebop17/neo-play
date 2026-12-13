@@ -11,9 +11,9 @@ export const SITE = {
 // after enabling Discussions on the repo. Leave repoId empty to hide comments.
 export const GISCUS = {
   repo: 'halebop17/neo-play',
-  repoId: '',
-  category: 'Game comments',
-  categoryId: '',
+  repoId: 'R_kgDOWP6C_Q',
+  category: 'Announcements',
+  categoryId: 'DIC_kwDOWP6C_c4DNVlX',
 };
 
 /** Prefix a site path with the configured base ("/neo-play/"). */
