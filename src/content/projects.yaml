@@ -1582,6 +1582,59 @@
           - "First complete Neo Geo release"
     archive: https://web.archive.org/web/20261213080636/https://shinobiz72.itch.io/wonderboy-for-amiga-megadrive
 
+- id: tetris-neo
+  name: "Tetris for Neo Geo"
+  original: "Tetris"
+  from: "Atari Games arcade"
+  type: "Recomp / Port"
+  platform: "Neo Geo (AES / MVS)"
+  link: "https://shinobiz72.itch.io/tetris-pce"
+  thumb: "images/tracker/tetris-neo/cover.png"
+  author: "ShinobiZ"
+  authorLink: "https://shinobiz72.itch.io/"
+  sheet:
+    checked: 2026-12-13
+    archive: "https://web.archive.org/web/20261213094110/https://shinobiz72.itch.io/tetris-pce"
+    poster: "images/tracker/tetris-neo/cover.png"
+    summary: >-
+      Atari Games' 1988 arcade Tetris as a native Neo Geo cartridge game, for one or two players at once: native
+      320×224 graphics, YM2610 sound, the original attract sequence, difficulty settings and high scores. A Windows
+      builder makes it from your own copy of the arcade game. The same project also has Mega Drive, PC Engine, Amiga
+      and Atari ST/STE versions.
+    formats:
+      - "The builder makes a .neo cartridge file (NeoSD, MiSTer and others) and a separate MAME software-list package"
+      - "Tetris_NeoGeo_v1.0.zip: the Neo Geo package (its reconstruction recipe and an English README)"
+      - "Tested in MAME on AES and MV-1, including all 27 rounds and the next loop; real hardware, PAL AES and multi-slot MVS not yet tested"
+    build:
+      - "Download ShinobiZ_ROM_Builder_v1.6.zip (the common Windows builder, about 91 MB, downloaded once) and the Neo Geo game package, and unzip them into separate folders"
+      - "Open ShinobiZ_ROM_Builder_v1.6.exe and pick the game's recipe file, or put the recipe next to the program so it is picked automatically"
+      - "Select your own atetris.zip (the Atari parent version), choose where to save, and press Build"
+      - "Needed files: 136066-1100.45f (65,536 bytes, CRC32 2acbdb09) and 136066-1101.35a (65,536 bytes, CRC32 84a1939f); other versions don't work"
+      - "Windows only; there is also a small command-line test tool for Linux and Mac (v0.1)"
+      - "The builder remembers the last ROM and output folders and won't silently overwrite a different existing file"
+    controls:
+      - { key: "Stick left / right", action: "Move the piece" }
+      - { key: "Down", action: "Drop faster" }
+      - { key: "A", action: "Start; rotate" }
+      - { key: "P1 START", action: "Pause" }
+      - { key: "P1 D", action: "Options (title or attract screen)" }
+    controlNotes:
+      - "Free play, with one or two standard controllers; both players have their own well and next-piece preview"
+    options:
+      - "Difficulty"
+    optionNotes:
+      - "Press D on player 1's controller on the title or attract screen to open the options"
+      - "Settings and scores are saved on a formatted AES memory card or in the MVS backup RAM"
+    changes:
+      - title: "Faithful to the arcade"
+        text: "Arcade progression with difficulty selection, rounds and bonuses, the original attract sequence and the high-score table."
+    history:
+      - version: "1.0"
+        date: 2026-11-29
+        notes:
+          - "First Neo Geo release, alongside version 1.1 of the other four machines"
+    video: "https://www.youtube.com/watch?v=bW6uggJrOD4"
+
 # nasprich.itch.io, towea-studio.itch.io, pepalacant.itch.io
 - id: blazing-star-x
   name: "Blazing Star X"
