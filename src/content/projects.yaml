@@ -3736,3 +3736,43 @@
         text: "Four quarters with a scoreboard between them and a stats screen at half time. On MVS each human player pays per quarter, and a new player can join for the next quarter."
     history:
       - { version: "1.13", date: 2026-11-18, notes: ["Release on itch.io"] }
+
+# h0ffman.itch.io: both pages were taken down by their author; kept for the record
+- id: shinobi-neo
+  name: "Shinobi Neo Geo"
+  original: "Shinobi"
+  from: "Sega arcade"
+  type: "Recomp / Port"
+  platform: "Neo Geo (AES / MVS / CD)"
+  link: "https://web.archive.org/web/20250208234936/https://h0ffman.itch.io/shinobi-neogeo"
+  thumb: "images/tracker/shinobi-neo/cover.png"
+  author: "Hoffman"
+  authorLink: "https://h0ffman.itch.io/"
+  authorX: "https://x.com/therealh0ffman"
+  offline: true
+  sheet:
+    checked: 2026-12-13
+    archive: "https://web.archive.org/web/20250208234936/https://h0ffman.itch.io/shinobi-neogeo"
+    poster: "images/tracker/shinobi-neo/cover.png"
+    summary: >-
+      One of the first really good arcade ports to the Neo Geo, and very well received. Its creator has since removed it
+      from itch.io, so the project is dormant. The archived copy shows the page as it was.
+- id: golden-axe-neo
+  name: "Golden Axe Neo Geo"
+  original: "Golden Axe"
+  from: "Sega arcade"
+  type: "Recomp / Port"
+  platform: "Neo Geo (AES / MVS / CD)"
+  link: "https://web.archive.org/web/20260508215903/https://h0ffman.itch.io/golden-axe"
+  thumb: "images/tracker/golden-axe-neo/cover.png"
+  author: "Hoffman"
+  authorLink: "https://h0ffman.itch.io/"
+  authorX: "https://x.com/therealh0ffman"
+  offline: true
+  sheet:
+    checked: 2026-12-13
+    archive: "https://web.archive.org/web/20260508215903/https://h0ffman.itch.io/golden-axe"
+    poster: "images/tracker/golden-axe-neo/cover.png"
+    summary: >-
+      One of the first really good arcade ports to the Neo Geo, and very well received. Its creator has since removed it
+      from itch.io, so the project is dormant. The archived copy shows the page as it was.

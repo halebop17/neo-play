@@ -59,6 +59,7 @@ const projects = defineCollection({
     thumb: z.string().optional(),
     author: z.string().optional(),
     authorLink: z.string().url().optional(),
+    authorX: z.string().url().optional(), // the author's X account, as a second link next to authorLink
     offline: z.boolean().default(false), // the project's own page is gone: the link is struck out, the sheet stays
     // The info sheet (its own page under /tracker/<id>/): facts in our own words, so they survive the project's site.
     sheet: z.object({

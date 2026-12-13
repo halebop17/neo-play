@@ -42,6 +42,7 @@ const latest = s.history[0];
         ? <span class="btn ghost" aria-disabled="true">Project page offline</span>
         : <a class="btn" href={d.link}>Go to the project ↗</a>}
       {d.authorLink && <a class="btn ghost" href={d.authorLink}>{d.author} on {host(d.authorLink) === 'x.com' ? 'X' : host(d.authorLink)} ↗</a>}
+      {d.authorX && <a class="btn ghost" href={d.authorX}>{d.author} on X ↗</a>}
       {s.source && <a class="btn ghost" href={s.source}>Source ↗</a>}
       {s.video && <a class="btn ghost" href={s.video}>Video ↗</a>}
       {s.archive && <a class="btn ghost" href={s.archive}>Archived copy ↗</a>}
