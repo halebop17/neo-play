@@ -8,9 +8,11 @@ const rows = await trackerRows();
 <Base title="Neo Geo Fan Projects & Homebrew Tracker" description="Neo Geo fan ports, recompilations, hacks and homebrew games, all in one list.">
   <h1>Neo Geo Fan Projects &amp; Homebrew Tracker</h1>
   <p class="lede">Neo Geo fan ports, recompilations, hacks and homebrew games from across the scene, all in one list. Click a column heading to sort.</p>
-  <TrackerTable rows={rows} />
-  <p class="tracker-note muted">
-    Links go to third-party projects. neo-play is not affiliated with them. Projects are removed on request.
-    Know a project that's missing? Say so on <a href={`${SITE.github}/discussions`}>GitHub</a>.
+  <p class="muted">
+    The original games, their names and characters belong to their owners. neo-play hosts no game files: the tracker only
+    links to each project's own page, and neo-play is not affiliated with these projects. Where a project needs the original
+    game, use your own legally owned copy. Projects are removed on request. Know a project that's missing? Say so on
+    <a href={`${SITE.github}/discussions`}>GitHub</a>.
   </p>
+  <TrackerTable rows={rows} />
 </Base>

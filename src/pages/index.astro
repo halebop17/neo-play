@@ -7,8 +7,10 @@ import { SITE, url } from '../site';
 const games = await allGames();
 const posts = (await allPosts()).slice(0, 4);
 const tracker = await trackerRows();
-// the tracker strip: other people's projects first, then ours, six with a picture
-const strip = [...tracker.filter((r) => !r.own), ...tracker.filter((r) => r.own)].filter((r) => r.thumb).slice(0, 6);
+// highlights from the tracker, in this order (ids from src/content/projects.yaml)
+const PICKS = ['salamander-neogeo', 'tmnt-arcade-neo', 'final-fight-teo-tormo', 'sunset-riders-neo', 'golden-axe-neo',
+  'outrun-neo', 'r-type-neo', 'cadillacs-and-dinosaurs-neo', 'vendetta-neo', 'street-fighter-2-cd'];
+const picks = PICKS.map((id) => tracker.find((r) => r.id === id)).filter((r) => r?.thumb) as typeof tracker;
 // the hero mosaic: each game's cover, then their first screenshots
 const art = [
   ...games.filter((g) => g.data.cover).map((g) => ({ src: g.data.cover!, game: g })),
@@ -42,14 +44,18 @@ const art = [
   </section>
 
   <section class="tracker-strip">
-    <h2>Fan Projects Tracker</h2>
-    <p class="muted">Every Neo Geo fan port, recomp, remake and hack we know of, in one list: <b>{tracker.length}</b> projects so far.</p>
-    <div class="strip">
-      {strip.map((r) => (
-        <a href={r.info ?? r.link} class="crt" title={r.name}><img src={r.thumb} alt={r.name} loading="lazy" /></a>
+    <h2>From the Fan Projects Tracker</h2>
+    <ul class="picks">
+      {picks.map((r) => (
+        <li>
+          <a href={r.info ?? r.link}>
+            <img src={r.thumb} alt="" loading="lazy" />
+            <span><b>{r.name}</b><small class="muted">{r.author ? `by ${r.author}` : ''}</small></span>
+          </a>
+        </li>
       ))}
-    </div>
-    <p><a class="btn ghost" href={url('tracker/')}>See the tracker →</a></p>
+    </ul>
+    <p><a href={url('tracker/')}>Check out the Fan Projects Tracker here →</a> <span class="muted">({tracker.length} projects)</span></p>
   </section>
 
   <section id="how">
