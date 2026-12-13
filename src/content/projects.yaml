@@ -3519,35 +3519,6 @@
       - "Music by Stark"
     video: "https://www.youtube.com/watch?v=UVJGwV9Hgrs"
 
-- id: speedball-2-cd
-  name: "Speedball 2: Brutal Deluxe CD"
-  original: "Speedball 2: Brutal Deluxe"
-  from: "Amiga"
-  type: "Recomp / Port"
-  platform: "Neo Geo CD"
-  link: "https://z-team.itch.io/speedball-2-brutal-deluxe-neogeocd"
-  thumb: "images/tracker/speedball-2-cd/cover.png"
-  author: "Z-team"
-  authorLink: "https://z-team.itch.io/"
-  sheet:
-    checked: 2026-12-13
-    archive: "https://web.archive.org/web/20261213091550/https://z-team.itch.io/speedball-2-brutal-deluxe-neogeocd"
-    poster: "images/tracker/speedball-2-cd/cover.png"
-    summary: >-
-      A from-scratch remake of the Bitmap Brothers' 1990 futuristic sports game for the Neo Geo CD, using the assets of the
-      Amiga CD32 version and Dan Malone's original artwork. It is an early beta (prototype) made to test whether the game
-      can work on the Neo Geo CD, and only the Speedball Cup single-player mode is in. Z-Team made it: Troudki (code),
-      Domkid (remastered graphics) and Stark (music).
-    formats:
-      - "speedball2-neogeocd-beta0.1.zip (157 MB): the Neo Geo CD beta"
-    known:
-      - "Not feature complete: some gameplay elements are still missing"
-      - "Bugs remain in gameplay and player AI, and performance still needs work"
-    history:
-      - version: "Beta 0.1"
-        notes:
-          - "First demo, Speedball Cup single-player mode only"
-    video: "https://www.youtube.com/watch?v=31GyTRx41Cg"
 
 - id: midnight-wanderers-neo
   name: "Midnight Wanderers"
