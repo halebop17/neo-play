@@ -1,12 +1,12 @@
-// The animated "halebop presents" logo on the home page: the release intro
-// (design/intro/, draft 4) without its fade-out. It plays once on the first
+// The animated "halebop" logo on the home page: the release intro
+// (design/intro/, draft 4) without the "presents" line and the fade-out. It plays once on the first
 // visit, then stays still; clicking it plays it again, with sound.
-import { GLYPHS, LX, WW, SUB, SMALL, COLORS } from '../lib/halebop-logo';
+import { GLYPHS, LX, WW, COLORS } from '../lib/halebop-logo';
 
 const S = 2;            // the word at 2x, as on the Neo Geo screen
-const W = WW * S, H = 72; // canvas size in screen pixels: just the word, so it lines up with the text
+const W = WW * S, H = 46; // canvas size in screen pixels: just the word, so it lines up with the text
 const BX = Math.round((W - WW * S) / 2), BY = 8;
-const LEN = 2000;
+const LEN = 1500;
 const PENTA = [330, 392, 440, 523, 587, 659, 784];
 const SEEN = 'halebop-intro-seen';
 
@@ -31,22 +31,6 @@ function draw(ctx: CanvasRenderingContext2D, t: number) {
   const bw = Math.round((W / 2) * easeOut(clamp((t - 200) / 600)) * (1 - settle));
   if (bw > 0) for (const [y, off] of [[BY - 6, 0], [BY + 34, 3]]) for (let x = -bw; x < bw; x += 2) {
     ctx.fillStyle = cop(x / 6 - ph + off); ctx.fillRect(W / 2 + x, y, 2, 2);
-  }
-  if (t > 1500) {
-    const k = 0.05 + 0.95 * easeOut(clamp((t - 1500) / 320));
-    ctx.fillStyle = t < 1900 ? '#ffffff' : COLORS.yellow;
-    const sp = 4, w = SUB.length * (5 + sp) - sp, cy = BY + 48;
-    [...SUB].forEach((ch, i) => {
-      const g = SMALL[ch], x0 = W / 2 + (i * (5 + sp) - w / 2) * k, y0 = cy - 3.5 * k;
-      for (let py = 0; py < 7; py++) {
-        const ry = Math.floor(y0 + py * k), rh = Math.floor(y0 + (py + 1) * k) - ry; if (rh <= 0) continue;
-        for (let px = 0; px < 5; px++) {
-          if (g[py][px] !== '#') continue;
-          const rx = Math.floor(x0 + px * k), rw = Math.floor(x0 + (px + 1) * k) - rx;
-          if (rw > 0) ctx.fillRect(rx, ry, rw, rh);
-        }
-      }
-    });
   }
 }
 
@@ -81,9 +65,6 @@ function sounds(t0: number) {
   GLYPHS.forEach((_, i) => { const t = t0 + (200 + LX[i] * 8) / 1000, f = PENTA[i]; tone(t, 'sine', f * 2.2, f, 0.045, 0.004, 0.5, 0.17); });
   noise(t0 + 1.05, 2500, 9000, 0.4, 0.05, 'bandpass');
   tone(t0 + 1.4, 'sine', 1568, 1568, 0.01, 0.005, 0.08, 0.7);
-  tone(t0 + 1.5, 'sine', 70, 420, 0.32, 0.27, 0.3, 0.12);
-  noise(t0 + 1.5, 300, 4000, 0.32, 0.06, 'lowpass');
-  tone(t0 + 1.82, 'sine', 262 * 2.2, 262, 0.045, 0.004, 0.45, 0.17);
 }
 
 export function mount(canvas: HTMLCanvasElement) {
