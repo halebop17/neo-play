@@ -16,6 +16,7 @@ const d = game.data;
 const { Content } = await render(game);
 const posts = (await allPosts()).filter((p) => p.data.game?.id === game.id);
 const recipe = d.builder ? await recipes[d.builder]?.() : undefined;
+const release = posts.find((p) => p.data.version === d.status);
 ---
 <Base title={d.title} description={d.blurb}>
   <header class="game-hero" id="about">
@@ -27,7 +28,7 @@ const recipe = d.builder ? await recipes[d.builder]?.() : undefined;
       <dl class="meta">
         <dt>Ported from</dt><dd>{d.source}</dd>
         <dt>Genre</dt><dd>{d.genre}</dd>
-        <dt>Version</dt><dd>{d.status}</dd>
+        <dt>Version</dt><dd>{release ? <a href={url(`devlog/${release.id}/`)}>{d.status}</a> : d.status}</dd>
       </dl>
       {d.formats.length > 0 && <div class="chips">{d.formats.map((f) => <span class="chip">{f}</span>)}</div>}
       <div class="cta">
@@ -48,19 +49,15 @@ const recipe = d.builder ? await recipes[d.builder]?.() : undefined;
       <ul>
         <li><a href="#about">About the port</a></li>
         {d.builder && <li><a href="#build">Build the game</a></li>}
-        <li><a href="#devlog">Development log</a></li>
+        <li><a href="#devlog">Releases and devlog</a></li>
         <li><a href="#comments">Comments and test reports</a></li>
       </ul>
       {recipe && (
         <>
           <h4>To build, you need</h4>
           <p class="need-file">{recipe.input.label}</p>
-          {recipe.toPlay?.length ? (
-            <>
-              <h4>To play</h4>
-              <ul class="need-play">{recipe.toPlay.map((a) => <li>{a}</li>)}</ul>
-            </>
-          ) : null}
+          <h4>Formats</h4>
+          <ul class="need-play">{recipe.formats.map((f) => <li>{f.name}{!f.ready && ' (coming soon)'}</li>)}</ul>
           <a class="btn" href="#build">Build it</a>
         </>
       )}
@@ -71,16 +68,21 @@ const recipe = d.builder ? await recipes[d.builder]?.() : undefined;
     <>
       <h2 id="build">Build the game</h2>
       <Builder id={d.builder} />
+      {recipe?.faq?.length ? (
+        <div class="faq">
+          <h3>Questions</h3>
+          {recipe.faq.map((f) => <details><summary>{f.q}</summary><p>{f.a}</p></details>)}
+        </div>
+      ) : null}
     </>
   )}
 
-  <h2 id="devlog">Development log</h2>
+  <h2 id="devlog">Releases and devlog</h2>
   {posts.length ? <PostList posts={posts} /> : <p class="muted">No posts yet.</p>}
 
   <h2 id="comments">Comments and test reports</h2>
   <p class="muted">A free GitHub account is needed to comment. Tell us your hardware, BIOS and what happened.</p>
   <Comments term={`game:${game.id}`} />
 
-  {d.tags.length > 0 && <div class="tags">{d.tags.map((t) => <span class="badge">#{t}</span>)}</div>}
   <a class="back" href={url('games/')}>← All games</a>
 </Base>

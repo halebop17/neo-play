@@ -28,6 +28,7 @@ const devlog = defineCollection({
     date: z.coerce.date(),
     game: reference('games').optional(),
     summary: z.string(),
+    version: z.string().optional(), // set on a release post: shown as a chip, and the game page's version links to it
   }),
 });
 

@@ -10,8 +10,12 @@ export interface RequiredFile {
 }
 
 export interface InputSpec {
-  /** Shown to the player, e.g. "MAME romset fantzone.zip". */
+  /** The files to bring, e.g. "fantzone.zip (Rev A) + neogeo.zip": shown in the intro and the sidebar. */
   label: string;
+  /** What those files are, for "built from your own …", e.g. "MAME romsets". */
+  kind: string;
+  /** The same for the drop zone, e.g. "fantzone.zip + neogeo.zip". */
+  drop: string;
   /** Extra hint below the drop zone. */
   hint?: string;
   /** Which version of the original this must be, and which ones will not work. */
@@ -32,18 +36,32 @@ export interface BuildContext {
   log(message: string): void;
 }
 
+export interface Format {
+  id: string;
+  /** e.g. "MAME" */
+  name: string;
+  /** What the download holds, e.g. "fzneo.zip + software list". */
+  makes: string;
+  /** What else the player needs to play it, e.g. "neogeo.zip (Neo Geo BIOS)". */
+  toPlay: string;
+  /** False: shown greyed out as "coming soon". */
+  ready: boolean;
+  /** Ticked when the page opens. */
+  ticked?: boolean;
+}
+
 export interface Recipe {
   id: string;
   version: string;
   input: InputSpec;
-  /** What the build produces, shown before building. */
-  produces: string[];
-  /** What the player needs besides the build to play it (BIOS files and so on). */
-  toPlay?: string[];
+  /** Short questions and answers, shown below the builder. */
+  faq?: { q: string; a: string }[];
+  /** The formats the player can tick; the build makes only the ticked ones. */
+  formats: Format[];
   /** Free software the build runs or ports, credited on the page: source is a URL, or a path under the site's base. */
   uses?: { name: string; license: string; what: string; source: string }[];
   /** False while the build step is still being written: the page can then only check files. */
   ready: boolean;
-  /** Files are keyed by RequiredFile.name. */
-  build(files: Map<string, Uint8Array>, ctx: BuildContext): Promise<OutputFile[]>;
+  /** Files are keyed by RequiredFile.name; formats are the ticked Format ids. */
+  build(files: Map<string, Uint8Array>, ctx: BuildContext, formats: string[]): Promise<OutputFile[]>;
 }

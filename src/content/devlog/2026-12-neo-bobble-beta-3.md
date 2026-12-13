@@ -2,6 +2,7 @@
 title: Neo Bobble beta 3
 date: 2026-12-05
 game: neo-bobble
+version: Beta 3
 summary: Sprites were invisible in FBNeo; fixed. Also a fix for top-loaders with an SD Loader.
 ---
 

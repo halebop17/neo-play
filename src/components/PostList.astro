@@ -11,7 +11,7 @@ const rows = await Promise.all(posts.map(async (p) => ({ p, game: p.data.game ? 
   {rows.map(({ p, game }) => (
     <li>
       <div class="kicker">{fmt(p.data.date)}{game && <> · <a href={url(`games/${game.id}/`)}>{game.data.title}</a></>}</div>
-      <h3><a href={url(`devlog/${p.id}/`)}>{p.data.title}</a></h3>
+      <h3><a href={url(`devlog/${p.id}/`)}>{p.data.title}</a>{p.data.version && <span class="release">Release {/^\d/.test(p.data.version) ? 'v' : ''}{p.data.version}</span>}</h3>
       <p>{p.data.summary}</p>
     </li>
   ))}

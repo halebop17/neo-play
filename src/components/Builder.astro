@@ -6,44 +6,45 @@ const recipe = await recipes[id]();
 const href = (src: string) => (/^https?:/.test(src) ? src : import.meta.env.BASE_URL + src);
 ---
 <div class="builder" data-builder={id}>
-  <div class="needs">
-    <div>
-      <h4>To build, you need</h4>
-      <p class="need-file">{recipe.input.label}</p>
-      {recipe.input.about?.length ? <ul>{recipe.input.about.map((a) => <li>{a}</li>)}</ul> : null}
-    </div>
-    {recipe.toPlay?.length ? (
-      <div>
-        <h4>To play, you also need</h4>
-        <ul>{recipe.toPlay.map((a) => <li>{a}</li>)}</ul>
-      </div>
-    ) : null}
+  <p class="intro">
+    The game is built from your own {recipe.input.kind}: <code>{recipe.input.label}</code>.
+    The tool contains no data from the original game: only my own work.
+  </p>
+  {recipe.input.about?.length ? <ul class="about">{recipe.input.about.map((a) => <li>{a}</li>)}</ul> : null}
+
+  <div class="step-title">1. Choose what to build <button type="button" class="link all">Select all</button></div>
+  <div class="formats">
+    {recipe.formats.map((f) => (
+      <label class:list={['format', { off: !f.ready }]}>
+        <input type="checkbox" value={f.id} checked={f.ready && f.ticked} disabled={!f.ready} />
+        <span class="f-name">{f.name}{!f.ready && <span class="soon">coming soon</span>}</span>
+        <span class="f-makes">{f.makes}</span>
+        <span class="f-play"><b>To play:</b> {f.toPlay}</span>
+      </label>
+    ))}
   </div>
+
+  <div class="step-title">2. Add your files</div>
   <label class="drop">
     <input type="file" multiple accept={recipe.input.accept} />
     <div class="drop-icon" aria-hidden="true">⬆</div>
-    <div><strong>Choose your file</strong> or drop it here</div>
+    <div><strong>Choose {recipe.input.drop}</strong> or drop them here</div>
     {recipe.input.hint && <div class="need">{recipe.input.hint}</div>}
   </label>
-  <div class="checks-title">Files the build needs <span class="muted">({recipe.input.files.length})</span></div>
+  <div class="checks-title">Files the build reads <span class="muted">({recipe.input.files.length})</span></div>
   <ul class="checks">
     {recipe.input.files.map((f) => <li data-file={f.name}>{f.name}</li>)}
   </ul>
+
+  <div class="step-title">3. Build</div>
   <div class="row">
-    <button type="button" disabled>{recipe.ready ? `Build (${/^\d/.test(recipe.version) ? 'v' : ''}${recipe.version})` : 'Build (coming soon)'}</button>
+    <button type="button" class="build" disabled>{recipe.ready ? `Build (${/^\d/.test(recipe.version) ? 'v' : ''}${recipe.version})` : 'Build (coming soon)'}</button>
     <span class="status muted"></span>
   </div>
   <progress value="0" max="1" hidden></progress>
   <div class="log" hidden></div>
   <div class="outputs"></div>
-  <p class="notice">
-    Everything happens in your browser: your files are not uploaded anywhere.
-    The game's code, graphics and sound come from your copy: this site hosts none of its ROM data.
-  </p>
-  <details class="muted" style="font-size:.9rem">
-    <summary>What the build makes</summary>
-    <ul>{recipe.produces.map((p) => <li>{p}</li>)}</ul>
-  </details>
+  <p class="notice">Everything happens in your browser: your files are not uploaded anywhere.</p>
   {recipe.uses?.length ? (
     <p class="muted" style="font-size:.9rem">
       Built with free software:{' '}
@@ -62,7 +63,9 @@ const href = (src: string) => (/^https?:/.test(src) ? src : import.meta.env.BASE
     const id = root.dataset.builder!;
     const input = root.querySelector<HTMLInputElement>('input[type=file]')!;
     const drop = root.querySelector<HTMLElement>('.drop')!;
-    const button = root.querySelector<HTMLButtonElement>('button')!;
+    const button = root.querySelector<HTMLButtonElement>('button.build')!;
+    const boxes = [...root.querySelectorAll<HTMLInputElement>('.formats input:not(:disabled)')];
+    const ticked = () => boxes.filter((b) => b.checked).map((b) => b.value);
     const status = root.querySelector<HTMLElement>('.status')!;
     const bar = root.querySelector<HTMLProgressElement>('progress')!;
     const log = root.querySelector<HTMLElement>('.log')!;
@@ -116,8 +119,20 @@ const href = (src: string) => (/^https?:/.test(src) ? src : import.meta.env.BASE
         found = result.found;
         setStatus(recipe.ready ? 'All files found. Ready to build.' : 'All files found. Your copy is the right version; the build step is coming soon.');
       }
-      button.disabled = !found || !recipe.ready;
+      update();
     }
+
+    let ready = false;
+    let warned = false; // the "tick a format" message is shown
+    recipePromise.then((r) => { ready = r.ready; });
+    function update() {
+      button.disabled = building || !found || !ready || !ticked().length;
+      if (!found || !ready || building) return;
+      if (!ticked().length) { setStatus('Tick at least one format.', true); warned = true; }
+      else if (warned) { setStatus('All files found. Ready to build.'); warned = false; }
+    }
+    boxes.forEach((b) => b.addEventListener('change', update));
+    root.querySelector('button.all')?.addEventListener('click', () => { boxes.forEach((b) => { b.checked = true; }); update(); });
 
     input.addEventListener('change', () => take([...(input.files ?? [])]));
     drop.addEventListener('dragover', (e) => { e.preventDefault(); drop.classList.add('over'); });
@@ -129,7 +144,8 @@ const href = (src: string) => (/^https?:/.test(src) ? src : import.meta.env.BASE
     });
 
     button.addEventListener('click', async () => {
-      if (!found || building) return;
+      const formats = ticked();
+      if (!found || building || !formats.length) return;
       building = true;
       button.disabled = true;
       bar.hidden = false;
@@ -143,7 +159,7 @@ const href = (src: string) => (/^https?:/.test(src) ? src : import.meta.env.BASE
         const files = await recipe.build(found, {
           progress(f, msg) { bar.value = f; if (msg) setStatus(msg); },
           log(msg) { log.textContent += msg + '\n'; log.scrollTop = log.scrollHeight; },
-        });
+        }, formats);
         // Each output whose name ends in .zip is offered as its own download; the rest are bundled.
         const singles = files.filter((f) => f.name.endsWith('.zip'));
         const loose = files.filter((f) => !f.name.endsWith('.zip'));
@@ -162,7 +178,7 @@ const href = (src: string) => (/^https?:/.test(src) ? src : import.meta.env.BASE
         setStatus((err as Error).message, true);
       } finally {
         building = false;
-        button.disabled = !found;
+        update();
       }
     });
   }

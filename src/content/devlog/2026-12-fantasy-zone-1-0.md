@@ -2,6 +2,7 @@
 title: Fantasy Zone Neo 1.0
 date: 2026-12-11
 game: fantasy-zone
+version: "1.0"
 summary: Version 1.0. The MAME zip now boots unchanged on flash carts that load MAME sets.
 ---
 

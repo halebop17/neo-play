@@ -4,7 +4,9 @@ const recipe: Recipe = {
   id: 'neo-bobble',
   version: 'beta 3',
   input: {
-    label: 'X68000 disk image: Bubble Bobble (1989)(Dempa).dim',
+    label: 'Bubble Bobble (1989)(Dempa).dim, the Sharp X68000 disk image',
+    kind: 'X68000 disk image',
+    drop: 'the .dim disk image',
     hint: 'The Sharp X68000 floppy image (1,261,824 bytes). It can also be inside a zip.',
     about: [
       'Bubble Bobble for the Sharp X68000, published by Dempa in 1989 (Japan; the game text is in English).',
@@ -15,10 +17,8 @@ const recipe: Recipe = {
       { name: 'disk.dim', size: 1261824, sha1: '4d53ebbf875d4d076e6554353bc5d2197ddb59e1' },
     ],
   },
-  produces: ['Neo Geo CD disc: x68.cue + x68.bin + CD audio tracks (music_02..27.wav)'],
-  toPlay: [
-    'MAME: neocdz.zip (the Neo Geo CDZ BIOS romset) in your roms folder.',
-    'Other emulators and ODEs: a Neo Geo CD BIOS, as they ask for it.',
+  formats: [
+    { id: 'neocd', name: 'Neo Geo CD', makes: 'x68.cue + x68.bin + CD audio tracks', toPlay: 'a Neo Geo CD, an ODE, or MAME with neocdz.zip', ready: false },
   ],
   ready: false,
   async build() {

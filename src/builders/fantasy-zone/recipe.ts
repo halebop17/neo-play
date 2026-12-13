@@ -23,13 +23,12 @@ const recipe: Recipe = {
   id: 'fantasy-zone',
   version: '1.0',
   input: {
-    label: 'fantzone.zip, the MAME romset of Fantasy Zone (Rev A)',
-    hint: 'Drop the zip as it is. Files are matched by checksum, so names and folders do not matter.',
+    label: 'fantzone.zip (Rev A) + neogeo.zip',
+    kind: 'MAME romsets',
+    drop: 'fantzone.zip + neogeo.zip',
+    hint: 'Drop both zips as they are. Files are matched by checksum, so names and folders do not matter.',
     about: [
       'Fantasy Zone, Sega 1986, Rev A: the main Fantasy Zone set in MAME.',
-      'There are no separate US, Japan or World versions: the game is in English.',
-      'Split, merged and non-merged romsets all work.',
-      'Other Fantasy Zone sets in MAME have a different program and will not match.',
     ],
     accept: '.zip',
     files: [
@@ -47,15 +46,24 @@ const recipe: Recipe = {
       rom('epr-7535a.12', 'bc1374fa'),
     ],
   },
-  produces: [
-    'FantasyZone_MAME: fzneo.zip + software list (MAME, BackBit)',
-    'FantasyZone_NeoSD: fantasyzone.neo (NeoSD, MiSTer)',
-    'FantasyZone_Darksoft: games/fantzone folder (untested)',
-    'Neo Geo CD: later',
+  faq: [
+    { q: 'Which files do I need?',
+      a: 'fantzone.zip (Fantasy Zone, Rev A) from MAME, and neogeo.zip, the Neo Geo BIOS, to play in MAME. If a file shows ✗ after you drop the zip, '
+        + 'your set is a different version or damaged: use the fantzone set from a recent MAME romset.' },
+    { q: 'Where do I put what I built?',
+      a: 'MAME: fzneo.zip goes next to neogeo.zip in your roms folder. NeoSD and MiSTer: copy fantasyzone.neo to the SD card. '
+        + 'Darksoft: copy the games/fantzone folder to the card. Each download has a README with the details.' },
+    { q: 'The build fails or gets stuck',
+      a: 'Use a recent desktop browser (it is tested in Chrome) and close heavy tabs: the build runs MAME to record the sound and needs a lot of memory. '
+        + 'Reload the page and try again. If it still fails, post the message from the build log in the comments below.' },
+    { q: 'Are my files sent anywhere?',
+      a: 'No. Everything happens on your computer. The page only downloads its own build tools from this site.' },
   ],
-  toPlay: [
-    'MAME: neogeo.zip (the Neo Geo BIOS romset) in your roms folder, next to fzneo.zip.',
-    'NeoSD, MiSTer and Darksoft use the BIOS that is already set up on the cart or core.',
+  formats: [
+    { id: 'mame', name: 'MAME', makes: 'fzneo.zip + software list (also for BackBit)', toPlay: 'neogeo.zip in your roms folder, next to fzneo.zip', ready: true, ticked: true },
+    { id: 'neosd', name: 'NeoSD / MiSTer', makes: 'fantasyzone.neo', toPlay: 'nothing else: the cart or core has its BIOS', ready: true },
+    { id: 'darksoft', name: 'Darksoft', makes: 'games/fantzone folder (untested)', toPlay: 'nothing else: the multicart has its BIOS', ready: true },
+    { id: 'neocd', name: 'Neo Geo CD', makes: 'disc image with CD audio', toPlay: 'a Neo Geo CD, an ODE, or MAME with neocdz.zip', ready: false },
   ],
   uses: [
     { name: 'MAME 0.289', license: 'GPL-2.0-or-later', what: 'records the arcade sound board', source: 'mame/SOURCE.txt' },
@@ -63,7 +71,8 @@ const recipe: Recipe = {
     { name: 'fflate', license: 'MIT', what: 'zip files', source: 'https://github.com/101arrowz/fflate' },
   ],
   ready: true,
-  async build(files, ctx) {
+  async build(files, ctx, formats) {
+    if (!formats.length) throw new Error('Tick at least one format.');
     ctx.progress(0, 'Loading the build data…');
     const [{ buildP1 }, { buildGfx }, { makeVrom }, { packageRelease }] = await Promise.all([
       import('./prom'), import('./gfx'), import('./sound-browser'), import('./package'),
@@ -84,11 +93,11 @@ const recipe: Recipe = {
 
     const sound = await makeVrom(files, ctx, 0.04, 0.92);
 
-    ctx.progress(0.93, 'Packing the zips…');
+    ctx.progress(0.93, 'Packing…');
     const status = `STATUS: ${recipe.version}, built in your browser by the Neo Play ROM builder from your fantzone romset\n`
       + `  * The game is identical to the ${recipe.version} release${sound.identical ? ', sound included' : '; the sound differs from it by a last bit in a few places (inaudible)'}.\n`
       + '  * Reports are welcome (hardware, BIOS, what happened, a phone video).\n';
-    const out = await packageRelease({ p1, s1: g.s1, m1, v1: sound.vrom, c1: g.c1, c2: g.c2 }, recipe.version, status);
+    const out = await packageRelease({ p1, s1: g.s1, m1, v1: sound.vrom, c1: g.c1, c2: g.c2 }, recipe.version, status, formats);
     ctx.log(`Done: ${out.map((o) => `${o.name} (${(o.data.length / 1048576).toFixed(1)} MB)`).join(', ')}.`);
     return out;
   },

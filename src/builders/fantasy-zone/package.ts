@@ -74,17 +74,16 @@ function neoFile(P: Uint8Array, c: Cart): Uint8Array {
   return out;
 }
 
-/** The three release zips, each with one top folder (FantasyZone_<system>) and its README, as fz_release.py makes them. */
-export async function packageRelease(c: Cart, version: string, status: string): Promise<OutputFile[]> {
+/** The release zips of the ticked formats, each with one top folder (FantasyZone_<system>) and its README, as fz_release.py makes them. */
+export async function packageRelease(c: Cart, version: string, status: string, formats = ['mame', 'neosd', 'darksoft']): Promise<OutputFile[]> {
   if (c.p1.length !== 0x100000 || c.c1.length !== c.c2.length || c.v1.length > 16 << 20) throw new Error('cartridge files have the wrong sizes');
   const readme = (title: string, body: string) =>
     text(`FANTASY ZONE for Neo Geo - ${title}\n${'='.repeat(26 + title.length)}\n\n${status}\n${body}\n${CONTROLS}\n${DISCLAIMER}`);
   const P = swap16(c.p1);
   const roms: Record<string, Uint8Array> = { 'fz-c1.c1': c.c1, 'fz-c2.c2': c.c2, 'fz-m1.m1': c.m1, 'fz-p1.p1': P, 'fz-s1.s1': c.s1, 'fz-v1.v1': c.v1 };
-  const cartZip = await zipAsync(roms);
   const stored = { level: 0 as const };
 
-  const mame = zipAsync({
+  const mame = async () => zipAsync({
     FantasyZone_MAME: {
       'README.txt': readme('MAME', 'HOW TO RUN (MAME 0.289 or newer; machines neogeo = MVS, aes = home console)\n'
         + `  * Put ${NAME}.zip in a roms folder next to your neogeo.zip (Neo Geo BIOS, not included).\n`
@@ -93,18 +92,18 @@ export async function packageRelease(c: Cart, version: string, status: string): 
         + `      mame neogeo ${NAME} -rompath <your roms folder> -hashpath <this folder>/hash\n`
         + `      mame aes ${NAME} -bios unibios23 -rompath <your roms folder> -hashpath <this folder>/hash\n`
         + '  * neogeo (MVS): insert a coin with your MAME coin key (5 by default), start with 1. aes: free play, start with 1.\n'),
-      [`${NAME}.zip`]: [cartZip, stored],
+      [`${NAME}.zip`]: [await zipAsync(roms), stored],
       hash: { 'neogeo.xml': text(await softlist(P, c)) },
     },
   });
-  const neosd = zipAsync({
+  const neosd = () => zipAsync({
     FantasyZone_NeoSD: {
       'README.txt': readme('NeoSD', 'HOW TO RUN (TerraOnion NeoSD / NeoSD Pro, MVS or AES; the .neo also loads on the MiSTer Neo Geo core)\n'
         + '  * Copy fantasyzone.neo to the SD card and pick it from the menu.\n'),
       'fantasyzone.neo': neoFile(P, c),
     },
   });
-  const darksoft = zipAsync({
+  const darksoft = () => zipAsync({
     FantasyZone_Darksoft: {
       'README.txt': readme('Darksoft', 'HOW TO RUN (Darksoft Neo Geo multicart)  ** UNTESTED: the Darksoft layout comes from community converters **\n'
         + '  * Copy the folder games/fantzone to the games folder of the multicart\'s card.\n'
@@ -112,10 +111,10 @@ export async function packageRelease(c: Cart, version: string, status: string): 
       games: { fantzone: { prom: P, srom: c.s1, m1rom: c.m1, vroma0: c.v1, crom0: interleave(c.c1, c.c2, 2), fpga: text('10') } },
     },
   });
-  const [m, n, d] = await Promise.all([mame, neosd, darksoft]);
-  return [
-    { name: `FantasyZone_MAME_${version}.zip`, data: m },
-    { name: `FantasyZone_NeoSD_${version}.zip`, data: n },
-    { name: `FantasyZone_Darksoft_${version}.zip`, data: d },
-  ];
+  const all = [
+    { id: 'mame', name: `FantasyZone_MAME_${version}.zip`, make: mame },
+    { id: 'neosd', name: `FantasyZone_NeoSD_${version}.zip`, make: neosd },
+    { id: 'darksoft', name: `FantasyZone_Darksoft_${version}.zip`, make: darksoft },
+  ].filter((f) => formats.includes(f.id));
+  return Promise.all(all.map(async (f) => ({ name: f.name, data: await f.make() })));
 }
