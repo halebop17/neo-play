@@ -1,0 +1,214 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><title>Intro screen drafts</title>
+<style>
+body{background:#111;color:#ddd;font:15px system-ui,sans-serif;margin:0;display:flex;flex-direction:column;align-items:center;gap:14px;padding:24px}
+h2{margin:0;font-weight:600}
+#wrap{position:relative;width:960px;height:672px;background:#000;border-radius:6px;overflow:hidden}
+canvas{width:960px;height:672px;image-rendering:pixelated;display:block}
+#scan{position:absolute;inset:0;pointer-events:none;background:repeating-linear-gradient(to bottom,transparent 0 2px,rgba(0,0,0,.45) 2px 3px);display:none}
+#btns{display:flex;gap:8px;flex-wrap:wrap;justify-content:center}
+button{font:inherit;padding:8px 14px;border-radius:6px;border:1px solid #444;background:#222;color:#eee;cursor:pointer}
+button.on{background:#2a4bd7;border-color:#2a4bd7}
+p{max-width:900px;margin:0;color:#aaa;text-align:center}
+#desc{color:#ddd;min-height:3em}
+</style></head><body>
+<h2>Intro screen drafts</h2>
+<p>Each one plays right after the Neo Geo animation, then the game starts. Sound on. Click a draft to play it again.</p>
+<div id="btns"></div>
+<div id="wrap"><canvas id="c" width="320" height="224"></canvas><div id="scan"></div></div>
+<label><input type="checkbox" id="sl"> Show TV scanlines (a CRT adds these by itself; they are not drawn by the game)</label>
+<p id="desc"></p>
+<script>
+// ---------- lettering: 10x16 pixel glyphs (l is 2 wide) ----------
+const E10='..........', E2='..';
+const asc='##........';
+const BODY={
+ o:['..######..','.########.','##......##','##......##','##......##','##......##','.########.','..######..'],
+ h:['##.#####..','#########.','###.....##','##......##','##......##','##......##','##......##','##......##'],
+ a:['..#####.##','.#########','##.....###','##......##','##......##','##.....###','.#########','..#####.##'],
+ e:['..######..','.########.','##......##','##########','##########','##........','.#########','..########'],
+ b:['##.#####..','#########.','###.....##','##......##','##......##','###.....##','#########.','##.#####..'],
+};
+BODY.p=BODY.b;
+function glyph(ch){
+  if(ch==='l') return Array(12).fill('##').concat(Array(4).fill(E2));
+  const top=(ch==='h'||ch==='b')?Array(4).fill(asc):Array(4).fill(E10);
+  const bot=ch==='p'?Array(4).fill(asc):Array(4).fill(E10);
+  return top.concat(BODY[ch],bot);
+}
+const WORD='halebop';
+const GL=[...WORD].map(glyph);
+const GAP=3;
+const LX=[];{let x=0;for(const g of GL){LX.push(x);x+=g[0].length+GAP;}}
+const WW=LX[LX.length-1]+GL[GL.length-1][0].length; // word width in glyph pixels
+const S=2, BX=Math.round((320-WW*S)/2), BY=96;
+
+const cv=document.getElementById('c'), ctx=cv.getContext('2d');
+const NGY='#fcc314'; // Neo Geo logo yellow
+const NGB='#00a2e4'; // Neo Geo logo blue (from the box logo)
+const COP=['#002a40','#005d8c',NGB,'#4dc0ef','#a6e0f7','#ffffff','#a6e0f7','#4dc0ef',NGB,'#005d8c'];
+const WHITE='#eef0f5';
+
+// draw one letter; scaling drops whole pixel rows/columns, like the Neo Geo's sprite shrink
+function drawLetter(i,x,y,sx,sy,col){
+  const g=GL[i];
+  for(let py=0;py<16;py++){
+    const ry=Math.floor(y+py*sy), rh=Math.floor(y+(py+1)*sy)-ry; if(rh<=0) continue;
+    for(let px=0;px<g[py].length;px++){
+      if(g[py][px]!=='#') continue;
+      const rx=Math.floor(x+px*sx), rw=Math.floor(x+(px+1)*sx)-rx; if(rw<=0) continue;
+      const c=col(LX[i]+px,py); if(!c) continue;
+      ctx.fillStyle=c; ctx.fillRect(rx,ry,rw,rh);
+    }
+  }
+}
+const clamp=(v,a=0,b=1)=>Math.max(a,Math.min(b,v));
+const easeOut=p=>1-Math.pow(1-p,3);
+function fade(t,a,b){ if(t>a){ctx.fillStyle=`rgba(0,0,0,${clamp((t-a)/(b-a))})`;ctx.fillRect(0,0,320,224);} }
+
+// ---------- sound ----------
+let ac,out;
+function audio(){
+  if(ac) return;
+  ac=new (window.AudioContext||window.webkitAudioContext)();
+  const comp=ac.createDynamicsCompressor(); comp.connect(ac.destination);
+  out=ac.createGain(); out.gain.value=0.9; out.connect(comp);
+  const d=ac.createDelay(); d.delayTime.value=0.13; const fb=ac.createGain(); fb.gain.value=0.28;
+  const wet=ac.createGain(); wet.gain.value=0.22; out.connect(d); d.connect(fb); fb.connect(d); d.connect(wet); wet.connect(comp);
+}
+function env(g,t,a,peak,d){g.gain.setValueAtTime(0.0001,t);g.gain.exponentialRampToValueAtTime(peak,t+a);g.gain.exponentialRampToValueAtTime(0.0001,t+a+d);}
+function blop(t,f,v=0.5){const o=ac.createOscillator(),g=ac.createGain();o.type='sine';o.frequency.setValueAtTime(f*2.2,t);o.frequency.exponentialRampToValueAtTime(f,t+0.045);env(g,t,0.004,v,0.17);o.connect(g).connect(out);o.start(t);o.stop(t+0.3);}
+function tick(t,f,v=0.1){const o=ac.createOscillator(),g=ac.createGain(),h=ac.createBiquadFilter();h.type='highpass';h.frequency.value=1200;o.type='square';o.frequency.value=f;env(g,t,0.002,v,0.035);o.connect(h).connect(g).connect(out);o.start(t);o.stop(t+0.08);}
+let NB;function noise(){if(!NB){NB=ac.createBuffer(1,ac.sampleRate,ac.sampleRate);const d=NB.getChannelData(0);for(let i=0;i<d.length;i++)d[i]=Math.random()*2-1;}const s=ac.createBufferSource();s.buffer=NB;return s;}
+function shimmer(t,dur,v=0.09){const s=noise(),b=ac.createBiquadFilter(),g=ac.createGain();b.type='bandpass';b.Q.value=9;b.frequency.setValueAtTime(2500,t);b.frequency.exponentialRampToValueAtTime(9000,t+dur);env(g,t,dur*0.5,v,dur*0.6);s.connect(b).connect(g).connect(out);s.start(t);s.stop(t+dur*1.2);}
+function whoomp(t,dur){const o=ac.createOscillator(),g=ac.createGain();o.type='sine';o.frequency.setValueAtTime(70,t);o.frequency.exponentialRampToValueAtTime(420,t+dur);env(g,t,dur*0.85,0.3,0.12);o.connect(g).connect(out);o.start(t);o.stop(t+dur+0.2);
+  const s=noise(),l=ac.createBiquadFilter(),g2=ac.createGain();l.type='lowpass';l.frequency.setValueAtTime(300,t);l.frequency.exponentialRampToValueAtTime(4000,t+dur);env(g2,t,dur*0.85,0.06,0.1);s.connect(l).connect(g2).connect(out);s.start(t);s.stop(t+dur+0.2);}
+function chime(t,f,v=0.13){for(const [m,vv] of [[1,v],[2.01,v*0.4]]){const o=ac.createOscillator(),g=ac.createGain();o.type='sine';o.frequency.value=f*m;env(g,t,0.005,vv,0.7);o.connect(g).connect(out);o.start(t);o.stop(t+0.8);}}
+function bloop(t,v=0.45){const o=ac.createOscillator(),g=ac.createGain();o.type='sine';o.frequency.setValueAtTime(330,t);o.frequency.exponentialRampToValueAtTime(150,t+0.12);env(g,t,0.006,v,0.22);o.connect(g).connect(out);o.start(t);o.stop(t+0.35);}
+
+// ---------- the drafts ----------
+const PENTA=[330,392,440,523,587,659,784];
+const DRAFTS=[
+{ name:'1 · Blops', len:2700,
+  desc:'The letters drop in one by one with a small squash on landing, each with a rising "blop". Then a thin blue-white shine runs across the word with a soft tink, and it fades out.',
+  sound(t0){ GL.forEach((_,i)=>blop(t0+(200+i*120+121)/1000,PENTA[i])); shimmer(t0+1.15,0.45,0.05); chime(t0+1.6,1568,0.08); },
+  draw(t){
+    const sh=(t-1150)/450*(WW+30)-15;
+    GL.forEach((g,i)=>{
+      const st=200+i*120; if(t<st) return;
+      const p=clamp((t-st)/220); let yo=0, sy=S;
+      if(p<0.55) yo=-12*(1-easeOut(p/0.55)); else sy=S*(1-0.3*Math.sin(Math.PI*(p-0.55)/0.45));
+      const y=BY+yo+16*(S-sy);
+      drawLetter(i,BX+LX[i]*S,y,S,sy,(gx,py)=>{
+        if(t>1150&&t<1650){const d=gx-py*0.4-sh; if(d>=0&&d<1.5) return '#ffffff'; if(d>=-1.5&&d<0) return '#a6e0f7'; if(d>=-3&&d<-1.5) return NGB;}
+        return t>1150?WHITE:'#c9ccd6';
+      });
+    });
+    fade(t,2200,2600);
+  }},
+{ name:'2 · Zoom', len:2600,
+  desc:'The word grows out of the centre (the Neo Geo\'s sprite zoom) with a rising "whoomp", lands with a low blop, and a thin blue line draws out under it, flashes white and pulls back in.',
+  sound(t0){ whoomp(t0+0.15,0.5); blop(t0+0.65,196,0.6); tick(t0+0.66,2400,0.05); shimmer(t0+1.25,0.3,0.04); blop(t0+1.3,523,0.3); },
+  draw(t){
+    if(t<150) return;
+    const k=0.04+0.96*easeOut(clamp((t-150)/500)), s=S*k;
+    const cx=160, cy=BY+16;
+    GL.forEach((g,i)=>drawLetter(i,cx+(LX[i]-WW/2)*s,cy+(0-8)*s-8*s,s,s,()=>WHITE));
+    if(t>650){
+      let w; if(t<900) w=easeOut((t-650)/250); else if(t<1250) w=1; else w=1-easeOut(clamp((t-1250)/300));
+      const half=Math.round((WW*S/2+14)*w);
+      ctx.fillStyle=(t>1180&&t<1320)?'#ffffff':NGB;
+      if(half>0) ctx.fillRect(cx-half,BY+40,half*2,2);
+    }
+    fade(t,2100,2500);
+  }},
+{ name:'3 · Copper', len:2700,
+  desc:'Amiga copper bars, Neo Geo style. The word types itself in from left to right with tiny blips, blue colour bands scroll through the letters and two thin bars, then everything settles to white with a soft "bloop".',
+  sound(t0){ GL.forEach((_,i)=>tick(t0+(200+LX[i]*8)/1000,1800+i*120,0.08)); shimmer(t0+0.25,0.9,0.03); bloop(t0+1.7); chime(t0+1.72,1046,0.06); },
+  draw(t){
+    if(t<150) return;
+    const rev=(t-200)/8, settle=clamp((t-1400)/300);
+    const ph=t/45;
+    const col=(gx,py)=>{ if(gx>rev) return null; if(settle>=1) return WHITE;
+      const c=COP[((Math.floor(py*0.9+gx*0.15-ph)%COP.length)+COP.length)%COP.length];
+      return settle>0 && Math.random()<settle ? WHITE : c; };
+    GL.forEach((g,i)=>drawLetter(i,BX+LX[i]*S,BY,S,S,col));
+    const bw=Math.round(160*easeOut(clamp((t-200)/600))*(1-settle));
+    if(bw>0) for(const [y,off] of [[BY-14,0],[BY+42,3]]) for(let x=-bw;x<bw;x+=2){
+      ctx.fillStyle=COP[((Math.floor(x/6-ph+off)%COP.length)+COP.length)%COP.length]; ctx.fillRect(160+x,y,2,2);}
+    fade(t,2200,2600);
+  }},
+{ name:'4 · Copper + Blops + word', len:3100,
+  desc:'Draft 3\'s look with draft 1\'s sounds: each letter types in with a rising blop while blue copper bands scroll through it. It settles to white with a shine and a tink, then a second word zooms in underneath and lands with a soft low blop.',
+  sound(t0){ GL.forEach((_,i)=>blop(t0+(200+LX[i]*8)/1000,PENTA[i])); shimmer(t0+1.05,0.4,0.05); chime(t0+1.4,1568,0.08);
+    whoomp(t0+1.5,0.32); blop(t0+1.82,262,0.45); },
+  draw(t){
+    if(t<150) return;
+    const rev=(t-200)/8, settle=clamp((t-1100)/250), ph=t/45;
+    const col=(gx,py)=>{ if(gx>rev) return null; if(settle>=1) return WHITE;
+      const c=COP[((Math.floor(py*0.9+gx*0.15-ph)%COP.length)+COP.length)%COP.length];
+      return settle>0 && Math.random()<settle ? WHITE : c; };
+    GL.forEach((g,i)=>drawLetter(i,BX+LX[i]*S,BY,S,S,col));
+    const bw=Math.round(160*easeOut(clamp((t-200)/600))*(1-settle));
+    if(bw>0) for(const [y,off] of [[BY-14,0],[BY+42,3]]) for(let x=-bw;x<bw;x+=2){
+      ctx.fillStyle=COP[((Math.floor(x/6-ph+off)%COP.length)+COP.length)%COP.length]; ctx.fillRect(160+x,y,2,2);}
+    if(t>1500){
+      const k=0.05+0.95*easeOut(clamp((t-1500)/320));
+      drawSub(160,BY+50,k,t<1900?'#ffffff':NGY);
+    }
+    fade(t,2650,3050);
+  }},
+];
+
+// ---------- small capitals for the second word (5x7, wide letter spacing) ----------
+const SM={
+ P:['####.','#...#','#...#','####.','#....','#....','#....'],
+ R:['####.','#...#','#...#','####.','#.#..','#..#.','#...#'],
+ E:['#####','#....','#....','####.','#....','#....','#####'],
+ S:['.####','#....','#....','.###.','....#','....#','####.'],
+ N:['#...#','##..#','#.#.#','#..##','#...#','#...#','#...#'],
+ T:['#####','..#..','..#..','..#..','..#..','..#..','..#..'],
+ L:['#....','#....','#....','#....','#....','#....','#####'],
+ A:['.###.','#...#','#...#','#####','#...#','#...#','#...#'],
+ O:['.###.','#...#','#...#','#...#','#...#','#...#','.###.'],
+ Y:['#...#','#...#','.#.#.','..#..','..#..','..#..','..#..'],
+ '-':['.....','.....','.....','.###.','.....','.....','.....'],
+};
+let SUB='PRESENTS';
+function drawSub(cx,cy,k,color){
+  const sp=4, w=SUB.length*(5+sp)-sp, s=k;
+  ctx.fillStyle=color;
+  [...SUB].forEach((ch,i)=>{const g=SM[ch]; if(!g) return;
+    const x0=cx+(i*(5+sp)-w/2)*s, y0=cy-3.5*s;
+    for(let py=0;py<7;py++){const ry=Math.floor(y0+py*s), rh=Math.floor(y0+(py+1)*s)-ry; if(rh<=0) continue;
+      for(let px=0;px<5;px++){ if(g[py][px]!=='#') continue; const rx=Math.floor(x0+px*s), rw=Math.floor(x0+(px+1)*s)-rx; if(rw>0) ctx.fillRect(rx,ry,rw,rh);}}
+  });
+}
+
+// ---------- player ----------
+let cur=0, start=0, raf=0;
+const btns=document.getElementById('btns');
+DRAFTS.forEach((d,i)=>{const b=document.createElement('button');b.textContent=d.name;b.onclick=()=>play(i);btns.appendChild(b);});
+function play(i){
+  audio(); ac.resume(); cur=i;
+  [...btns.children].forEach((b,j)=>b.classList.toggle('on',j===i));
+  document.getElementById('desc').textContent=DRAFTS[i].desc;
+  const lead=0.06; DRAFTS[i].sound(ac.currentTime+lead);
+  start=performance.now()+lead*1000; cancelAnimationFrame(raf); raf=requestAnimationFrame(frame);
+}
+function frame(now){
+  const t=now-start; ctx.fillStyle='#000'; ctx.fillRect(0,0,320,224);
+  if(t>=0) DRAFTS[cur].draw(Math.min(t,DRAFTS[cur].len));
+  if(t<DRAFTS[cur].len) raf=requestAnimationFrame(frame);
+}
+const wb=document.createElement('div'); wb.id='words'; wb.style.cssText='display:flex;gap:8px;align-items:center';
+wb.innerHTML='<span style="color:#aaa">Second word (draft 4):</span>';
+for(const w of ['PRESENTS','RELEASES','NEO-PLAY','PORTS']){const b=document.createElement('button');b.textContent=w.toLowerCase();
+  b.onclick=()=>{SUB=w;[...wb.querySelectorAll('button')].forEach(x=>x.classList.toggle('on',x===b));play(3);};
+  if(w===SUB) b.classList.add('on'); wb.appendChild(b);}
+btns.after(wb);
+document.getElementById('sl').onchange=e=>document.getElementById('scan').style.display=e.target.checked?'block':'none';
+// show the finished word as a still before the first play
+ctx.fillStyle='#000';ctx.fillRect(0,0,320,224);GL.forEach((g,i)=>drawLetter(i,BX+LX[i]*S,BY,S,S,()=>WHITE));
+</script>
+</body></html>
