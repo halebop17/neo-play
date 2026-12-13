@@ -8,8 +8,8 @@ const games = await allGames();
 const posts = (await allPosts()).slice(0, 4);
 const tracker = await trackerRows();
 // highlights from the tracker, in this order (ids from src/content/projects.yaml)
-const PICKS = ['salamander-neogeo', 'tmnt-arcade-neo', 'final-fight-teo-tormo', 'sunset-riders-neo', 'golden-axe-neo',
-  'outrun-neo', 'r-type-neo', 'cadillacs-and-dinosaurs-neo', 'vendetta-neo', 'street-fighter-2-cd'];
+const PICKS = ['salamander-neogeo', 'in-the-hunt-neo', 'tmnt-arcade-neo', 'final-fight-teo-tormo', 'sunset-riders-neo',
+  'golden-axe-neo', 'r-type-neo', 'cadillacs-and-dinosaurs-neo', 'vendetta-neo', 'street-fighter-2-cd'];
 const picks = PICKS.map((id) => tracker.find((r) => r.id === id)).filter((r) => r?.thumb) as typeof tracker;
 // the hero mosaic: each game's cover, then their first screenshots
 const art = [
