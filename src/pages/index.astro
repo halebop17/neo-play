@@ -20,6 +20,9 @@ const art = [
 <Base>
   <section class="hero">
     <div class="hero-text">
+      <button class="intro-logo" type="button" title="Click to play it again, with sound" aria-label="halebop presents: click to play the intro again, with sound">
+        <canvas width="160" height="72" data-halebop-intro></canvas>
+      </button>
       <div class="kicker">Neo Geo recompilations and ports</div>
       <h1>Classic games, running <span class="hl">natively</span> on the Neo Geo.</h1>
       <p class="lede">
@@ -39,12 +42,15 @@ const art = [
   </section>
 
   <section>
-    <h2>Games</h2>
+    <h2>My games</h2>
+    <p class="muted">Neo Geo ports by me, halebop: each one with its own ROM builder on this site.</p>
     <GameGrid games={games} heading="h3" />
   </section>
 
   <section class="tracker-strip">
-    <h2>From the Fan Projects Tracker</h2>
+    <div class="kicker">From across the web</div>
+    <h2>Neo Geo fan projects by other creators</h2>
+    <p class="muted">A few highlights from the Fan Projects Tracker. These are made by other people and live on their own pages; neo-play just links to them.</p>
     <ul class="picks">
       {picks.map((r) => (
         <li>
@@ -85,3 +91,8 @@ const art = [
     <p><a href={url('devlog/')}>The whole devlog →</a> <span class="muted">·</span> <a href={url('rss.xml')}>RSS</a> <span class="muted">·</span> <a href={SITE.itch}>itch.io</a></p>
   </section>
 </Base>
+
+<script>
+  import { mount } from '../scripts/halebop-intro';
+  document.querySelectorAll<HTMLCanvasElement>('canvas[data-halebop-intro]').forEach(mount);
+</script>

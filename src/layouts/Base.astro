@@ -1,6 +1,8 @@
 ---
 import '../styles/global.css';
 import { GOATCOUNTER, SITE, url } from '../site';
+import { wordRuns, WW } from '../lib/halebop-logo';
+const runs = wordRuns();
 
 interface Props { title?: string; description?: string; }
 const { title, description = SITE.tagline } = Astro.props;
@@ -26,7 +28,13 @@ const nav = [
   <body>
     <header class="site-header">
       <div class="wrap">
-        <a class="logo" href={url()}>neo<span>-</span>play</a>
+        <a class="logo" href={url()}>
+          <svg class="logo-mark" viewBox={`0 0 ${WW} 16`} role="img" aria-label="halebop" shape-rendering="crispEdges">
+            {runs.map((r) => <rect x={r.x} y={r.y} width={r.w} height="1" />)}
+          </svg>
+          <span class="logo-sep" aria-hidden="true"></span>
+          <span class="logo-text">neo<span>-</span>play</span>
+        </a>
         <nav>
           {nav.map((n) => <a href={n.href} aria-current={path.startsWith(n.href) ? 'page' : undefined}>{n.label}</a>)}
         </nav>
