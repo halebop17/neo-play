@@ -53,7 +53,7 @@ const projects = defineCollection({
     name: z.string(),
     original: z.string(),
     from: z.string().optional(),
-    type: z.enum(['Recomp / Port', 'Hack']), // a conversion to the Neo Geo, or a patch to a Neo Geo game
+    type: z.enum(['Recomp / Port', 'Hack', 'Homebrew']), // a conversion to the Neo Geo, a patch to a Neo Geo game, or a new original game
     platform: z.string(),          // where it runs, as on the games: "Neo Geo (AES / MVS)", "Neo Geo CD", "Neo Geo (AES / MVS / CD)"
     link: z.string().url(),
     thumb: z.string().optional(),

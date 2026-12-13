@@ -24,7 +24,7 @@ export function url(path = ''): string {
 
 // GoatCounter (views and builds). Your site code: the "xyz" in https://xyz.goatcounter.com.
 // Also tick "Allow adding visitor counts on your website" in its settings. Leave empty to hide the counters.
-export const GOATCOUNTER = '';
+export const GOATCOUNTER = 'neo-play';
 
 /** The GoatCounter path of a game page's views. */
 export const viewsPath = (gameId: string) => url(`games/${gameId}/`);

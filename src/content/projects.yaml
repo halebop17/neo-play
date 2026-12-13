@@ -8,7 +8,7 @@
 #   name: Some Game Neo            # the project's name
 #   original: Some Game            # the game it is based on
 #   from: Sega Mega Drive          # optional: where the original came from
-#   type: Recomp / Port            # Recomp / Port (a conversion), or Hack (a patch to a Neo Geo game)
+#   type: Recomp / Port            # Recomp / Port (a conversion), Hack (a patch to a Neo Geo game) or Homebrew (a new original game)
 #   platform: Neo Geo (AES / MVS)  # or: Neo Geo CD, or: Neo Geo (AES / MVS / CD)
 #   link: https://someone.itch.io/some-game-neo
 #   thumb: images/tracker/some-game-neo.png   # optional: a file under public/, or a full https:// address
@@ -1581,3 +1581,1011 @@
         notes:
           - "First complete Neo Geo release"
     archive: https://web.archive.org/web/20261213080636/https://shinobiz72.itch.io/wonderboy-for-amiga-megadrive
+
+# nasprich.itch.io, towea-studio.itch.io, pepalacant.itch.io
+- id: blazing-star-x
+  name: "Blazing Star X"
+  original: "Blazing Star"
+  from: "Neo Geo"
+  type: "Hack"
+  platform: "Neo Geo (AES / MVS)"
+  link: "https://nasprich.itch.io/blazing-star-x-neo-geo"
+  thumb: "images/tracker/blazing-star-x/cover.png"
+  author: "nasprich"
+  authorLink: "https://nasprich.itch.io/"
+  sheet:
+    checked: 2026-12-13
+    poster: "images/tracker/blazing-star-x/cover.png"
+    summary: >-
+      An extended version of Yumekobo / SNK's 1998 side-scrolling shooter Blazing Star, made as a patch for your own copy of
+      the game. It adds a game select with a practice mode for every stage, a large pause menu, five option pages, cheats,
+      fixes for 55 badly translated English texts and saving on MVS and the AES memory card. The original game is still all
+      there, and every change can be turned off.
+    formats:
+      - "A BPS patch for the .neo file, for MiSTer, NeoSD and other flash carts"
+      - "For MAME: a BPS patch for each changed chip of the MAME set blazstar, plus a software-list entry"
+      - "A README with the checksums of the original files the patches need and of the patched files"
+      - "Runs on MiSTer, flash carts and in MAME; works with the Universe BIOS"
+    build:
+      - "Needs your own Blazing Star: either the .neo file or the chips of the MAME set blazstar; no game data is included"
+      - "Apply the patch with any BPS patcher, such as Floating IPS or Rom Patcher JS in the browser: the .neo patch to the .neo file, or each MAME patch to its chip"
+      - "Compare your files with the checksums in the README before and after patching"
+    controls:
+      - { key: "D (title screen, AES)", action: "Opens OPTIONS" }
+      - { key: "Hold D + START (title screen, MVS)", action: "Opens OPTIONS" }
+      - { key: "SELECT (AES) / START (MVS)", action: "Pause menu" }
+    controlNotes:
+      - "After START, a game select offers START GAME, PRACTICE, HIGH SCORES, NERDY STATS, ABOUT and OPTIONS"
+      - "Unlimited credits are on by default: no coins are needed and no credit text is shown"
+    options:
+      - { name: "GAME", value: "Level, lives, continue, extend, ship speed, keep power, unlimited credits" }
+      - { name: "SOUND", value: "Bonus voice, sound test" }
+      - { name: "DISPLAY", value: "Intro, maker logo, title logo, English (fixed or ORIGINAL)" }
+      - { name: "CONTROLS", value: "How to play, autofire, soft reset, remember last" }
+      - { name: "DATA", value: "High scores, nerdy stats, about, memory card, cheats" }
+    optionNotes:
+      - "The options are spread over five pages, each with help lines"
+      - "Every option is saved: in the backup RAM on MVS and on the memory card on AES"
+    changes:
+      - title: "Game select and practice"
+        text: "A menu after START with START GAME, PRACTICE, HIGH SCORES, NERDY STATS, ABOUT and OPTIONS."
+        items:
+          - "PRACTICE starts any stage with infinite ships"
+          - "Stages 2 and 4 can also be started right at the boss"
+      - title: "Pause menu"
+        text: >-
+          Shows the stage, the rank level and the ships left. The music pauses while it is open and carries on from
+          the same spot afterwards.
+        items:
+          - "Resume, restart the stage, quit game"
+          - "Settings: bonus voice, autofire, credits, autopilot (the ship flies itself)"
+          - "Cheats: invincible, infinite lives, full power, jump to a stage or boss"
+          - "The debug tools"
+      - title: "Five option pages"
+        text: "GAME, SOUND, DISPLAY, CONTROLS and DATA, each with help lines (see the options above)."
+      - title: "English fixed"
+        text: >-
+          55 broken English texts are corrected: spelling, grammar, garbled lines and the ending. Setting English to
+          ORIGINAL brings back the 1998 texts.
+      - title: "Cheats and debug page"
+        text: "All in plain sight in the menus, with no secret button codes needed."
+        items:
+          - "Start at any stage or boss, infinite lives, invincible, full power"
+          - "Debug page: music player, warp, hitbox view, slow motion, frame step, input tester and more"
+      - title: "Quality of life"
+        text: "Everything new can be switched off, so the original game can still be played."
+        items:
+          - "Switchable: the BLAZING STAR X title or the original logo, fixed or original English, intro, maker logo, credits and every option"
+          - "All options saved, in the MVS backup RAM or on the AES memory card"
+          - "Sound test with the cartridge music, each song listed by its soundtrack-album title"
+          - "Stats and nerdy stats: games, clears, enemies, bosses, items, play time, favourite ship and facts about the cartridge"
+          - "Unlimited credits by default, with no credit text on screen"
+    history:
+      - version: "Build 10"
+        date: 2026-11-15
+        notes:
+          - "Download blazstrx_2026-11-15_build10_patches.zip (95 kB)"
+
+- id: last-resort-x
+  name: "Last Resort X"
+  original: "Last Resort"
+  from: "Neo Geo"
+  type: "Hack"
+  platform: "Neo Geo (AES / MVS)"
+  link: "https://nasprich.itch.io/last-resort-x-neo-geo"
+  thumb: "images/tracker/last-resort-x/cover.png"
+  author: "nasprich"
+  authorLink: "https://nasprich.itch.io/"
+  sheet:
+    checked: 2026-12-13
+    poster: "images/tracker/last-resort-x/cover.png"
+    summary: >-
+      An extended version of SNK's 1992 side-scrolling shooter Last Resort, made as a patch for your own copy of the game.
+      Its new LAST RESORT X mode adds two stages restored from the game's prototype, and there is also a boss rush, a
+      practice mode, an autopilot, a large pause menu, eight option pages, cheats and saving on MVS and the AES memory card.
+      The original 1992 game is kept unchanged as a mode of its own.
+    formats:
+      - "A BPS patch for the .neo file, for MiSTer, NeoSD and other flash carts"
+      - "For MAME: a BPS patch for each changed chip of the MAME set lresort, plus a software-list entry"
+      - "A README with the checksums of the original files the patches need and of the patched files"
+      - "Runs on MiSTer, flash carts and in MAME; works with the Universe BIOS. Tested on a NeoSD (Pro) by a helper, where the latest version shows no graphics corruption"
+    build:
+      - "Needs your own Last Resort: either the .neo file or the chips of the MAME set lresort; no game data is included"
+      - "Apply the patch with any BPS patcher, such as Floating IPS or Rom Patcher JS in the browser: the .neo patch to the .neo file, or each MAME patch to its chip"
+      - "Compare your files with the checksums in the README before and after patching"
+    controls:
+      - { key: "START (title screen, AES)", action: "GAME SELECT, to pick a mode" }
+      - { key: "Hold D + START (title screen, MVS)", action: "Opens OPTIONS" }
+      - { key: "SELECT (AES) / START (MVS)", action: "Pause menu" }
+    controlNotes:
+      - "Unlimited credits are on by default: no coins are needed"
+    options:
+      - { name: "GAME", value: "Level, continue, lives, extend, start stage and loop, credits" }
+      - { name: "SETUP", value: "Setup page" }
+      - { name: "EXTRAS (two pages)", value: "Soft reset, quick skip, retry stage, unit lock icon, boss gauge, respawn shield, endings, sound test, stage results, charge gauge, turbo, music and effects volume" }
+      - { name: "DISPLAY", value: "Fixed English, the X logo, ship colours with a colour editor" }
+      - { name: "CHEATS", value: "Cheat settings" }
+      - { name: "BACKUP RAM / MEMORY CARD", value: "Saving" }
+      - { name: "ENDINGS", value: "Endings gallery" }
+    optionNotes:
+      - "Every option is saved: in the backup RAM on MVS and on the memory card on AES"
+    changes:
+      - title: "Game select"
+        text: >-
+          Eight modes, each with a help line: LAST RESORT X, ORIGINAL, HIDDEN STAGE, LOST ASSETS, PRACTICE, BOSS MADNESS,
+          NERDY STATS and ABOUT.
+        items:
+          - "LAST RESORT X: all five stages plus HIDDEN STAGE and LOST ASSETS, two stages cut from the release and restored from the prototype; enemies get a new look"
+          - "ORIGINAL: the 1992 game exactly as it shipped"
+          - "HIDDEN STAGE and LOST ASSETS: the two restored stages, also selectable as modes of their own"
+          - "PRACTICE: any stage, or straight to its boss"
+          - "BOSS MADNESS: a rush through all the bosses"
+      - title: "Pause menu"
+        text: "Shows the stage and the loop."
+        items:
+          - "Restart the stage, turbo, music and effects volume, button layout, autofire"
+          - "AUTOPILOT: the ship flies itself"
+          - "CPU-controlled player 2"
+          - "Cheats: invincible, lives, unit, weapon, power, speed, jump to a stage or boss"
+          - "The game's own debug switches"
+      - title: "Eight option pages"
+        text: "GAME, SETUP, two EXTRAS pages, DISPLAY, CHEATS, BACKUP RAM / MEMORY CARD and ENDINGS (see the options above)."
+      - title: "Ship colours"
+        text: "New colours for your ship, or your own made in the colour editor."
+      - title: "Quality of life"
+        text: "Everything new can be switched off."
+        items:
+          - "Switchable: the X logo or the original, fixed or original English, intro, credits and every option"
+          - "All options saved, in the MVS backup RAM or on the AES memory card"
+          - "Endings gallery with both endings, open from the start"
+          - "Sound test with the cartridge music"
+          - "Nerdy stats about your games and the cartridge"
+          - "Unlimited credits by default"
+    history:
+      - version: "Build 23"
+        date: 2026-12-11
+        notes:
+          - "Download lastresortx_2026-12-11_build23_bps.zip (399 kB)"
+          - "Runs without graphics corruption on NeoSD (Pro), and probably other flash carts"
+
+- id: pulstar-x
+  name: "Pulstar X"
+  original: "Pulstar"
+  from: "Neo Geo"
+  type: "Hack"
+  platform: "Neo Geo (AES / MVS)"
+  link: "https://nasprich.itch.io/pulstar-x"
+  thumb: "images/tracker/pulstar-x/cover.png"
+  author: "nasprich"
+  authorLink: "https://nasprich.itch.io/"
+  sheet:
+    checked: 2026-12-13
+    poster: "images/tracker/pulstar-x/cover.png"
+    summary: >-
+      An extended version of Aicom / SNK's 1995 side-scrolling shooter Pulstar, made as a patch for your own copy of the
+      game. It puts the Neo Geo CD version's stage intros, pictures, developers' afterword and PC videos on the cartridge,
+      and adds a start select for all eight stages, a large pause menu with an autopilot, new hair colours and intro
+      backgrounds, options and cheats. The game itself is the original, and every change can be turned off.
+    formats:
+      - "neo/: a BPS patch for the .neo file, for MiSTer, NeoSD and other flash carts, with a README naming the exact source file"
+      - "mame/: a BPS patch for each chip of the MAME set pulstar (the extra chips of the bigger cartridge are made from empty files), plus a software-list entry (pulstarx)"
+      - "README.txt with the CRC32 and SHA-1 checksums of the original and the patched files"
+      - "The patched cartridge is 66 MB: on MiSTer it needs the 128 MB SDRAM module. Also runs on flash carts and in MAME; works with the Universe BIOS"
+    build:
+      - "Needs your own Pulstar: either the .neo file or the chips of the MAME set pulstar; no game data is included"
+      - "The .neo patch is made for the file 'Pulstar (pulstar).neo' from the Darksoft set, CRC32 71d34714 (the first upload targeted a different file and was replaced)"
+      - "Apply the patch with any BPS patcher, such as Floating IPS or Rom Patcher JS in the browser: the .neo patch to the .neo file, or each MAME patch to its chip"
+      - "Compare your files with the checksums in the READMEs before and after patching"
+    controls:
+      - { key: "OPTIONS on the title menu (AES)", action: "Opens OPTIONS" }
+      - { key: "Hold D + START (title screen, MVS)", action: "Opens OPTIONS" }
+      - { key: "SELECT (AES) / START (MVS)", action: "Pause menu" }
+    controlNotes:
+      - "Unlimited credits are on by default: no coins are needed"
+    options:
+      - { name: "Difficulty", value: "Game difficulty" }
+      - { name: "Lives", value: "Starting lives" }
+      - { name: "Ship explosion", value: "INSTANT: no hit-stop freeze when the ship is destroyed" }
+      - { name: "TURBO", value: "Less slowdown" }
+      - { name: "Rapid fire", value: "Rapid fire" }
+      - { name: "Hair colour", value: "Six hair colours for the pilot" }
+      - { name: "Intro background", value: "Five new intro backgrounds" }
+      - { name: "Stage intros", value: "Neo Geo CD intros, the cartridge's own, or both" }
+      - { name: "Unlimited credits", value: "On by default" }
+    optionNotes:
+      - "After changing the hair colour or intro background, press A to see it: the intro plays (backgrounds) or the continue screen (hair colour)"
+      - "Every option is saved: in the backup RAM on MVS and on the memory card on AES"
+    changes:
+      - title: "Neo Geo CD extras on the cartridge"
+        text: "Content from the CD version, which the cartridge never had."
+        items:
+          - "The CD intros before stages 2 to 8 in full quality; you can choose these, the cartridge's own, or both"
+          - "EXTRAS menu: the CD's pictures, the developers' afterword in English and Japanese, the three PC videos and a stage intro player"
+      - title: "Start at any stage"
+        text: "A start select with all eight stages at every game start; the original offers four."
+      - title: "Pause menu"
+        text: "The music is turned down while the menu is open."
+        items:
+          - "Retry the stage, quit the game"
+          - "Ship explosion setting, turbo, music and effects volume"
+          - "AUTOPILOT: the ship flies itself until you touch the controls"
+          - "Cheats, hitbox view, slow motion and more"
+      - title: "New options"
+        text: "INSTANT ship explosion, TURBO, rapid fire, six hair colours, five intro backgrounds, stage intro choice and unlimited credits (see the options above)."
+      - title: "Cheats"
+        text: "Infinite lives, invincible, full power and the autopilot, all in plain sight in the menus, with no secret button codes."
+      - title: "Quality of life"
+        text: "Everything new can be switched off."
+        items:
+          - "Switchable: the PULSTAR X title or the original, fixed or original English, boot logo, credits, stage intros and every option"
+          - "All options saved, in the MVS backup RAM or on the AES memory card"
+          - "Sound and music test with every tune in play order, listed by its soundtrack-album title, with volume controls"
+          - "Stats and nerdy stats: games, clears, enemies, bosses, play time and facts about the cartridge"
+          - "Debug page: warp, music player, hitbox view, frame step, input tester and more"
+          - "Unlimited credits by default"
+    history:
+      - version: "Build 14"
+        date: 2026-11-15
+        notes:
+          - "Download pulstarx_2026-11-15_build14_patches.zip (23 MB)"
+          - ".neo patch now matches the Darksoft set's Pulstar (pulstar).neo, CRC32 71d34714"
+
+- id: samurai-shodown-2-x
+  name: "Samurai Shodown II X"
+  original: "Samurai Shodown II"
+  from: "Neo Geo"
+  type: "Hack"
+  platform: "Neo Geo (AES / MVS)"
+  link: "https://nasprich.itch.io/shin-samurai-spirits-2-x-samurai-shodown-2-x"
+  thumb: "images/tracker/samurai-shodown-2-x/cover.png"
+  author: "nasprich"
+  authorLink: "https://nasprich.itch.io/"
+  sheet:
+    checked: 2026-12-13
+    poster: "images/tracker/samurai-shodown-2-x/cover.png"
+    summary: >-
+      An extended version of SNK's 1994 weapon fighting game Samurai Shodown II (Shin Samurai Spirits in Japan), made as a
+      patch for your own copy of the game. It adds seven game modes, both bosses as playable fighters, a full training mode,
+      extra colours with a colour editor, a large pause menu with move lists, options and cheats. The original game is still
+      all there, and every change can be turned off.
+    formats:
+      - "A BPS patch for the .neo file, for MiSTer, NeoSD and other flash carts"
+      - "For MAME: a BPS patch for each changed chip of the MAME set samsho2, plus a software-list entry (samsho2x)"
+      - "A README with the checksums of the original files the patches need and of the patched files"
+      - "Runs on MiSTer, flash carts and in MAME; works with the Universe BIOS"
+    build:
+      - "Needs your own Samurai Shodown II: either the .neo file or the chips of the MAME set samsho2; the page names the ROM by CRC32 9208E903. No game data is included"
+      - "Apply the patch with any BPS patcher, such as Floating IPS or Rom Patcher JS in the browser: the .neo patch to the .neo file, or each MAME patch to its chip"
+      - "Compare your files with the checksums in the README before and after patching"
+      - "The patched program ROM for MAME is split into two files in the standard order for large programs, so it also boots in emulators that couldn't load the earlier single 3 MB file"
+    controls:
+      - { key: "Hold B + confirm fighter", action: "First extra colour" }
+      - { key: "Hold C + confirm fighter", action: "Second extra colour" }
+      - { key: "Hold B + C + confirm fighter", action: "Your own colours from the colour editor" }
+    controlNotes:
+      - "Unlimited credits are on by default: no coins are needed"
+    options:
+      - { name: "Difficulty", value: "Game difficulty" }
+      - { name: "Rounds", value: "1 to 3" }
+      - { name: "Select time", value: "Character select timer" }
+      - { name: "Button layout", value: "Button layout" }
+      - { name: "Game rules", value: "Game rules" }
+      - { name: "Cheats", value: "Infinite POW and others" }
+    optionNotes:
+      - "Every option is saved: in the backup RAM on MVS and on the memory card on AES"
+    changes:
+      - title: "Seven game modes"
+        text: "ARCADE, VERSUS, TIME ATTACK, TRAINING, SURVIVAL, BOSS RUSH and WATCH."
+        items:
+          - "TIME ATTACK saves your best times"
+          - "SURVIVAL carries health over between fights and saves your best run"
+          - "BOSS RUSH: fights against the bosses"
+          - "WATCH: the CPU fights the CPU"
+      - title: "Both bosses playable"
+        text: >-
+          Kuroko and Mizuki get their own places on the character select and are fully playable, with their own intros,
+          story scenes and win quotes.
+      - title: "Training mode"
+        items:
+          - "Dummy can stand, crouch, jump, block or be CPU-controlled"
+          - "Record the dummy and play it back"
+          - "Guard after a hit"
+          - "Infinite health, max POW"
+          - "Damage readout and input display"
+        text: "A full practice mode:"
+      - title: "Extra colours and a colour editor"
+        text: "Two more colours for every fighter, plus your own colours made in the COLOUR EDITOR and used in fights."
+      - title: "Pause menu"
+        text: "The music stops while the menu is open."
+        items:
+          - "Restart the round or the match, back to the character select, quit game"
+          - "MOVE LIST for your fighter"
+          - "Game speed, music and sound on or off, button layout"
+          - "Cheats and SNK's own debug switches"
+      - title: "Options and cheats"
+        text: "Difficulty, rounds, select time, button layout, game rules and cheats such as infinite POW, all in plain sight, with no secret button codes."
+      - title: "Quality of life"
+        text: "Everything new can be switched off, so the original game can still be played."
+        items:
+          - "Switchable: the X title or the original, fixed or original English, boot logo, credits and every option"
+          - "All options saved, in the MVS backup RAM or on the AES memory card"
+          - "Endings gallery with every ending, viewable without unlocking"
+          - "Sound test with the cartridge music, each song by its real title"
+          - "Stats and nerdy stats about your games and the cartridge"
+          - "Unlimited credits by default"
+    history:
+      - version: "66b2851"
+        date: 2026-11-15
+        notes:
+          - "Download samsho2x_20261115_66b2851_release.zip (76 kB)"
+          - "Program ROM split into two files in the standard layout, so it boots in more emulators"
+
+- id: viewpoint-x
+  name: "Viewpoint X"
+  original: "Viewpoint"
+  from: "Neo Geo"
+  type: "Hack"
+  platform: "Neo Geo (AES / MVS)"
+  link: "https://nasprich.itch.io/viewpoint-x-neo-geo"
+  thumb: "images/tracker/viewpoint-x/cover.png"
+  author: "nasprich"
+  authorLink: "https://nasprich.itch.io/"
+  sheet:
+    checked: 2026-12-13
+    poster: "images/tracker/viewpoint-x/cover.png"
+    summary: >-
+      An extended version of Sammy's 1992 isometric shooter Viewpoint, made as a patch for your own copy of the game. It
+      adds a CPU wingman for two-player co-op, a large pause menu, options, cheats and saving on MVS and the AES memory card,
+      plus many smaller comforts. The original game is still all there, and every change can be turned off.
+    formats:
+      - "neo/: a BPS patch for the .neo file, for MiSTer, NeoSD and other flash carts"
+      - "mame/: a BPS patch for each changed chip of the MAME set viewpoin, plus a software-list entry (hash/neogeo.xml)"
+      - "README.txt with the checksums of the original files the patches need and of the patched files"
+      - "Runs on MiSTer, flash carts and in MAME; works with the Universe BIOS and, since a fix, with the stock BIOS too (tested by a player in RetroArch with Geolith)"
+    build:
+      - "Needs your own Viewpoint: either the .neo file or the chips of the MAME set viewpoin; no game data is included"
+      - "The .neo patch is made for 'Viewpoint (viewpoin).neo' from the Darksoft set, CRC32 110f9248"
+      - "Apply the patch with any BPS patcher, such as Floating IPS or Rom Patcher JS in the browser: the .neo patch to the .neo file, or each MAME patch to its chip"
+      - "Compare your files with the checksums in README.txt before and after patching"
+    controls:
+      - { key: "START (title screen)", action: "Opens the options; START again starts the game" }
+      - { key: "START or SELECT (in a game)", action: "Pause menu" }
+      - { key: "Any button (WATCH MODE)", action: "Take over from the CPU" }
+    controlNotes:
+      - "A second player can join at any time"
+      - "Unlimited credits are on by default: no coins are needed and no credit counter is shown"
+    options:
+      - { name: "Difficulty", value: "Game difficulty" }
+      - { name: "Lives", value: "Starting lives" }
+      - { name: "Start stage", value: "Stage to start on" }
+      - { name: "Start upgraded", value: "Begin with upgrades" }
+      - { name: "Button layout", value: "Button layout" }
+      - { name: "Rapid fire", value: "Rapid fire" }
+      - { name: "P2 colours", value: "Player 2 colours" }
+      - { name: "Respawn", value: "At the checkpoint or instantly" }
+      - { name: "Unlimited credits", value: "On by default" }
+      - { name: "TURBO", value: "Less slowdown; off keeps the original timing" }
+    optionNotes:
+      - "Every option is saved: in the backup RAM on MVS and on the memory card on AES"
+    changes:
+      - title: "CPU player 2"
+        text: >-
+          A computer-controlled wingman flies beside you in two-player co-op, at four skill levels: Beginner, Pilot,
+          Veteran and Ace.
+        items:
+          - "Keeps its distance, steers around walls and danger"
+          - "Collects pick-ups and uses charge shots on bosses"
+          - "A human second player can join at any time"
+      - title: "Pause menu"
+        text: "The music pauses while the menu is open."
+        items:
+          - "Jump to any stage, area or boss; restart the stage; quit game"
+          - "WATCH MODE: the CPU flies for you until you press any button"
+          - "Full power, rapid fire, slow motion, turbo, music and sound on or off, P2 colours"
+          - "Cheats and the game's own debug menu"
+      - title: "New options"
+        text: "Difficulty, lives, start stage, start upgraded, button layout, rapid fire, P2 colours, respawn at the checkpoint or instantly, unlimited credits and TURBO (see the options above)."
+      - title: "Cheats"
+        text: "Infinite bombs, keep satellites, super shot and more, all in plain sight in the menus, with no secret button codes."
+      - title: "Quality of life"
+        text: "Everything new can be switched off, so the original game can still be played."
+        items:
+          - "Switchable: the VIEWPOINT Xnas title or the original, fixed or original English, boot logo, credits, sound and every option"
+          - "All options saved, in the MVS backup RAM or on the AES memory card"
+          - "Sound test with the cartridge music, each song by its real title"
+          - "Stats and nerdy stats about your games and the cartridge"
+          - "Unlimited credits by default, with no credit counter on screen"
+    history:
+      - version: "1e677ae"
+        date: 2026-11-22
+        notes:
+          - "Download viewpointx_20261122_1e677ae_patches.zip (40 kB), with patches for both the .neo file and MAME"
+          - "Patched game now also boots with the stock BIOS, not only the Universe BIOS"
+
+- id: seraph-zero
+  name: "Seraph Zero"
+  original: "Seraph Zero"
+  type: "Homebrew"
+  platform: "Neo Geo (AES / MVS)"
+  link: "https://nasprich.itch.io/seraph-zero"
+  author: "nasprich"
+  authorLink: "https://nasprich.itch.io/"
+  thumb: "images/tracker/seraph-zero/cover.png"
+  sheet:
+    checked: 2026-12-13
+    poster: "images/tracker/seraph-zero/cover.png"
+    summary: >-
+      A new vertical shoot 'em up for the Neo Geo, released as a free download for MiSTer, MAME and Neo Geo flash
+      cartridges. It has seven stages of two areas each, six pilots with their own ships and voices, and six weapons,
+      for one player, two players, or one player with a CPU wingman.
+    formats:
+      - "One game download (238 MB) for MiSTer, MAME and the NeoSD, Darksoft and BackBit flash cartridges"
+      - "MiSTer: needs the 128 MB SDRAM module"
+      - "MAME: the MAME version comes with its own hash folder, since the game isn't in MAME's built-in list"
+      - "Also on the page: the soundtrack in FLAC (158 MB) and a wallpaper"
+    changes:
+      - title: "What the game offers"
+        text: "From the author's feature list:"
+        items:
+          - "A 786-megabit game (\"786 mega shock\")"
+          - "7 stages with their own enemies, music, sub-boss and boss; giant bosses with three forms each; secret levels and hidden zones"
+          - "6 pilots, 6 ships with their own bombs and traits, 6 weapons"
+          - "2 players at once, or 1 player with a CPU wingman"
+          - "Game modes: Story, Boss Rush, Practice, Watch, Score Attack"
+          - "6 difficulties, from Baby to Very Hard, and beyond"
+          - "Pilot bonds: flying together unlocks new conversations between pilots"
+          - "Fully voiced, with over 700 voice lines"
+          - "More than 20 achievements and over 60 cards to unlock (gallery, extras and more)"
+          - "TATE and YOKO: vertical or horizontal screen, 5 screen modes"
+          - "Many quality-of-life features"
+          - "Original pixel art and soundtrack"
+    known:
+      - "Doesn't run in NEO.emu on Android: it only runs the original games it knows, and the game is too big for it. The author suggests RetroArch with the FinalBurn Neo or MAME core, or MAME4droid with the MAME version's hash folder (untested)"
+      - "No Neo Geo CD version is planned for now; the author is looking into it, and it would have cut-down content"
+
+- id: the-perfect-fighter
+  name: "The Perfect Fighter Neo"
+  original: "The Perfect Fighter"
+  from: "Adobe Flash"
+  type: "Homebrew"
+  platform: "Neo Geo (AES / MVS)"
+  link: "https://towea-studio.itch.io/the-perfect-fighter-neogeo"
+  author: "Towea Studio"
+  authorLink: "https://towea-studio.itch.io/"
+  thumb: "images/tracker/the-perfect-fighter/cover.png"
+  sheet:
+    checked: 2026-12-13
+    poster: "images/tracker/the-perfect-fighter/cover.png"
+    summary: >-
+      A one-on-one fighting game for the Neo Geo, a remake of the author's own older Flash game, which can still be
+      played on flashkof.fr. The Neo Geo version has better graphics, sound and gameplay, and its character models
+      take after Street Fighter IV. It is still in development, and the downloads are demo builds (Demo V8) with four
+      selectable characters.
+    formats:
+      - "Demo V8 builds, one zip per target: Analogue Pocket, BackBit (MVS), Darksoft (MVS / AES), MAME, MiSTer / SuperStation ONE, NeoSD"
+      - "The author names the Geolith emulator (RetroArch) and a real console with a NeoSD as ways to play"
+      - "NeoSD: copy the .neo file to the SD card, not the zip"
+    known:
+      - "A player got garbled graphics on an AES with a NeoSD Pro; the author's NeoSD (not Pro) runs it fine, and the cause wasn't found"
+    history:
+      - version: "Demo V8"
+        date: 2026-12-10
+        notes:
+          - "Billed as the final demo"
+          - "Better AI and lower difficulty"
+          - "Dashing pushes the opponent back and allows sliding attacks"
+          - "Better combo system"
+          - "A new character on the selection grid; selectable characters cut to 4 to keep it a demo"
+          - "Some background elements are now animated"
+      - version: "Demo v6.0"
+        date: 2026-11-22
+        notes:
+          - "Better AI opponent and gameplay feel"
+          - "Some glitches fixed"
+      - version: "Demo v5"
+        date: 2026-10-16
+        notes:
+          - "Ricardo added"
+          - "Options, top 10, versus screen, arcade mode, continue screen and game over screen added"
+          - "Better AI"
+
+- id: beast-busters-neo
+  name: "Beast Busters NG"
+  original: "Beast Busters"
+  from: "SNK arcade"
+  type: "Recomp / Port"
+  platform: "Neo Geo (AES / MVS / CD)"
+  link: "https://pepalacant.itch.io/beast-busters-arcade-neogeo-conversion"
+  author: "PepAlacant"
+  authorLink: "https://pepalacant.itch.io/"
+  thumb: "images/tracker/beast-busters-neo/cover.jpg"
+  sheet:
+    checked: 2026-12-13
+    poster: "images/tracker/beast-busters-neo/cover.jpg"
+    summary: >-
+      SNK's 1989 rail shooter, converted to the Neo Geo. Like Mechanized Attack, it ran on hardware close to the
+      Neo Geo, with the same kind of sprite graphics and the same sound chip, so the author calls it an almost
+      direct port. It comes as patches that build a Neo Geo cartridge file from the arcade ROMs, plus a Neo Geo CD
+      version.
+    formats:
+      - "Beast Busters NG.bps: builds Beast Busters NG.neo (TerraOnion NeoBuilder format) for NeoSD (MVS or AES), the MiSTer Neo Geo core and emulators that load .neo files"
+      - "Beast Busters NG.ips (10 MB): also offered; the page doesn't say what it applies to"
+      - "Beast Busters NG V1.0.zip (2.3 MB)"
+      - "Beast Busters CD V 1.0.zip: the Neo Geo CD version"
+    build:
+      - "Needs the parent (World) MAME set bbusters.zip; the clones bbustersj, bbustersu, bbustersua and bbustersja won't work"
+      - "Unzip it into an empty folder and check the 22 files by size and CRC32 (listed on the page); leave out any extra files such as an EEPROM file. bb-6 to bb-9 share one CRC32, which is normal"
+      - "Join the files into one file, bbusters.bin, in the exact order given on the page (cat on macOS/Linux, copy /b in the Windows Command Prompt, not PowerShell); don't use wildcards, since the sort order could differ"
+      - "The result must be 7,274,496 bytes with CRC32 cf0ef6d3, or the patch refuses to apply"
+      - "Apply the .bps to bbusters.bin with any BPS patcher (Rom Patcher JS in the browser, MultiPatch on macOS, Floating IPS on Windows/Linux) and save the result with the .neo extension"
+      - "The patcher checks the CRC32 of source and result, so a run without errors means the .neo is correct"
+    controlNotes:
+      - "There is no light gun support on any Neo Geo system"
+    history:
+      - version: "1.0"
+        notes:
+          - "Cartridge patch release; a Neo Geo CD version (V 1.0) was added later"
+
+- id: mechanized-attack-neo
+  name: "Mechanized Attack NG"
+  original: "Mechanized Attack"
+  from: "SNK arcade"
+  type: "Recomp / Port"
+  platform: "Neo Geo (AES / MVS / CD)"
+  link: "https://pepalacant.itch.io/mechanized-attack-conversion-to-neogeo"
+  author: "PepAlacant"
+  authorLink: "https://pepalacant.itch.io/"
+  thumb: "images/tracker/mechanized-attack-neo/cover.png"
+  sheet:
+    checked: 2026-12-13
+    poster: "images/tracker/mechanized-attack-neo/cover.png"
+    summary: >-
+      SNK's 1989 rail shooter, converted to the Neo Geo. Its arcade board already used sprite scaling much like the
+      Neo Geo, and the music is rebuilt on the Neo Geo's sound chip so that it sounds the same as the arcade. It comes
+      as patches that build a Neo Geo cartridge file from the arcade ROMs, plus a Neo Geo CD version.
+    formats:
+      - "Mechanized Attack NG.bps: builds Mechanized Attack NG.neo (TerraOnion NeoBuilder format) for NeoSD (MVS or AES), the MiSTer Neo Geo core and emulators that load .neo files"
+      - "Mechanized Attack NG.ips (5.6 MB): also offered; the page doesn't say what it applies to"
+      - "Mechanized Attack NG v1.0.zip (1.2 MB)"
+      - "Mechanized Attack CD (V 1.0).zip: the Neo Geo CD version"
+    build:
+      - "Needs the parent (World) MAME set mechatt.zip; the clones mechattj, mechattu and mechattu1 won't work"
+      - "Unzip it into an empty folder and check the 15 files by size and CRC32 (listed on the page); leave out any extra files such as an EEPROM file. ma_8 and ma_9 share one CRC32, which is normal"
+      - "Join the files into one file, mechatt.bin, in the exact order given on the page (cat on macOS/Linux, copy /b in the Windows Command Prompt, not PowerShell); don't use wildcards, since the sort order could differ"
+      - "The result must be 4,063,232 bytes with CRC32 7d927da8, or the patch refuses to apply"
+      - "Apply the .bps to mechatt.bin with any BPS patcher (Rom Patcher JS in the browser, MultiPatch on macOS, Floating IPS on Windows/Linux) and save the result with the .neo extension"
+      - "The patcher checks the CRC32 of source and result, so a run without errors means the .neo is correct"
+    controls:
+      - { key: "Stick", action: "Move the crosshair" }
+      - { key: "C / D", action: "Raise or lower the crosshair speed" }
+    controlNotes:
+      - "There is no light gun support on any Neo Geo system"
+    changes:
+      - title: "Sound rebuilt for the Neo Geo chip"
+        text: >-
+          The arcade uses a YM2608, a relative of the Neo Geo's YM2610 with 6 FM channels instead of 4 and built-in
+          rhythm sounds. The port uses the Neo Geo's own FM channels, moves the rhythm samples over, and plays the one
+          missing FM channel through a spare ADPCM-A channel. The result sounds the same as the arcade.
+      - "An options menu at the start, an on-screen crosshair, and several crosshair speeds are new"
+    known:
+      - "Some slowdown that the arcade doesn't have"
+      - "Some sprite priorities still need adjusting"
+    history:
+      - version: "1.0"
+        notes:
+          - "Cartridge patch release; a Neo Geo CD version (V 1.0) was added later. The page still lists the project as in development"
+
+- id: street-smart-neo
+  name: "Street Smart NG"
+  original: "Street Smart"
+  from: "SNK arcade"
+  type: "Recomp / Port"
+  platform: "Neo Geo (AES / MVS / CD)"
+  link: "https://pepalacant.itch.io/street-smart-neogeo-conversion"
+  author: "PepAlacant"
+  authorLink: "https://pepalacant.itch.io/"
+  thumb: "images/tracker/street-smart-neo/cover.png"
+  sheet:
+    checked: 2026-12-13
+    poster: "images/tracker/street-smart-neo/cover.png"
+    summary: >-
+      SNK's pre-Neo Geo fighting game, in which a proto-Takuma fights for a martial arts title, converted to the Neo
+      Geo. Its arcade hardware is similar to the Neo Geo but uses OPL sound, so the author rebuilt the whole
+      soundtrack on the Neo Geo's own sound chip. It comes as ready .neo cartridge files and a Neo Geo CD version.
+    formats:
+      - "Street Smart NG.neo: cartridge file; tested on NeoSD and the MiSTer Neo Geo core"
+      - "Street Smart NG (Better Sound Balance).neo: the same with an improved, better balanced sound driver"
+      - "Street Smart CD.zip: the Neo Geo CD version"
+    changes:
+      - title: "Native soundtrack"
+        text: >-
+          The music is redone with the Neo Geo's FM, ADPCM-A, PSG and ADPCM-B channels instead of a streamed recording,
+          using many sounds and samples taken from Fatal Fury.
+    known:
+      - "A player heard distorted music with the first .neo on an MVS with a BackBit Platinum cartridge (sound effects were fine). The author can't test a BackBit and added the Better Sound Balance version; it is unknown whether that fixes it"
+
+- id: tiger-road-neo
+  name: "Tiger Road NG"
+  original: "Tiger Road"
+  from: "Capcom arcade"
+  type: "Recomp / Port"
+  platform: "Neo Geo (AES / MVS / CD)"
+  link: "https://pepalacant.itch.io/tiger-road-arcade-neogeo-conversion"
+  author: "PepAlacant"
+  authorLink: "https://pepalacant.itch.io/"
+  thumb: "images/tracker/tiger-road-neo/cover.png"
+  sheet:
+    checked: 2026-12-13
+    poster: "images/tracker/tiger-road-neo/cover.png"
+    summary: >-
+      Capcom's arcade action game, converted to the Neo Geo, where according to the author it runs perfectly. The
+      arcade board predates the CPS1 and uses a 68000 CPU like the Neo Geo, so the game code converted easily; the
+      sound took the most work. It comes as .neo cartridge files with a choice of the arcade or an arranged soundtrack,
+      plus Neo Geo CD versions of both.
+    formats:
+      - "Tiger Road Arcade MUSIC.neo: the original arcade soundtrack, played natively on the YM2610 (no ADPCM-B recording)"
+      - "Tiger Road NeoGeo MUSIC.neo: an arranged soundtrack, with drums made by the YM2610 itself"
+      - "Tiger Road NG.neo: the complete ROM, uploaded again after a fix"
+      - "TIGER ROAD ARCADE (FIX2).zip and TIGER ROAD NEOGEO (FIX2).zip: Neo Geo CD versions with the arcade or the arranged music"
+    optionNotes:
+      - "AES: an options menu appears when the game starts, with several soft DIP settings"
+      - "MVS: the same settings, including the music choice, are in the MVS system menu's soft DIP settings, as for any other game"
+    options:
+      - { name: "Music", value: "The original arcade soundtrack (streamed on the ADPCM-B channel at 33 kHz) or a native Neo Geo version (FM, PSG and ADPCM-A)" }
+    changes:
+      - title: "Music"
+        text: >-
+          First the arcade music was moved entirely to the Neo Geo's ADPCM-B channel as a 33 kHz recording, with a native
+          FM version to choose in the options. Because of looping problems and lack of space in the M1 ROM, the author then
+          made two separate ROMs that both play music natively on the YM2610, without ADPCM-B recordings: one with the
+          arcade soundtrack and one with an arranged soundtrack.
+    history:
+      - version: "FIX2"
+        notes:
+          - "Neo Geo CD versions: music no longer stops when moving from one room to the next (for example in the palace in stage 1)"
+
+- id: bubble-bobble-neo
+  name: "Bubble Bobble NG"
+  original: "Bubble Bobble"
+  from: "Taito arcade"
+  type: "Recomp / Port"
+  platform: "Neo Geo (AES / MVS)"
+  link: "https://pepalacant.itch.io/bubble-booble-arcade-conversion-to-megadrive"
+  thumb: "images/tracker/bubble-bobble-neo/cover.png"
+  author: "PepAlacant"
+  authorLink: "https://pepalacant.itch.io/"
+  sheet:
+    checked: 2026-12-13
+    poster: "images/tracker/bubble-bobble-neo/cover.png"
+    summary: >-
+      A fan port of Taito's arcade Bubble Bobble to the Neo Geo, based on the arcade version and keeping all its game
+      logic and mechanics. It adds an optional "Sybubblun" sound mode with music from the X68000 version. The same page
+      also has a Mega Drive version of the port.
+    formats:
+      - "Bubble Bobble NG (V 1.0).neo: the Neo Geo cartridge in one .neo file (15 MB)"
+      - "Bubble Bobble MD (V 1.0).bin: the Mega Drive version (4 MB)"
+    changes:
+      - title: "Sybubblun sound mode"
+        text: >-
+          An optional sound mode based on the hidden Sybubblun mode of the X68000 version, where Bub and Bob turn into
+          small Syvalion-style dragons. Only its music is included for now; the author may add the full mode later.
+      - "On the Neo Geo, the music is played back as recorded ADPCM-B audio"
+      - "The Neo Geo version runs steadily throughout"
+    known:
+      - "A few details may still need tweaking"
+      - "Mega Drive version only: a slight slowdown between stages, some objects in approximate colours (palette limits), and some sound effects moved to the PSG chip"
+    history:
+      - version: "V 1.0"
+        notes:
+          - "Neo Geo and Mega Drive versions"
+
+- id: ginga-ninkyouden-neo
+  name: "Ginga Ninkyouden NG"
+  original: "Ginga Ninkyouden"
+  from: "Jaleco arcade"
+  type: "Recomp / Port"
+  platform: "Neo Geo (AES / MVS / CD)"
+  link: "https://pepalacant.itch.io/ginga-ninkyouden-neogeo-conversion"
+  thumb: "images/tracker/ginga-ninkyouden-neo/cover.jpg"
+  author: "PepAlacant"
+  authorLink: "https://pepalacant.itch.io/"
+  sheet:
+    checked: 2026-12-13
+    poster: "images/tracker/ginga-ninkyouden-neo/cover.jpg"
+    summary: >-
+      A fan-made native Neo Geo version of Jaleco's arcade game Ginga Ninkyouden, which was never released in the West.
+      The game is a hard, comic parody styled like a film or anime, with title cards, interludes and cameos from Japanese
+      pop culture such as Godzilla, Kenshiro, Antonio Inoki, a Gundam Zaku, Joe Yabuki, Jigen, Saki Asamiya, Rambo and
+      Jason Voorhees, plus a copy of the Maison Ikkoku boarding house. The music was rewritten for the Neo Geo's own sound chip instead of being recorded as samples.
+    formats:
+      - "Ginga Ninkyouden NG.neo: the cartridge version in one .neo file (12 MB)"
+      - "Ginga CD.zip: a Neo Geo CD version (401 MB)"
+    changes:
+      - title: "Sound"
+        text: >-
+          The arcade game used OPL (MSX-AUDIO) and PSG sound chips. Instead of recording the music as ADPCM-B samples,
+          as is usual for such ports, it was converted to the Neo Geo's OPNB chip:
+        items:
+          - "The 4 FM channels play the music"
+          - "ADPCM-A fills in the FM sounds that are missing"
+          - "The PSG plays the sound effects"
+          - "ADPCM-B plays the voices"
+
+- id: fight-fever-cd
+  name: "Fight Fever CD"
+  original: "Fight Fever"
+  from: "Neo Geo MVS"
+  type: "Recomp / Port"
+  platform: "Neo Geo CD"
+  link: "https://pepalacant.itch.io/fight-fever-neogeo-cd-conversion"
+  thumb: "images/tracker/fight-fever-cd/cover.png"
+  author: "PepAlacant"
+  authorLink: "https://pepalacant.itch.io/"
+  sheet:
+    checked: 2026-12-13
+    poster: "images/tracker/fight-fever-cd/cover.png"
+    summary: >-
+      A Neo Geo CD conversion of Fight Fever, a fighting game that only came out on MVS cartridge. It was made by the
+      Korean company Viccom with SNK and uses the Art of Fighting sound driver. The game is small, so moving it to CD was
+      fairly straightforward.
+    formats:
+      - "Fight Fever (FIX).zip: the Neo Geo CD disc image (516 MB)"
+    history:
+      - version: "FIX"
+        notes:
+          - "The current download is a fixed version"
+
+- id: panic-bomber-cd
+  name: "Panic Bomber CD"
+  original: "Panic Bomber"
+  from: "Neo Geo MVS"
+  type: "Recomp / Port"
+  platform: "Neo Geo CD"
+  link: "https://pepalacant.itch.io/panic-bomber-neogeo-cd-conversion"
+  thumb: "images/tracker/panic-bomber-cd/cover.png"
+  author: "PepAlacant"
+  authorLink: "https://pepalacant.itch.io/"
+  sheet:
+    checked: 2026-12-13
+    poster: "images/tracker/panic-bomber-cd/cover.png"
+    summary: >-
+      A Neo Geo CD conversion of Panic Bomber, the Bomberman puzzle game by Eighting and Hudson Soft that came out only
+      on MVS cartridge. The page gives no further details. It is a free fan conversion.
+    formats:
+      - "Panic Bomber.zip: the Neo Geo CD disc image (83 MB)"
+
+- id: money-idol-exchanger-cd
+  name: "Money Idol Exchanger CD"
+  original: "Money Idol Exchanger"
+  from: "Neo Geo MVS"
+  type: "Recomp / Port"
+  platform: "Neo Geo CD"
+  link: "https://pepalacant.itch.io/money-idol-exchanger-mvs-to-cd-conversion"
+  thumb: "images/tracker/money-idol-exchanger-cd/cover.png"
+  author: "PepAlacant"
+  authorLink: "https://pepalacant.itch.io/"
+  sheet:
+    checked: 2026-12-13
+    poster: "images/tracker/money-idol-exchanger-cd/cover.png"
+    summary: >-
+      A Neo Geo CD conversion of Face's puzzle game Money Idol Exchanger, which came out only on MVS cartridge. A new menu
+      cuts down loading times. It works with the NeoCD SD Loader; the author could not test it on real CDs.
+    formats:
+      - "Money Puzzle Idol Exchanger v1.0.zip: the Neo Geo CD disc image (192 MB)"
+      - "Tested with the NeoCD SD Loader; not tested on a burned CD"
+    changes:
+      - "A menu on the main screen lets you pick DEMO GAME or START GAME directly, to save loading time"
+    known:
+      - "Tested by the author, but there may be errors he did not find"
+    history:
+      - version: "v1.0"
+
+- id: super-dodge-ball-cd
+  name: "Super Dodge Ball CD"
+  original: "Super Dodge Ball"
+  from: "Neo Geo MVS"
+  type: "Recomp / Port"
+  platform: "Neo Geo CD"
+  link: "https://pepalacant.itch.io/super-dodgeball-neogeo-cd-version"
+  thumb: "images/tracker/super-dodge-ball-cd/cover.png"
+  author: "PepAlacant"
+  authorLink: "https://pepalacant.itch.io/"
+  sheet:
+    checked: 2026-12-13
+    poster: "images/tracker/super-dodge-ball-cd/cover.png"
+    summary: >-
+      A Neo Geo CD conversion of Technos's Super Dodge Ball, which only came out on MVS cartridge. It aims for the style of
+      Neo Geo CD games of the time, while other conversions of the game (such as Teo Tormo's) focus on quick play. It runs
+      with the NeoCD SD Loader and on MiSTer; the author has not tested a real disc.
+    formats:
+      - "Super Dodge Ball (V 1.0).zip: the Neo Geo CD disc image (385 MB)"
+      - "SUPERDODGEBALL CD 01.bin (UPGRADE V1.1 FIX).bin.zip: an updated data track for version 1.1 (23 MB)"
+      - "Tested with the NeoCD SD Loader and on the MiSTer FPGA; not tested on a burned CD"
+    tips:
+      - title: "MiSTer start-up"
+        text: >-
+          The MiSTer core can have trouble at start-up with 4x read speed. Set it to 2x for loading, then switch back to
+          4x and it works.
+    known:
+      - "Loading times are long; the author is thinking about a shortcut mode for people playing from real discs"
+      - "Some sounds never play: the sounds on the ADPCM-B channel were removed and not moved to ADPCM-A, which would have made the port impossible"
+    history:
+      - version: "V 1.0"
+      - version: "V1.1"
+        notes:
+          - "Fix, delivered as a replacement track 01 file"
+
+- id: kabuki-klash-cd-restoration
+  name: "Kabuki Klash CD Restoration + Shortcut Mode"
+  original: "Far East of Eden: Kabuki Klash"
+  from: "Neo Geo"
+  type: "Hack"
+  platform: "Neo Geo CD"
+  link: https://pepalacant.itch.io/kabuki-klash-neogeo-cd-restoration
+  thumb: images/tracker/kabuki-klash-cd-restoration/cover.png
+  author: "PepAlacant"
+  authorLink: https://pepalacant.itch.io/
+  sheet:
+    checked: 2026-12-13
+    poster: images/tracker/kabuki-klash-cd-restoration/cover.png
+    summary: >-
+      A patch for the Neo Geo CD version of Kabuki Klash that puts back what the CD release cut from the cartridge game.
+      Stage details and breakable objects missing on CD are restored, such as the ripples and splashes when walking on water.
+      It also adds a Shortcut mode and faster loading, for people who still play from real discs.
+    formats:
+      - "One BPS patch for track 1 of the Neo Geo CD game (version 1.0, 3.1 MB)"
+    build:
+      - "Source file: track 1 of \"Far East of Eden - Tengai Makyou Shinden / Kabuki Klash (Japan) (En,Ja).bin\" from the Redump set, MD5 05b28a8ad96b11542b04dcebd11e07d0"
+      - "Apply the BPS patch to that track with Floating IPS (Flips) or the web-based Rom Patcher JS"
+      - "The author says the patch only works on the exact Redump files; other rips give a broken result"
+    changes:
+      - title: "Restored stages"
+        text: >-
+          The CD version left out parts of the stages and the breakable objects. The patch brings them back, for
+          example the ripples and splashes when a fighter walks on water.
+      - title: "Shortcut mode"
+        text: "A new mode that cuts loading so the game runs more smoothly from a real disc."
+      - "Faster loading overall"
+    history:
+      - version: "1.0"
+        notes:
+          - "Faster loading"
+          - "Better Shortcut mode, now with the animations and all the restorations"
+
+- id: quiz-detective-translations
+  name: "Quiz Daisousasen & Quiz Meitantei Neo & Geo translations"
+  original: "Quiz Daisousasen: The Last Countdown / Quiz Meitantei Neo & Geo"
+  from: "Neo Geo"
+  type: "Hack"
+  platform: "Neo Geo (AES / MVS / CD)"
+  link: https://pepalacant.itch.io/neogeo-quiz-games-translation-to-spanish-and-english-cd
+  thumb: images/tracker/quiz-detective-translations/cover.jpg
+  author: "PepAlacant"
+  authorLink: https://pepalacant.itch.io/
+  sheet:
+    checked: 2026-12-13
+    poster: images/tracker/quiz-detective-translations/cover.jpg
+    summary: >-
+      Spanish, English and Portuguese translations of SNK's first two Neo Geo quiz games, Quiz Daisousasen: The Last
+      Countdown and Quiz Meitantei Neo & Geo, which were only released in Japan. The questions were rewritten for Western
+      players: general knowledge, film, sport and history now fit a Western audience, while the manga and video game
+      questions stay. There are IPS patches for the cartridge games and ready-made Neo Geo CD conversions of both.
+    formats:
+      - "Cartridge: IPS patches in Spanish and English for both games (one zip), plus Portuguese IPS patches for each game"
+      - "Neo Geo CD conversion of Quiz Meitantei Neo & Geo, in English and in Spanish"
+      - "Neo Geo CD conversion of Quiz Daisousasen: The Last Countdown, in English (Quiz Last Countdown) and in Spanish (Quiz Contrarreloj)"
+      - "Portuguese Neo Geo CD versions of both games: track 1 only"
+    build:
+      - "The cartridge patches are made for the games as .neo files; apply the IPS to the .neo file"
+      - "The CD conversions are complete downloads"
+      - "For the Portuguese CD versions, use track 1 from the Portuguese download and the audio tracks of the English CD version"
+    changes:
+      - title: "Questions adapted, not just translated"
+        text: >-
+          The originals are full of Japanese culture of the time, so a literal translation would mean little to Western
+          players. Questions on general culture, film, sport, events and history were replaced with ones that fit a Western
+          context; questions about manga and video games were kept.
+        items:
+          - "Spanish versions: international topics plus topics from Spain and Latin America"
+          - "English versions: a broader international mix"
+      - "Story text scrolls as fast as in the original game"
+
+- id: quiz-maruko-kof-translations
+  name: "Quiz Chibi Maruko-chan & Quiz King of Fighters translations"
+  original: "Quiz Chibi Maruko-chan / Quiz King of Fighters"
+  from: "Neo Geo"
+  type: "Hack"
+  platform: "Neo Geo (AES / MVS / CD)"
+  link: https://pepalacant.itch.io/quiz-maruko-chan-and-quiz-kof-neogeo-translations-spa-eng
+  thumb: images/tracker/quiz-maruko-kof-translations/cover.png
+  author: "PepAlacant"
+  authorLink: https://pepalacant.itch.io/
+  sheet:
+    checked: 2026-12-13
+    poster: images/tracker/quiz-maruko-kof-translations/cover.png
+    summary: >-
+      English and Spanish translations of the last two Neo Geo quiz games, Quiz Chibi Maruko-chan (by Takara) and Quiz
+      King of Fighters (by Saurus), with Portuguese and Japanese versions added later. As with the author's Quiz
+      Daisousasen and Quiz Meitantei translations, the questions were adapted to topics familiar to Western players.
+      There are IPS patches for the cartridge games, patches for the Neo Geo CD release of Quiz King of Fighters, and a
+      Neo Geo CD version of Quiz Chibi Maruko-chan.
+    formats:
+      - "Cartridge: IPS patches for Quiz Chibi Maruko-chan and Quiz King of Fighters, in English and in Spanish"
+      - "Quiz King of Fighters CD: patches for the Neo Geo CD release (a first set and a fixed set)"
+      - "Quiz King of Fighters CD: fixed downloads in Spanish and English, and a Portuguese download (track 1 only)"
+      - "Quiz Chibi Maruko-chan CD: full Neo Geo CD versions in English and Spanish, plus fixed downloads in English, Spanish, Japanese and Portuguese"
+      - "A Japanese CD download marked as for testing"
+    build:
+      - "Cartridge: apply the IPS patch to the game's .neo file"
+      - "Quiz King of Fighters CD: apply the patches to \"Quiz King of Fighters (Japan) (Track 01).bin\", 24,371,424 bytes, MD5 b87f33515015fdc802e41aa0b551807d"
+      - "For the Portuguese and Japanese CD versions, use the audio tracks of the English CD version"
+    changes:
+      - title: "Questions adapted, not just translated"
+        text: >-
+          Both games were made for a Japanese audience, so the questions were changed to topics more familiar to Western
+          players, as in the author's earlier quiz translations.
+    known:
+      - title: "Portuguese version only partly translated"
+        text: >-
+          Only the questions and answers are in Portuguese; the options, the opening and the story stay in English, because
+          the Portuguese version was built on the English one. The author plans to fix this later.
+
+- id: savage-reign-cd-shortcut
+  name: "Savage Reign CD Shortcut Mode"
+  original: "Savage Reign"
+  from: "Neo Geo"
+  type: "Hack"
+  platform: "Neo Geo CD"
+  link: https://pepalacant.itch.io/savage-reign-neogeo-cd-shortcut-mode
+  thumb: images/tracker/savage-reign-cd-shortcut/cover.png
+  author: "PepAlacant"
+  authorLink: https://pepalacant.itch.io/
+  sheet:
+    checked: 2026-12-13
+    poster: images/tracker/savage-reign-cd-shortcut/cover.png
+    summary: >-
+      A patch for the Neo Geo CD version of Savage Reign that tackles its long loading times. It adds two Shortcut modes
+      that trim the character select screen so matches load faster. Loading is also reworked in general, so the normal
+      mode gets a little quicker too.
+    formats:
+      - "One BPS patch for track 1 of the Neo Geo CD game (195 kB)"
+    build:
+      - "Source file: \"Fuuun Mokushiroku - Kakutou Sousei ~ Savage Reign (World) (En,Ja,Es,Pt) (Track 01).bin\" from the Redump set"
+      - "Apply the BPS patch to that track, for example with Floating IPS (Flips) or Rom Patcher JS"
+      - "The author says it only works with the exact Redump files; a patched other rip can freeze the console"
+    changes:
+      - title: "SHORTCUT ON"
+        text: "A simpler character select screen that loads faster."
+      - title: "SHORTCUT +"
+        text: >-
+          The character select screen is cut to the bare minimum and is never shown again between matches, so fights follow
+          one after another with even shorter loading.
+      - title: "Faster loading overall"
+        text: "The game no longer throws away data it already has in memory, which also speeds up the normal mode a little."
+
+- id: zintrick-cd-music
+  name: "Oshidashi Zintrick with CD Music"
+  original: "Oshidashi Zintrick"
+  from: "Neo Geo CD"
+  type: "Hack"
+  platform: "Neo Geo (AES / MVS)"
+  link: https://pepalacant.itch.io/oshidashi-zintrick-for-neogeo-mvsaes-with-cd-music
+  thumb: images/tracker/zintrick-cd-music/cover.png
+  author: "PepAlacant"
+  authorLink: https://pepalacant.itch.io/
+  sheet:
+    checked: 2026-12-13
+    poster: images/tracker/zintrick-cd-music/cover.png
+    summary: >-
+      A patch for the cartridge (MVS / AES) version of Oshidashi Zintrick that adds the music of the Neo Geo CD release.
+      The CD game has its music only as CD audio, with no sound chip versions of the tunes. The patch therefore streams
+      the CD music through the Neo Geo's ADPCM-B sample channel.
+    formats:
+      - "One BPS patch, ZINTRICK NG.bps (14 MB), for the cartridge game as a .neo file"
+    build:
+      - "Source file: zintrckb.neo, CRC32 5CEA990F"
+      - "Apply the BPS patch to that .neo file"
+    changes:
+      - title: "CD music on the cartridge"
+        text: "The Neo Geo CD soundtrack plays on the cartridge version, streamed as ADPCM-B samples."
+
