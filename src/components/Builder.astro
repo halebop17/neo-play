@@ -12,7 +12,7 @@ const href = (src: string) => (/^https?:/.test(src) ? src : import.meta.env.BASE
   </p>
   {recipe.input.about?.length ? <ul class="about">{recipe.input.about.map((a) => <li>{a}</li>)}</ul> : null}
 
-  <p class="notice browser-note">Use this builder in <strong>Chrome</strong> on a computer, to avoid problems.</p>
+  <p class="notice browser-note">Use this builder in <strong>Chrome</strong> browser on your Mac or PC, do not use other browsers to avoid issues.</p>
   <div class="step-title">1. Choose what to build <button type="button" class="link all">Select all</button></div>
   <div class="formats">
     {recipe.formats.map((f) => (
