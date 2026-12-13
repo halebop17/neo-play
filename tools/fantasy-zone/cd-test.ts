@@ -1,4 +1,4 @@
-// Node test of the Neo Geo CD build: the CD program, the disc writer and the music tracks, compared with the 1.0 release.
+// Node test of the Neo Geo CD build: the CD program, the disc writer and the music tracks, compared with the 1.0.1 release.
 //   bundle: npx esbuild cd-test.ts --bundle --platform=node --format=esm --outfile=cd-test.mjs
 //   run (from the repo root: it reads public/data/fantasy-zone):
 //           node cd-test.mjs <fantzone.zip> <release fzneo.zip> <release disc folder (fz.bin, fz.cue, trackNN.wav)> <recordings> [tracks out]

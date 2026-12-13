@@ -1,13 +1,18 @@
 import { sha1 } from '../core/checksum';
 import type { Recipe } from '../core/types';
+import { addIntroSound, addIntroTiles, loadIntro } from '../core/intro';
 
 // The release's cartridge files these steps must give (the V-ROM may differ by a last bit: see sound.ts)
 const RELEASE = {
-  c1: 'f9e151fac1c6c525d2cc24ddcf63b4457cec8903',
-  c2: '2bf699e1bff39adaa582bb66cb83c067f73358f6',
+  c1: 'b82248060e22008503a6ed01c229be03bad61d62',
+  c2: 'b1d541ff949fdfb6c7d6c8e3fd70e6aed65fec52',
   s1: '2e778082974d1100da53420bfe8b70ea6c177c40',
-  m1: 'a58a023636449c0500c8230fdba30136276b0665',
+  m1: '0be8b7ced819337975c35890dd4a95c823290e5e',
 };
+
+// where 1.0.1 puts the halebop intro (neofantzone recomp/tools/intro_merge.py): its tiles past the game's last tile, its sound between the
+// effects and the music; its script is in P1 (the patch) and its driver command in M1
+const INTRO = { tileBase: 0x6B00, vromAt: 0x60000 };
 
 /** the builder's data files (numbers only, and the port's own M1): public/data/fantasy-zone */
 async function data(name: string): Promise<Uint8Array> {
@@ -21,7 +26,7 @@ const rom = (name: string, crc: string) => ({ name, crc, size: 0x8000 });
 
 const recipe: Recipe = {
   id: 'fantasy-zone',
-  version: '1.0',
+  version: '1.0.1',
   input: {
     label: 'fantzone.zip (Rev A)',
     kind: 'MAME romset',
@@ -83,7 +88,7 @@ const recipe: Recipe = {
     const [{ buildP1, buildCdProgram }, { buildGfx }, { makeVrom }, { packageRelease }, cd, cdTracks, { saveFile }] = await Promise.all([
       import('./prom'), import('./gfx'), import('./sound-browser'), import('./package'), import('./cd'), import('./cd-tracks'), import('../core/folder'),
     ]);
-    const [patch, plan, m1, progPatch] = await Promise.all([data('p1-patch.bin'), data('gfx-plan.bin'), data('fz-m1.m1'),
+    const [patch, plan, m1, intro, progPatch] = await Promise.all([data('p1-patch.bin'), data('gfx-plan.bin'), data('fz-m1.m1'), loadIntro(),
       wantCd ? data('prog-patch.bin') : undefined]);
     const check = async (name: keyof typeof RELEASE, b: Uint8Array) => {
       if ((await sha1(b)) !== RELEASE[name]) throw new Error(`${name.toUpperCase()} came out different from the release: please report this`);
@@ -104,6 +109,7 @@ const recipe: Recipe = {
     }
     ctx.progress(0.02, 'Graphics…');
     const g = buildGfx(files, plan);
+    addIntroTiles(g.c1, g.c2, intro, INTRO);
     for (const k of ['c1', 'c2', 's1'] as const) await check(k, g[k]);
     await check('m1', m1);
     ctx.log('Graphics (C1, C2, S1) and sound driver (M1): identical to the release.');
@@ -113,6 +119,8 @@ const recipe: Recipe = {
       if ((await sha1(wav)) === cdTracks.SOUND_CD.tracks[n - 2]) tracksSame++;
       await saveFile(cdDir, cdTracks.trackName(n), wav);
     }));
+
+    addIntroSound(sound.vrom, intro, INTRO);
 
     ctx.progress(0.92, 'Packing…');
     const status = (same: boolean, what: string) => `STATUS: ${recipe.version}, built in your browser by the Neo Play ROM builder from your fantzone romset\n`

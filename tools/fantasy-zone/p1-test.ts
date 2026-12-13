@@ -5,7 +5,7 @@ import { createHash } from 'node:crypto';
 import { unzipSync } from 'fflate';
 import { buildP1, swap16 } from '../../src/builders/fantasy-zone/prom';
 
-const WANT = '1268f7e773e2be370be5998bc81a87fd93cf7e0d';     // fz-p1.p1 in the 1.0 release's fzneo.zip
+const WANT = '1e54ac5dc160c40b8a9563f94d24599255efad07';     // fz-p1.p1 in the 1.0.1 release's fzneo.zip
 const [zip, patch] = process.argv.slice(2);
 const files = new Map<string, Uint8Array>();
 for (const [k, v] of Object.entries(unzipSync(readFileSync(zip)))) if (!k.includes('__MACOSX')) files.set(k.split('/').pop()!, v);

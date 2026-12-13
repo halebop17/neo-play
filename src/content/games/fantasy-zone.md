@@ -4,7 +4,7 @@ blurb: Sega's 1986 arcade classic, with the original arcade program running on t
 platform: Neo Geo (AES / MVS / CD)
 source: Sega System 16A arcade (MAME set fantzone)
 genre: Shoot 'em up
-status: "1.0"
+status: "1.0.1"
 order: 1
 origin: Sega System 16A
 released: true

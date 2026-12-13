@@ -1,6 +1,16 @@
 # Fantasy Zone builder tools
 
-The builder (`src/builders/fantasy-zone/recipe.ts`) makes the 1.0 release from the player's `fantzone` romset, all in the browser:
+The builder (`src/builders/fantasy-zone/recipe.ts`) makes the 1.0.1 release from the player's `fantzone` romset, all in the browser.
+
+**1.0.1 (2026-12-13): the halebop intro.** 1.0.1 is 1.0 plus the "halebop presents" intro (neofantzone `recomp/docs/INTRO.md`). Its tiles and
+sound are our own and ship as they are in `public/data/intro/` (shared by every game; `src/builders/core/intro.ts` puts them in: tiles from
+tile 0x6B00, sound at V-ROM 0x60000). Its script is in P1 and its driver command in M1, so `p1-patch.bin`, `prog-patch.bin`, `fz-m1.m1` and
+`sound-cuts.json` were made again from the 1.0.1 build; `gfx-plan.bin` is unchanged. Checked: graphics, program, CD disc and all 29 tracks,
+and the three cartridge packages identical to 1.0.1 (gfx-test, p1-test, cd-test, package-test); in headless Chrome the page builds the three
+zips in 17.8 s, all files identical to 1.0.1 except V1 (the same 13 slightly different sounds as before; the intro's sound is identical), and
+the MAME zip boots into the intro.
+
+Steps:
 
 1. **P1** from `p1-patch.bin`
 2. **C1, C2, S1** from `gfx-plan.bin`

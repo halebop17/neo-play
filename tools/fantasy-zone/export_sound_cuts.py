@@ -76,7 +76,9 @@ disc = os.path.join(cdd, "disc")
 wavs = sorted(f for f in os.listdir(disc) if f.startswith("track") and f.endswith(".wav"))
 sha = lambda p: hashlib.sha1(open(p, "rb").read()).hexdigest()
 data["cd"] = {"cdtab": sym["cdtab"], "loop_min": 120.0, "pad": 10.0, "rate": 44100,
-              "pcm_bytes": max((v["end"] + 1) << 8 for parts in rep["table"].values() for v in parts.values() if v["ch"] == "A"),
+              # the effects, and the halebop intro's sample after them (recomp/tools/intro_merge.py: V-ROM 0x60000)
+              "pcm_bytes": max([(v["end"] + 1) << 8 for parts in rep["table"].values() for v in parts.values() if v["ch"] == "A"]
+                               + [0x60000 + os.path.getsize(os.path.join(recomp, "build", "intro", "adpcma.bin"))]),
               "tracks": [sha(os.path.join(disc, f)) for f in wavs], "disc_sha1": sha(os.path.join(disc, "fz.bin"))}
 assert [f"track{n:02d}.wav" for n in range(2, 2 + len(wavs))] == wavs
 json.dump(data, open(out, "w"), indent=None, separators=(",", ":"))
