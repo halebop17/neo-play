@@ -8,6 +8,7 @@ status: "1.0"
 order: 1
 origin: Sega System 16A
 released: true
+itch: https://halebop17.itch.io/fantasy-zone-neo-geo-port
 counts: { views: 488, downloads: 297 }
 tags: [neogeo, sega, system16, recompilation, shmup]
 builder: fantasy-zone

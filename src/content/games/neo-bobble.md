@@ -6,8 +6,10 @@ source: Sharp X68000 (Dempa, 1989), disk image
 genre: Platform / puzzle
 status: Beta 3
 order: 2
+original: Bubble Bobble
 origin: Sharp X68000
 released: true
+itch: https://halebop17.itch.io/neo-bobble
 counts: { views: 351, downloads: 100 }
 tags: [neogeocd, x68000, taito, recompilation, platformer]
 builder: neo-bobble

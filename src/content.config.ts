@@ -1,5 +1,5 @@
 import { defineCollection, reference } from 'astro:content';
-import { glob } from 'astro/loaders';
+import { file, glob } from 'astro/loaders';
 import { z } from 'astro/zod';
 
 const games = defineCollection({
@@ -18,6 +18,7 @@ const games = defineCollection({
     itch: z.string().url().optional(),
     builder: z.string().optional(), // id of a recipe in src/builders/<id>/
     formats: z.array(z.string()).default([]), // where it runs, shown as chips: MAME, NeoSD, …
+    original: z.string().optional(), // the original game's name, for the tracker (default: the title without " Neo")
     origin: z.string().optional(),  // the original machine, short: shown as "<origin> → Neo Geo"
     released: z.boolean().default(false), // false: listed under "In the works"
     progress: z.object({           // games in the works: a bar and one line
@@ -42,4 +43,37 @@ const devlog = defineCollection({
   }),
 });
 
-export const collections = { games, devlog };
+// Other people's Neo Geo fan projects, listed on the tracker page (src/content/projects.yaml).
+const projects = defineCollection({
+  loader: file('src/content/projects.yaml'),
+  schema: z.object({
+    name: z.string(),
+    original: z.string(),
+    from: z.string().optional(),
+    type: z.enum(['Recomp / Port', 'Hack']), // a conversion to the Neo Geo, or a patch to a Neo Geo game
+    platform: z.string(),          // where it runs, as on the games: "Neo Geo (AES / MVS)", "Neo Geo CD", "Neo Geo (AES / MVS / CD)"
+    link: z.string().url(),
+    thumb: z.string().optional(),
+    author: z.string().optional(),
+    authorLink: z.string().url().optional(),
+    offline: z.boolean().default(false), // the project's own page is gone: the link is struck out, the sheet stays
+    // The info sheet (its own page under /tracker/<id>/): facts in our own words, so they survive the project's site.
+    sheet: z.object({
+      checked: z.coerce.date(),                     // when the info was last checked against the project's page
+      summary: z.string(),
+      banner: z.string().optional(),                // a wide title picture, under public/ (or https://)
+      poster: z.string().optional(),                // cover art, under public/ (or https://)
+      formats: z.array(z.string()).default([]),     // what the download or builder gives you
+      controls: z.array(z.object({ key: z.string(), action: z.string() })).default([]),
+      options: z.array(z.string()).default([]),     // settings the game offers
+      changes: z.array(z.string()).default([]),     // differences from the original
+      known: z.array(z.string()).default([]),       // known issues
+      history: z.array(z.object({ version: z.string(), date: z.coerce.date().optional(), notes: z.array(z.string()).default([]) })).default([]),
+      video: z.string().url().optional(),
+      source: z.string().url().optional(),          // source code or repository
+      archive: z.string().url().optional(),         // an archived copy of the project page (web.archive.org)
+    }).optional(),
+  }),
+});
+
+export const collections = { games, devlog, projects };

@@ -1,0 +1,101 @@
+---
+// An info sheet about another project in the tracker: the facts, kept here in case its own page goes away.
+import { getCollection, type CollectionEntry } from 'astro:content';
+import Base from '../../layouts/Base.astro';
+import SystemIcons from '../../components/SystemIcons.astro';
+import { pic } from '../../lib';
+import { url } from '../../site';
+
+export async function getStaticPaths() {
+  return (await getCollection('projects')).filter((p) => p.data.sheet).map((p) => ({ params: { id: p.id }, props: { p } }));
+}
+interface Props { p: CollectionEntry<'projects'>; }
+const d = Astro.props.p.data;
+const s = d.sheet!;
+const day = (date: Date) => date.toLocaleDateString('en-GB', { day: 'numeric', month: 'short', year: 'numeric', timeZone: 'UTC' });
+const host = (link: string) => new URL(link).hostname.replace(/^www\./, '');
+const latest = s.history[0];
+---
+<Base title={`${d.name}: info sheet`} description={s.summary}>
+  <a class="sheet-close" href={url('tracker/')}>← Back to the tracker</a>
+  <article class="sheet">
+    {s.banner && <div class="sheet-banner"><img src={pic(s.banner)} alt={d.name} /></div>}
+
+    <div class:list={['sheet-head', { 'no-poster': !s.poster }]}>
+      {s.poster && <div class="sheet-poster"><img src={pic(s.poster)} alt={`${d.original} cover art`} /></div>}
+      <div>
+        <div class="kicker">{d.type} · {d.from ? `${d.from} → Neo Geo` : 'Neo Geo'}</div>
+        <h1>{d.name}</h1>
+        <SystemIcons platform={d.platform} />
+        <p class="summary">{s.summary}</p>
+        <dl class="facts">
+          <dt>Original</dt><dd>{d.original}{d.from && <span class="muted"> · {d.from}</span>}</dd>
+          {d.author && <><dt>Author</dt><dd>{d.authorLink ? <a href={d.authorLink}>{d.author}</a> : d.author}</dd></>}
+          {latest && <><dt>Version</dt><dd>{latest.version}{latest.date && <span class="muted"> · {day(latest.date)}</span>}</dd></>}
+          <dt>Runs on</dt><dd>{d.platform}</dd>
+        </dl>
+      </div>
+    </div>
+
+    <div class="sheet-links">
+      {d.offline
+        ? <span class="btn ghost" aria-disabled="true">Project page offline</span>
+        : <a class="btn" href={d.link}>Go to the project ↗</a>}
+      {d.authorLink && <a class="btn ghost" href={d.authorLink}>{d.author} on {host(d.authorLink) === 'x.com' ? 'X' : host(d.authorLink)} ↗</a>}
+      {s.source && <a class="btn ghost" href={s.source}>Source ↗</a>}
+      {s.video && <a class="btn ghost" href={s.video}>Video ↗</a>}
+      {s.archive && <a class="btn ghost" href={s.archive}>Archived copy ↗</a>}
+    </div>
+
+    <div class="sheet-body">
+      {s.formats.length > 0 && (
+        <section>
+          <h2>What you get</h2>
+          <ul>{s.formats.map((f) => <li>{f}</li>)}</ul>
+        </section>
+      )}
+      {s.controls.length > 0 && (
+        <section>
+          <h2>Controls</h2>
+          <dl class="keys">{s.controls.map((c) => <><dt>{c.key}</dt><dd>{c.action}</dd></>)}</dl>
+        </section>
+      )}
+      {s.options.length > 0 && (
+        <section>
+          <h2>Options</h2>
+          <ul>{s.options.map((o) => <li>{o}</li>)}</ul>
+        </section>
+      )}
+      {s.changes.length > 0 && (
+        <section>
+          <h2>Changes from the original</h2>
+          <ul>{s.changes.map((c) => <li>{c}</li>)}</ul>
+        </section>
+      )}
+      {s.known.length > 0 && (
+        <section class="wide">
+          <h2>Known issues</h2>
+          <ul>{s.known.map((k) => <li>{k}</li>)}</ul>
+        </section>
+      )}
+      {s.history.length > 0 && (
+        <section class="wide">
+          <h2>Version history</h2>
+          <dl class="hist">
+            {s.history.map((h) => (
+              <>
+                <dt>{h.version}{h.date && <span> · {day(h.date)}</span>}</dt>
+                <dd>{h.notes.length > 0 && <ul>{h.notes.map((n) => <li>{n}</li>)}</ul>}</dd>
+              </>
+            ))}
+          </dl>
+        </section>
+      )}
+    </div>
+
+    <div class="sheet-foot">
+      Info checked on {day(s.checked)}, written for this tracker from the project's own page. The project and everything
+      in it belong to its author; the original game belongs to its owner. neo-play is not affiliated with it.
+    </div>
+  </article>
+</Base>

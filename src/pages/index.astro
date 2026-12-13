@@ -2,10 +2,13 @@
 import Base from '../layouts/Base.astro';
 import GameGrid from '../components/GameGrid.astro';
 import PostList from '../components/PostList.astro';
-import { allGames, allPosts } from '../lib';
+import { allGames, allPosts, trackerRows } from '../lib';
 import { SITE, url } from '../site';
 const games = await allGames();
 const posts = (await allPosts()).slice(0, 4);
+const tracker = await trackerRows();
+// the tracker strip: other people's projects first, then ours, six with a picture
+const strip = [...tracker.filter((r) => !r.own), ...tracker.filter((r) => r.own)].filter((r) => r.thumb).slice(0, 6);
 // the hero mosaic: each game's cover, then their first screenshots
 const art = [
   ...games.filter((g) => g.data.cover).map((g) => ({ src: g.data.cover!, game: g })),
@@ -36,6 +39,17 @@ const art = [
   <section>
     <h2>Games</h2>
     <GameGrid games={games} heading="h3" />
+  </section>
+
+  <section class="tracker-strip">
+    <h2>Fan Projects Tracker</h2>
+    <p class="muted">Every Neo Geo fan port, recomp, remake and hack we know of, in one list: <b>{tracker.length}</b> projects so far.</p>
+    <div class="strip">
+      {strip.map((r) => (
+        <a href={r.info ?? r.link} class="crt" title={r.name}><img src={r.thumb} alt={r.name} loading="lazy" /></a>
+      ))}
+    </div>
+    <p><a class="btn ghost" href={url('tracker/')}>See the tracker →</a></p>
   </section>
 
   <section id="how">

@@ -1,0 +1,16 @@
+---
+import Base from '../../layouts/Base.astro';
+import TrackerTable from '../../components/TrackerTable.astro';
+import { trackerRows } from '../../lib';
+import { SITE } from '../../site';
+const rows = await trackerRows();
+---
+<Base title="Fan Projects Tracker" description="Neo Geo fan ports, recompilations, remakes and hacks, all in one list.">
+  <h1>Fan Projects Tracker</h1>
+  <p class="lede">Neo Geo fan ports, recompilations, remakes and hacks from across the scene, all in one list. Click a column heading to sort.</p>
+  <TrackerTable rows={rows} />
+  <p class="tracker-note muted">
+    Links go to third-party projects. neo-play is not affiliated with them. Projects are removed on request.
+    Know a project that's missing? Say so on <a href={`${SITE.github}/discussions`}>GitHub</a>.
+  </p>
+</Base>

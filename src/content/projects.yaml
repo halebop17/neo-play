@@ -1,0 +1,441 @@
+# Other people's Neo Geo fan projects, shown on the Fan Projects Tracker page (/tracker/).
+# Your own games are added there automatically from src/content/games/, so don't list them here.
+# Rule: only projects with a download or a builder. Nothing that is only announced or in development.
+#
+# One entry per project:
+#
+# - id: some-game-neo              # unique, lowercase, no spaces
+#   name: Some Game Neo            # the project's name
+#   original: Some Game            # the game it is based on
+#   from: Sega Mega Drive          # optional: where the original came from
+#   type: Recomp / Port            # Recomp / Port (a conversion), or Hack (a patch to a Neo Geo game)
+#   platform: Neo Geo (AES / MVS)  # or: Neo Geo CD, or: Neo Geo (AES / MVS / CD)
+#   link: https://someone.itch.io/some-game-neo
+#   thumb: images/tracker/some-game-neo.png   # optional: a file under public/, or a full https:// address
+#   author: someone                # optional
+#   authorLink: https://x.com/someone  # optional: the author's page or account
+#   sheet: ...                     # optional: an info sheet, see salamander-neogeo below
+
+# kanjinan.github.io (NicoKlem)
+- id: legend-of-hero-tonma-neo
+  name: "Legend of Hero Tonma Neo"
+  original: "Legend of Hero Tonma"
+  from: "Irem M72 arcade"
+  type: "Recomp / Port"
+  platform: Neo Geo (AES / MVS)
+  link: https://kanjinan.github.io/en/games/legend-of-hero-tonma-neo-geo/
+  thumb: images/tracker/legend-of-hero-tonma-neo/cover.png
+  author: NicoKlem
+  authorLink: https://kanjinan.github.io/en/
+  sheet:
+    checked: 2026-12-13
+    poster: images/tracker/legend-of-hero-tonma-neo/cover.png
+    summary: "Irem's 1989 arcade platformer on the Neo Geo. The original arcade program was written for a different processor (an NEC V30), so the builder translates it into Neo Geo code while it makes the ROM. Levels, enemies and difficulty stay those of the arcade. The builder works in the browser, from your own copy of the arcade game."
+    formats:
+      - "NeoSD (.neo): not confirmed yet"
+      - "MiSTer (.neo): works"
+      - "Darksoft: not confirmed yet"
+      - "BackBit Platinum MVS: not confirmed yet"
+      - "MAME: works"
+      - "AES console: not confirmed yet"
+    controls:
+      - { key: "A / C", action: "Shoot" }
+      - { key: "B / D", action: "Jump" }
+      - { key: "SELECT", action: "AES: insert a coin" }
+    options:
+      - "Options screen at start: lives, difficulty, starting level, demo sound, free play"
+      - "MVS settings in the BIOS menu; high scores saved on MVS"
+    changes:
+      - "The arcade's wider screen is centred in the Neo Geo picture, with the score panel redrawn on top"
+      - "Everything fits the visible area of a CRT TV"
+    known:
+      - "No reports from MVS or AES hardware yet; tested on MiSTer and a CRT"
+    history:
+      - version: "v1.0"
+        date: 2026-12-11
+        notes:
+          - "First release: all 7 levels, sound, 2 players (taking turns), options"
+    archive: https://web.archive.org/web/20261213073608/https://kanjinan.github.io/en/games/legend-of-hero-tonma-neo-geo/
+- id: willow-neo
+  name: "Willow Neo"
+  original: "Willow"
+  from: "Capcom CPS-1"
+  type: "Recomp / Port"
+  platform: Neo Geo (AES / MVS)
+  link: https://kanjinan.github.io/en/games/willow-neo-geo/
+  thumb: images/tracker/willow-neo/cover.jpg
+  author: NicoKlem
+  authorLink: https://kanjinan.github.io/en/
+  sheet:
+    checked: 2026-12-13
+    poster: images/tracker/willow-neo/cover.jpg
+    summary: "Capcom's 1989 Willow arcade game on the Neo Geo. The original 68000 program runs on the Neo Geo, with the arcade board's graphics and sound redirected to Neo Geo hardware. You play as Willow or Madmartigan through all 6 stages, shops and ending. The builder works in the browser, from your own copy of the arcade game."
+    formats:
+      - "NeoSD (.neo): not confirmed yet"
+      - "MiSTer (.neo): works"
+      - "Darksoft: not confirmed yet"
+      - "BackBit Platinum MVS: not confirmed yet"
+      - "MAME: works"
+      - "AES console: not available"
+    controls:
+      - { key: "SELECT", action: "AES: insert a coin (free play by default)" }
+    options:
+      - "Options screen at start: difficulty (8 levels), lives, vitality, continue, free play, starting stage"
+    changes:
+      - "Picture cropped to the Neo Geo's width; shop, map and credits squeezed to fit, logo and stage names redrawn"
+      - "Long music tracks without an exact loop got a new loop point"
+    known:
+      - "Some slowdown remains, mostly at the stage 5 boss and the stage 2 chase"
+      - "No pause on AES yet, no settings in the MVS BIOS menu yet"
+      - "AES console mode is not available"
+    history:
+      - version: "v1.0"
+        date: 2026-12-11
+        notes:
+          - "First release: the full game, as Willow or Madmartigan"
+    archive: https://web.archive.org/web/20261213073628/https://kanjinan.github.io/en/games/willow-neo-geo/
+- id: the-punisher-neo
+  name: "The Punisher Neo"
+  original: "The Punisher"
+  from: "Capcom CPS-1"
+  type: "Recomp / Port"
+  platform: Neo Geo (AES / MVS)
+  link: https://kanjinan.github.io/en/games/the-punisher-neo-geo/
+  thumb: images/tracker/the-punisher-neo/cover.png
+  author: NicoKlem
+  authorLink: https://kanjinan.github.io/en/
+  sheet:
+    checked: 2026-12-13
+    poster: images/tracker/the-punisher-neo/cover.png
+    summary: "Capcom's 1993 beat 'em up on the Neo Geo, for one or two players. The original 68000 program runs on the Neo Geo, with the arcade board's graphics and sound redirected to Neo Geo hardware. Still a test version: the whole game runs, but there is some slowdown. The builder works in the browser, from your own copy of the arcade game."
+    formats:
+      - "NeoSD (.neo): not confirmed yet"
+      - "MiSTer (.neo): works"
+      - "Darksoft: not confirmed yet"
+      - "BackBit Platinum MVS: not confirmed yet"
+      - "MAME: works"
+      - "AES console: not available"
+    controls:
+      - { key: "Left / Right", action: "On the PRESS START screen: pick Punisher or Nick Fury" }
+      - { key: "C + START", action: "Start as Nick Fury" }
+    changes:
+      - "Picture reframed to the Neo Geo's width, with the HUD rearranged for 1 or 2 players"
+      - "On very busy screens, background enemies drop out first, not the players"
+    known:
+      - "MVS only: AES mode needs the MVS backup memory, so it isn't possible for now"
+      - "Slowdown in busy fights, the Guardroid boss is very slow"
+      - "A few misplaced texts (continue screen, character select) and the ending credits not centred yet"
+    history:
+      - version: "v0.4"
+        date: 2026-12-12
+        notes:
+          - "Choose Punisher or Nick Fury, even in single player"
+      - version: "v0.3"
+        date: 2026-12-11
+        notes:
+          - "All sound in one ROM, so Darksoft and BackBit versions too"
+      - version: "v0.2"
+        date: 2026-12-06
+        notes:
+          - "Smoother big fights, stage 3 bar fixed, demo sound, Top 50 fixed"
+      - version: "v0.1"
+        date: 2026-12-05
+        notes:
+          - "First test release: every stage, with sound"
+    archive: https://web.archive.org/web/20261213073646/https://kanjinan.github.io/en/games/the-punisher-neo-geo/
+- id: in-the-hunt-neo
+  name: "In The Hunt Neo"
+  original: "In The Hunt"
+  from: "Irem M92 arcade"
+  type: "Recomp / Port"
+  platform: Neo Geo (AES / MVS)
+  link: https://kanjinan.github.io/en/games/in-the-hunt-neo-geo/
+  thumb: images/tracker/in-the-hunt-neo/cover.png
+  author: NicoKlem
+  authorLink: https://kanjinan.github.io/en/
+  sheet:
+    checked: 2026-12-13
+    poster: images/tracker/in-the-hunt-neo/cover.png
+    summary: "Irem's 1993 underwater shooter on the Neo Geo, for one or two players at once. The arcade board uses a different processor, so the game was rewritten in C by following the original code and comparing it frame by frame with the arcade. The builder works in the browser, from your own copy of the arcade game."
+    formats:
+      - "NeoSD (.neo): not confirmed yet"
+      - "MiSTer (.neo): works"
+      - "Darksoft: not confirmed yet"
+      - "BackBit Platinum MVS: not confirmed yet"
+      - "MAME: works"
+      - "AES console: not confirmed yet"
+    controls:
+      - { key: "START", action: "Pause" }
+      - { key: "START 2", action: "Second player joins at any time" }
+    options:
+      - "Options screen: lives (2 to 5), SPEED or ARCADE mode, starting stage, difficulty, coin mode incl. free play"
+      - "Starting settings also in the MVS BIOS menu"
+    changes:
+      - "SPEED mode (the default) leaves out every other ordinary enemy for smoother play; ARCADE mode keeps them all"
+      - "The arcade's taller picture fits the Neo Geo's 224 lines with slightly longer camera travel"
+      - "During the final duel the health bars take two rows instead of one"
+    known:
+      - "Some bosses and busy parts drop to 30-45 fps, even in SPEED mode"
+      - "The difficulty setting doesn't apply yet to a few stage 1 enemies and its boss"
+      - "No reports from MVS or AES hardware yet"
+    history:
+      - version: "v1.4"
+        date: 2026-12-03
+        notes:
+          - "Settings in the MVS BIOS menu, every original sound, screens readable on a TV, stage 3 and 4 polish"
+      - version: "v1.3"
+        date: 2026-12-02
+        notes:
+          - "ARCADE / SPEED modes and free play, stage 5 boss can be beaten, boss and scenery fixes"
+      - version: "v1.2"
+        date: 2026-11-29
+        notes:
+          - "Full STAGE CLEAR screen and the two-player ending"
+      - version: "v1.1"
+        date: 2026-11-29
+        notes:
+          - "Palette fades, smoother busy scenes, enemy toughness as in the arcade"
+      - version: "v1.0"
+        date: 2026-11-28
+        notes:
+          - "First release: all six stages up to the ending"
+    archive: https://web.archive.org/web/20261213073705/https://kanjinan.github.io/en/games/in-the-hunt-neo-geo/
+- id: un-squadron-neo
+  name: "U.N. Squadron Neo"
+  original: "U.N. Squadron"
+  from: "Capcom CPS-1"
+  type: "Recomp / Port"
+  platform: Neo Geo (AES / MVS)
+  link: https://kanjinan.github.io/en/games/un-squadron-neo-geo/
+  thumb: images/tracker/un-squadron-neo/cover.jpg
+  author: NicoKlem
+  authorLink: https://kanjinan.github.io/en/
+  sheet:
+    checked: 2026-12-13
+    poster: images/tracker/un-squadron-neo/cover.jpg
+    summary: "Capcom's 1989 shooter on the Neo Geo, for one or two players at once. The original 68000 program runs on the Neo Geo, with the arcade board's graphics and sound redirected to Neo Geo hardware. All ten missions, the shop and the ending are in. The builder works in the browser, from your own copy of the arcade game."
+    formats:
+      - "NeoSD (.neo): not confirmed yet"
+      - "MiSTer (.neo): works"
+      - "Darksoft: not confirmed yet"
+      - "BackBit Platinum MVS: not confirmed yet"
+      - "MAME: works"
+      - "AES console: works"
+    controls:
+      - { key: "START", action: "AES: start the game, and pause during play" }
+    options:
+      - "Options screen at start: difficulty (8 levels), damage, continue, free play, starting mission (1 to 10), language"
+    changes:
+      - "Picture reframed to the Neo Geo's width, with the HUD and title logo redone"
+      - "Adds a French translation (LANGUAGE option)"
+    known:
+      - "The bosses of missions 9 and 10 haven't been beaten in the author's automated tests yet"
+      - "Fades between screens are slower than in the arcade"
+    history:
+      - version: "v1.0"
+        date: 2026-12-12
+        notes:
+          - "First full release (the 0.2 game, no longer a test release)"
+      - version: "v0.2"
+        date: 2026-11-26
+        notes:
+          - "French ending and pilot dialogue, bonus screen reframed for TVs"
+      - version: "v0.1"
+        date: 2026-11-26
+        notes:
+          - "First test release"
+    archive: https://web.archive.org/web/20261213073724/https://kanjinan.github.io/en/games/un-squadron-neo-geo/
+- id: daimakaimura-neo
+  name: "Daimakaimura"
+  original: "Ghouls'n Ghosts"
+  from: "Capcom CPS-1"
+  type: "Recomp / Port"
+  platform: Neo Geo (AES / MVS)
+  link: https://kanjinan.github.io/en/games/daimakaimura-neo-geo/
+  thumb: images/tracker/daimakaimura-neo/cover.png
+  author: NicoKlem
+  authorLink: https://kanjinan.github.io/en/
+  sheet:
+    checked: 2026-12-13
+    poster: images/tracker/daimakaimura-neo/cover.png
+    summary: "Capcom's 1988 Ghouls'n Ghosts on the Neo Geo. The original 68000 arcade program runs on the Neo Geo, with the arcade board's graphics and sound redirected to Neo Geo hardware. All six stages play through to the ending, with the full music and sound. The builder works in the browser, from your own copy of the arcade game."
+    formats:
+      - "NeoSD (.neo): works"
+      - "MiSTer (.neo): works"
+      - "Darksoft: not confirmed yet"
+      - "BackBit Platinum MVS: not confirmed yet"
+      - "MAME: works"
+      - "AES console: works"
+    controls:
+      - { key: "SELECT", action: "AES: pause" }
+      - { key: "START", action: "AES: P1 or P2 alone, both for two players taking turns" }
+    options:
+      - "Options screen at start: language (English or French), difficulty, lives, button swap, autofire, starting stage, sound test"
+      - "MVS BIOS menu: lives, difficulty, continues, starting stage"
+    changes:
+      - "Picture cropped to the Neo Geo's width, HUD rearranged"
+      - "AES mode gives 5 credits per player"
+    known:
+      - "Looks slightly wider than the original because of the crop"
+      - "The stage 1 storm still slows down at its busiest"
+      - "In very crowded scenes, foreground objects can briefly appear behind characters"
+      - "Scene changes are about twice as slow as in the arcade"
+      - "One tester saw 2.5 seconds of yellow stripes after START on a Japanese AES with NeoSD Pro"
+    history:
+      - version: "v1.2"
+        date: 2026-12-04
+        notes:
+          - "Less slowdown"
+      - version: "v1.1"
+        date: 2026-11-13
+        notes:
+          - "Fixes from AES + NeoSD Pro tests, smoother stage 2, better AES mode"
+      - version: "v1.0"
+        notes:
+          - "First release"
+    archive: https://web.archive.org/web/20261213073743/https://kanjinan.github.io/en/games/daimakaimura-neo-geo/
+- id: metal-slug-enhanced
+  name: "Metal Slug Enhanced"
+  original: "Metal Slug"
+  from: "Neo Geo"
+  type: Hack
+  platform: Neo Geo (AES / MVS)
+  link: https://kanjinan.github.io/en/games/metal-slug-enhanced/
+  thumb: images/tracker/metal-slug-enhanced/cover.png
+  author: NicoKlem
+  authorLink: https://kanjinan.github.io/en/
+  sheet:
+    checked: 2026-12-13
+    poster: images/tracker/metal-slug-enhanced/cover.png
+    summary: "A hack of the first Metal Slug (1996) that adds an options menu before each game: starting weapon, infinite ammo or grenades, lives, timer, starting mission and more. With the default settings the game plays exactly like the original. The builder applies the patches in the browser, to your own copy of Metal Slug."
+    formats:
+      - "NeoSD (.neo): works"
+      - "MiSTer (.neo): works"
+      - "Darksoft: not confirmed yet"
+      - "BackBit Platinum MVS: not confirmed yet"
+      - "MAME: works"
+      - "AES console: works"
+      - "The patches are also included as IPS files"
+    controls:
+      - { key: "Up / Down", action: "Menu: pick a line" }
+      - { key: "Left / Right", action: "Menu: change the value" }
+      - { key: "A", action: "Menu: confirm on EXIT" }
+    options:
+      - "LEVEL, MISSION (1-6), HERO (lives, or infinite), LANGUAGE (incl. a hidden Spanish tutorial)"
+      - "ARMS (starting weapon), AMMO (infinite), BOMBS (10, 20 or infinite), TIME (normal, 60 s or infinite), BLOOD on/off"
+      - "EFFECTS: LIGHT drops some decorative effects to cut slowdown (mission 5: from 25% to 7% of frames)"
+      - "Settings are saved on MVS; on AES until power-off"
+    changes:
+      - "Adds the START / OPTION screen and ENHANCED under the logo; nothing else changes with the default settings"
+    history:
+      - version: "v1.1"
+        date: 2026-11-18
+        notes:
+          - "BLOOD option, simpler BOMBS and TIME menus"
+      - version: "v1.0"
+        date: 2026-11-14
+        notes:
+          - "First release: START / OPTION screen"
+    archive: https://web.archive.org/web/20261213073834/https://kanjinan.github.io/en/games/metal-slug-enhanced/
+- id: samurai-spirits-rpg
+  name: "Samurai Spirits RPG"
+  original: "Shinsetsu Samurai Spirits: Bushidou Retsuden"
+  from: "Neo Geo CD"
+  type: "Recomp / Port"
+  platform: Neo Geo (AES / MVS)
+  link: https://kanjinan.github.io/en/games/ss-rpg-neo-geo/
+  thumb: images/tracker/samurai-spirits-rpg/cover.jpg
+  author: NicoKlem
+  authorLink: https://kanjinan.github.io/en/
+  sheet:
+    checked: 2026-12-13
+    poster: images/tracker/samurai-spirits-rpg/cover.jpg
+    summary: "SNK's 1997 Samurai Shodown RPG came out only on the Neo Geo CD. This project turns it into a cartridge ROM for the MiSTer, with no loading times, and translates it fully into English, French and Spanish. The builder works in the browser, from your own image of the Japanese CD."
+    formats:
+      - "MiSTer (.neo, needs a 128 MB SDRAM module): works"
+      - "NeoSD Pro: not confirmed yet (v1.2 was made small enough for it)"
+      - "AES console: not confirmed yet"
+      - "Darksoft, BackBit, MAME: not available"
+    controls:
+      - { key: "Up / Down", action: "At power-on: pick the language" }
+      - { key: "A / START", action: "Confirm" }
+    options:
+      - "4 languages in one ROM: Japanese (original), English, French, Spanish"
+    changes:
+      - "Full translation of all text, with a new font and a redrawn battle interface"
+      - "CD music re-encoded for the Neo Geo sound chip (mono, 9.6 kHz), so it sounds worse than the CD"
+      - "Less slowdown in rooms and villages"
+    known:
+      - "No story voice clips (no room left in the sound ROM)"
+      - "The Battle mode choice picture is still in Japanese"
+      - "MAME can't start it; in Geolith (RetroArch) music can go silent in the 2nd story"
+    history:
+      - version: "v1.2"
+        date: 2026-11-25
+        notes:
+          - "Smaller ROM for the NeoSD Pro, CD music at 9.6 kHz"
+      - version: "v1.1"
+        date: 2026-11-22
+        notes:
+          - "Music in the 2nd scenario, shops no longer freeze"
+      - version: "v1.0"
+        date: 2026-11-15
+        notes:
+          - "First release"
+    archive: https://web.archive.org/web/20261213073804/https://kanjinan.github.io/en/games/ss-rpg-neo-geo/
+
+# saebaryo.github.io (saebaryo)
+- id: salamander-neogeo
+  name: "Salamander for Neo Geo"
+  original: "Salamander"
+  from: "Konami arcade"
+  type: "Recomp / Port"
+  platform: Neo Geo (AES / MVS)
+  link: https://saebaryo.github.io/salamander-neogeo/
+  author: saebaryo
+  authorLink: https://x.com/saebaryo_xyz
+  thumb: images/tracker/salamander-neogeo/thumb.svg   # his title lettering, rebuilt from his page's own graphics
+  sheet:
+    checked: 2026-12-13
+    banner: images/tracker/salamander-neogeo/title.svg
+    summary: >-
+      Konami's 1986 arcade shooter on the Neo Geo, with the original arcade program running on the Neo Geo itself.
+      The builder page makes the cartridge files from your own copy of the arcade game, right in the browser.
+      Tested on a real AES with NeoSD, on the MiSTer Neo Geo core and in MAME.
+    formats:
+      - ".neo file for NeoSD and the MiSTer Neo Geo core"
+      - "Folder for the Darksoft multi cartridge (not tested on a real Darksoft yet)"
+      - "MAME files with a software list, and a script that starts the game"
+    controls:
+      - { key: "Stick", action: "Move" }
+      - { key: "A", action: "Shot" }
+      - { key: "B", action: "Missile" }
+      - { key: "C", action: "Auto shot: rapid fire plus missiles" }
+      - { key: "D", action: "On the title screen: option screen (AES). On an MVS, hold C + D for a second" }
+      - { key: "START", action: "Start; during play, pause" }
+      - { key: "SELECT", action: "AES: insert a coin" }
+    options:
+      - "Lives, difficulty, starting stage and starting loop"
+      - "Button layout for shot, missile and auto shot, per player"
+      - "Music and sound effect tests, demo sound on or off"
+      - "MVS: how many credits turn into lives in one game"
+    changes:
+      - "A boss music bug from the arcade board is fixed"
+      - "A few display glitches of the original are not drawn"
+    known:
+      - "Stage 6: when many craters open at once, some can show up a few frames late"
+      - "With very many sprites on one line, part of the line can drop out for a moment"
+      - "MAME only: the edges of the star field bands sit two lines higher than on real hardware"
+    history:
+      - version: V20261212
+        date: 2026-12-12
+        notes:
+          - "Boss music now plays when you keep firing fully powered up (a bug the arcade has too)"
+          - "Work-around for the stage 2 music getting too loud in MAME 0.283 and older"
+      - version: V20261206
+        date: 2026-12-06
+        notes:
+          - "First release"
+    video: https://www.youtube.com/watch?v=2kLN6NpTT5I
+    source: https://github.com/saebaryo/salamander-neogeo
+    archive: https://web.archive.org/web/20261213072408/https://saebaryo.github.io/salamander-neogeo/

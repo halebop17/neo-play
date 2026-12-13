@@ -5,7 +5,7 @@ import { GOATCOUNTER, buildsPath, viewsPath } from '../site';
 interface Props { id: string; builder?: string; counts: { views: number; downloads: number }; }
 const { id, builder, counts } = Astro.props;
 const live = !!GOATCOUNTER;
-const showViews = live || counts.views > 0;
+const showViews = true; // every game shows its views (0 until counted)
 const showDownloads = (live && builder) || counts.downloads > 0;
 const fmt = (n: number) => n.toLocaleString('en-US');
 ---

@@ -1,0 +1,128 @@
+---
+// The Fan Projects Tracker: one sortable, filterable table of every Neo Geo port and recomp.
+import SystemIcons from './SystemIcons.astro';
+import { systemsOf, type TrackerRow } from '../lib';
+interface Props { rows: TrackerRow[]; }
+const { rows } = Astro.props;
+
+const types = [...new Set(rows.map((r) => r.type))].sort();
+/** "itch.io", "GitHub", … the site a project's own page is on. */
+function linkLabel(r: TrackerRow) {
+  const host = new URL(r.link).hostname.replace(/^www\./, '');
+  if (host.endsWith('itch.io')) return 'itch.io';
+  if (host === 'github.com') return 'GitHub';
+  return host;
+}
+---
+<div class="tracker">
+  <div class="tracker-tools">
+    <input type="search" class="tracker-search" placeholder="Search name or original game" aria-label="Search" />
+    <div class="filters" role="group" aria-label="Type">
+      <button type="button" data-type="" aria-pressed="true">All types</button>
+      {types.map((t) => <button type="button" data-type={t} aria-pressed="false">{t}</button>)}
+    </div>
+    <div class="filters" role="group" aria-label="Runs on">
+      <button type="button" data-sys="" aria-pressed="true">Any format</button>
+      <button type="button" data-sys="cart" aria-pressed="false">Cartridge</button>
+      <button type="button" data-sys="cd" aria-pressed="false">CD</button>
+    </div>
+  </div>
+
+  <div class="tracker-scroll">
+    <table class="tracker-table">
+      <thead>
+        <tr>
+          <th class="c-thumb"><span class="sr">Picture</span></th>
+          <th><button type="button" data-sort="name" aria-sort="ascending">Name</button></th>
+          <th><button type="button" data-sort="original">Original game</button></th>
+          <th><button type="button" data-sort="type">Type</button></th>
+          <th>Runs on</th>
+          <th>Link</th>
+        </tr>
+      </thead>
+      <tbody>
+        {rows.map((r) => (
+          <tr data-name={r.name} data-original={`${r.original} ${r.from ?? ''}`} data-type={r.type}
+            data-cart={systemsOf(r).cart ? '' : undefined} data-cd={systemsOf(r).cd ? '' : undefined}>
+            <td class="c-thumb">
+              <a href={r.info ?? r.link} tabindex="-1" aria-hidden="true">
+                {r.thumb ? <img src={r.thumb} alt="" loading="lazy" /> : <span class="ph"></span>}
+              </a>
+            </td>
+            <td class="c-name">
+              <a href={r.info ?? r.link}>{r.name}</a>
+              {r.author && <div class="by muted">by {r.author}</div>}
+            </td>
+            <td class="c-orig">
+              {r.original}
+              {r.from && <div class="by muted">{r.from}</div>}
+            </td>
+            <td><span class="chip">{r.type}</span></td>
+            <td class="c-sys"><SystemIcons platform={r.platform} /></td>
+            <td class="c-link">
+              <div class="links">
+                {r.info && <a class="info-btn" href={r.info}>Info</a>}
+                {r.offline
+                  ? <span class="offline" title="The project's page is gone">Offline</span>
+                  : <a href={r.link}>{linkLabel(r)} ↗</a>}
+              </div>
+            </td>
+          </tr>
+        ))}
+      </tbody>
+    </table>
+  </div>
+  <p class="tracker-count muted"><span class="n">{rows.length}</span> of {rows.length} projects</p>
+  <p class="none muted" hidden>No projects match.</p>
+</div>
+
+<script>
+  for (const box of document.querySelectorAll<HTMLElement>('.tracker')) {
+    const tbody = box.querySelector('tbody')!;
+    const rows = [...tbody.querySelectorAll<HTMLTableRowElement>('tr')];
+    const search = box.querySelector<HTMLInputElement>('.tracker-search')!;
+    const count = box.querySelector<HTMLElement>('.tracker-count .n')!;
+    const none = box.querySelector<HTMLElement>('.none')!;
+    const pick = { type: '', sys: '' };
+
+    const apply = () => {
+      const q = search.value.trim().toLowerCase();
+      let n = 0;
+      for (const tr of rows) {
+        const d = tr.dataset;
+        const on = (!pick.type || d.type === pick.type) && (!pick.sys || tr.hasAttribute(`data-${pick.sys}`))
+          && (!q || `${d.name} ${d.original}`.toLowerCase().includes(q));
+        tr.hidden = !on;
+        if (on) n++;
+      }
+      count.textContent = String(n);
+      none.hidden = n > 0;
+    };
+
+    for (const key of ['type', 'sys'] as const) {
+      const buttons = [...box.querySelectorAll<HTMLButtonElement>(`.filters [data-${key}]`)];
+      for (const b of buttons) {
+        b.addEventListener('click', () => {
+          pick[key] = b.dataset[key]!;
+          buttons.forEach((o) => o.setAttribute('aria-pressed', String(o === b)));
+          apply();
+        });
+      }
+    }
+    search.addEventListener('input', apply);
+
+    // Click a column heading to sort by it; click again to reverse.
+    const heads = [...box.querySelectorAll<HTMLButtonElement>('[data-sort]')];
+    for (const h of heads) {
+      h.addEventListener('click', () => {
+        const key = h.dataset.sort!;
+        const dir = h.getAttribute('aria-sort') === 'ascending' ? -1 : 1;
+        heads.forEach((o) => o.removeAttribute('aria-sort'));
+        h.setAttribute('aria-sort', dir === 1 ? 'ascending' : 'descending');
+        rows.sort((a, b) => dir * (a.dataset[key] ?? '').localeCompare(b.dataset[key] ?? '', 'en', { sensitivity: 'base' })
+          || (a.dataset.name ?? '').localeCompare(b.dataset.name ?? ''));
+        tbody.append(...rows);
+      });
+    }
+  }
+</script>
