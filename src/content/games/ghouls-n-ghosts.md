@@ -6,6 +6,9 @@ source: Capcom CPS-1 arcade (MAME set ghouls)
 genre: Platformer
 status: "0.5"
 order: 3
+origin: Capcom CPS-1
+released: true
+counts: { views: 4163, downloads: 1059 }
 tags: [neogeocd, capcom, cps1, recompilation, platformer]
 cover: images/games/ghouls-n-ghosts/cover.png
 screenshots:

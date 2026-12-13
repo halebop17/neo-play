@@ -4,6 +4,8 @@ import Base from '../../layouts/Base.astro';
 import Builder from '../../components/Builder.astro';
 import Comments from '../../components/Comments.astro';
 import PostList from '../../components/PostList.astro';
+import Stats from '../../components/Stats.astro';
+import SystemIcons from '../../components/SystemIcons.astro';
 import { allGames, allPosts } from '../../lib';
 import { recipes } from '../../builders';
 import { url } from '../../site';
@@ -22,14 +24,22 @@ const release = posts.find((p) => p.data.version === d.status);
   <header class="game-hero" id="about">
     {d.cover && <div class="game-hero-art"><img src={url(d.cover)} alt={`${d.title} title screen`} /></div>}
     <div class="game-hero-text">
-      <div class="kicker">{d.platform}</div>
+      <SystemIcons platform={d.platform} />
       <h1>{d.title}</h1>
       <p class="lede">{d.blurb}</p>
       <dl class="meta">
         <dt>Ported from</dt><dd>{d.source}</dd>
+        {d.origin && <><dt>Conversion</dt><dd class="origin">{d.origin} → {d.platform}</dd></>}
         <dt>Genre</dt><dd>{d.genre}</dd>
         <dt>Version</dt><dd>{release ? <a href={url(`devlog/${release.id}/`)}>{d.status}</a> : d.status}</dd>
       </dl>
+      {!d.released && d.progress && (
+        <div class="progress" title={`About ${d.progress.percent}% done`}>
+          <div class="bar"><span style={`width:${d.progress.percent}%`}></span></div>
+          <div class="note">{d.progress.note}</div>
+        </div>
+      )}
+      <Stats id={game.id} builder={d.builder} counts={d.counts} />
       {d.formats.length > 0 && <div class="chips">{d.formats.map((f) => <span class="chip">{f}</span>)}</div>}
       <div class="cta">
         {d.builder && <a class="btn" href="#build">Build it</a>}

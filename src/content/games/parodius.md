@@ -6,6 +6,8 @@ source: Konami arcade, 1990 (MAME set parodius)
 genre: Shoot 'em up
 status: In progress
 order: 5
+origin: Konami arcade
+progress: { percent: 45, note: "Stages 1-2 playable, sound done" }
 tags: [neogeo, konami, recompilation, shmup]
 cover: images/games/parodius/cover.png
 screenshots:

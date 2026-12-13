@@ -1,0 +1,58 @@
+---
+// All games in two groups, "Play now" (released) and "In the works", with optional filter buttons.
+import type { CollectionEntry } from 'astro:content';
+import GameCard from './GameCard.astro';
+interface Props { games: CollectionEntry<'games'>[]; filters?: boolean; heading?: 'h2' | 'h3'; }
+const { games, filters = false, heading: H = 'h2' } = Astro.props;
+const groups = [
+  { title: 'Play now', cls: 'cards', list: games.filter((g) => g.data.released) },
+  { title: 'In the works', cls: 'cards small', list: games.filter((g) => !g.data.released) },
+].filter((g) => g.list.length);
+const buttons = [
+  { key: '', label: 'All' },
+  { key: 'cart', label: 'Cartridge' },
+  { key: 'cd', label: 'CD' },
+  { key: 'builder', label: 'Has builder' },
+  { key: 'wip', label: 'In progress' },
+];
+---
+<div class="game-grid">
+  {filters && (
+    <div class="filters" role="group" aria-label="Show">
+      {buttons.map((b, i) => <button type="button" data-filter={b.key} aria-pressed={i === 0 ? 'true' : 'false'}>{b.label}</button>)}
+    </div>
+  )}
+  {groups.map((g) => (
+    <section class="game-group">
+      <H class="group-title">{g.title} <span class="count">{g.list.length}</span></H>
+      <div class={g.cls}>{g.list.map((game) => <GameCard game={game} />)}</div>
+    </section>
+  ))}
+  {filters && <p class="none muted" hidden>No games match.</p>}
+</div>
+
+<script>
+  for (const grid of document.querySelectorAll<HTMLElement>('.game-grid')) {
+    const buttons = [...grid.querySelectorAll<HTMLButtonElement>('.filters button')];
+    const none = grid.querySelector<HTMLElement>('.none');
+    for (const b of buttons) {
+      b.addEventListener('click', () => {
+        const key = b.dataset.filter!;
+        buttons.forEach((o) => o.setAttribute('aria-pressed', String(o === b)));
+        let shown = 0;
+        for (const group of grid.querySelectorAll<HTMLElement>('.game-group')) {
+          let n = 0;
+          for (const card of group.querySelectorAll<HTMLElement>('.card')) {
+            const on = !key || card.hasAttribute(`data-${key}`);
+            card.hidden = !on;
+            if (on) n++;
+          }
+          group.hidden = n === 0;
+          group.querySelector('.count')!.textContent = String(n);
+          shown += n;
+        }
+        if (none) none.hidden = shown > 0;
+      });
+    }
+  }
+</script>

@@ -21,3 +21,12 @@ export function url(path = ''): string {
   const base = import.meta.env.BASE_URL.replace(/\/$/, '');
   return `${base}/${path.replace(/^\//, '')}`;
 }
+
+// GoatCounter (views and builds). Your site code: the "xyz" in https://xyz.goatcounter.com.
+// Also tick "Allow adding visitor counts on your website" in its settings. Leave empty to hide the counters.
+export const GOATCOUNTER = '';
+
+/** The GoatCounter path of a game page's views. */
+export const viewsPath = (gameId: string) => url(`games/${gameId}/`);
+/** The GoatCounter event the builder sends on each finished build (Builder.astro uses the same). */
+export const buildsPath = (builderId: string) => `build-${builderId}`;

@@ -1,21 +1,36 @@
 ---
 import type { CollectionEntry } from 'astro:content';
+import Stats from './Stats.astro';
+import SystemIcons from './SystemIcons.astro';
+import { systemsOf } from '../lib';
 import { url } from '../site';
 interface Props { game: CollectionEntry<'games'>; }
 const { game } = Astro.props;
 const d = game.data;
 const href = url(`games/${game.id}/`);
+const sys = systemsOf(d);
+const target = sys.cd && !sys.cart ? 'Neo Geo CD' : 'Neo Geo';
 ---
-<article class="card">
-  <a class="thumb" href={href} aria-label={d.title}>
+<article class:list={['card', { wip: !d.released }]}
+  data-cart={sys.cart ? '' : undefined} data-cd={sys.cd ? '' : undefined}
+  data-builder={d.builder ? '' : undefined} data-wip={d.released ? undefined : ''}>
+  <a class="thumb crt" href={href} aria-label={d.title}>
     {d.cover ? <img src={url(d.cover)} alt="" loading="lazy" /> : <span class="ph">{d.title}</span>}
     <span class="chip status">{d.status}</span>
   </a>
   <div class="body">
-    <div class="kicker">{d.platform}</div>
+    <SystemIcons platform={d.platform} />
     <h3><a href={href}>{d.title}</a></h3>
+    {d.origin && <div class="origin">{d.origin} <span aria-hidden="true">→</span><span class="sr"> to </span> {target}</div>}
     <p>{d.blurb}</p>
-    {d.formats.length > 0 && <div class="chips">{d.formats.map((f) => <span class="chip">{f}</span>)}</div>}
+    {!d.released && d.progress && (
+      <div class="progress" title={`About ${d.progress.percent}% done`}>
+        <div class="bar"><span style={`width:${d.progress.percent}%`}></span></div>
+        <div class="note">{d.progress.note}</div>
+      </div>
+    )}
+    {d.released && d.formats.length > 0 && <div class="chips">{d.formats.map((f) => <span class="chip">{f}</span>)}</div>}
+    <Stats id={game.id} builder={d.builder} counts={d.counts} />
     <div class="card-links">
       <a href={href}>Details →</a>
       {d.builder && <a class="build-link" href={`${href}#build`}>Build it</a>}

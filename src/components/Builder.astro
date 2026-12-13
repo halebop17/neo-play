@@ -59,6 +59,7 @@ const href = (src: string) => (/^https?:/.test(src) ? src : import.meta.env.BASE
   import { recipes } from '../builders';
   import { expand, match, packZip } from '../builders/core/collect';
   import { canPickFolder } from '../builders/core/folder';
+  import { buildsPath } from '../site';
 
   for (const root of document.querySelectorAll<HTMLElement>('.builder[data-builder]')) {
     const id = root.dataset.builder!;
@@ -205,6 +206,8 @@ const href = (src: string) => (/^https?:/.test(src) ? src : import.meta.env.BASE
         }
         setStatus('Done.');
         bar.value = 1;
+        // one tick per finished build, counted as a download (GoatCounter, if the site has it)
+        (window as any).goatcounter?.count?.({ path: buildsPath(id), title: `Build ${id}`, event: true });
       } catch (err) {
         setStatus((err as Error).message, true);
       } finally {

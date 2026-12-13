@@ -6,6 +6,9 @@ source: Sega System 16A arcade (MAME set fantzone)
 genre: Shoot 'em up
 status: "1.0"
 order: 1
+origin: Sega System 16A
+released: true
+counts: { views: 488, downloads: 297 }
 tags: [neogeo, sega, system16, recompilation, shmup]
 builder: fantasy-zone
 cover: images/games/fantasy-zone/cover.png

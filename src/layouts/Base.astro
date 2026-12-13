@@ -1,6 +1,6 @@
 ---
 import '../styles/global.css';
-import { SITE, url } from '../site';
+import { GOATCOUNTER, SITE, url } from '../site';
 
 interface Props { title?: string; description?: string; }
 const { title, description = SITE.tagline } = Astro.props;
@@ -38,5 +38,26 @@ const nav = [
         <span><a href={url('rss.xml')}>RSS</a> · <a href={SITE.itch}>itch.io</a> · <a href={SITE.github}>GitHub</a></span>
       </div>
     </footer>
+    {GOATCOUNTER && (
+      <>
+        <script is:inline async data-goatcounter={`https://${GOATCOUNTER}.goatcounter.com/count`} src="https://gc.zgo.at/count.js"></script>
+        <script is:inline define:vars={{ code: GOATCOUNTER }}>
+          // Add the live GoatCounter counts to each starting number on the page (one request per path).
+          const asked = new Map();
+          for (const el of document.querySelectorAll('[data-gc]')) {
+            const path = el.dataset.gc;
+            if (!asked.has(path)) {
+              asked.set(path, fetch(`https://${code}.goatcounter.com/counter/${encodeURIComponent(path)}.json`)
+                .then((r) => (r.ok ? r.json() : { count: '0' }))
+                .then((j) => Number(String(j.count).replace(/\D/g, '')) || 0)
+                .catch(() => 0));
+            }
+            asked.get(path).then((n) => {
+              el.textContent = (Number(el.dataset.base || 0) + n).toLocaleString('en-US');
+            });
+          }
+        </script>
+      </>
+    )}
   </body>
 </html>

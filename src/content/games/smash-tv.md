@@ -6,6 +6,8 @@ source: Williams arcade, 1990 (MAME set smashtv)
 genre: Arena shooter
 status: In progress
 order: 7
+origin: Williams arcade
+progress: { percent: 30, note: "Arena 1 plays; speed next" }
 tags: [neogeocd, williams, recompilation, shooter]
 cover: images/games/smash-tv/cover.png
 screenshots:

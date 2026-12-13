@@ -18,6 +18,16 @@ const games = defineCollection({
     itch: z.string().url().optional(),
     builder: z.string().optional(), // id of a recipe in src/builders/<id>/
     formats: z.array(z.string()).default([]), // where it runs, shown as chips: MAME, NeoSD, …
+    origin: z.string().optional(),  // the original machine, short: shown as "<origin> → Neo Geo"
+    released: z.boolean().default(false), // false: listed under "In the works"
+    progress: z.object({           // games in the works: a bar and one line
+      percent: z.number().min(0).max(100),
+      note: z.string(),
+    }).optional(),
+    counts: z.object({             // starting numbers (e.g. from itch.io); live counts are added on top
+      views: z.number().default(0),
+      downloads: z.number().default(0),
+    }).default({ views: 0, downloads: 0 }),
   }),
 });
 

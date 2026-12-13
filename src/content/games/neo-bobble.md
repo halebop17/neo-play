@@ -6,6 +6,9 @@ source: Sharp X68000 (Dempa, 1989), disk image
 genre: Platform / puzzle
 status: Beta 3
 order: 2
+origin: Sharp X68000
+released: true
+counts: { views: 351, downloads: 100 }
 tags: [neogeocd, x68000, taito, recompilation, platformer]
 builder: neo-bobble
 cover: images/games/neo-bobble/cover.png

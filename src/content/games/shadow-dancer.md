@@ -6,6 +6,8 @@ source: Sega System 18 arcade, 1989 (MAME set shdancer)
 genre: Action / platformer
 status: In progress
 order: 6
+origin: Sega System 18
+progress: { percent: 35, note: "Mission 1 plays, with sound" }
 tags: [neogeocd, sega, system18, recompilation, action]
 cover: images/games/shadow-dancer/cover.png
 screenshots:

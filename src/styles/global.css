@@ -191,3 +191,49 @@ main { padding: 2.5rem 0 4rem; }
 .faq details[open] summary::after { content: '−'; }
 .faq details p { margin: 0; padding: 0 1rem .85rem; color: var(--muted); font-size: .92rem; }
 .posts .release { margin-left: .6rem; font-size: .72rem; font-family: var(--mono); font-weight: 400; vertical-align: middle; color: var(--accent); border: 1px solid var(--accent); border-radius: 99px; padding: .1rem .5rem; white-space: nowrap; }
+
+/* game grid: two groups, filters, retro cards */
+.game-grid [hidden] { display: none !important; }
+.filters { display: flex; flex-wrap: wrap; gap: .4rem; margin: 0 0 1.5rem; }
+.filters button { font: 600 .85rem/1 var(--mono); padding: .5rem .85rem; border-radius: 99px; background: var(--panel); color: var(--muted); border: 1px solid var(--line); cursor: pointer; }
+.filters button:hover { color: var(--text); border-color: #4a4430; }
+.filters button[aria-pressed='true'] { background: var(--accent); color: var(--accent-ink); border-color: var(--accent); }
+.game-group + .game-group { margin-top: 2.25rem; }
+.group-title { display: flex; align-items: center; gap: .6rem; font-family: var(--mono); font-size: .9rem; text-transform: uppercase; letter-spacing: .1em; color: var(--accent); margin: 0 0 1rem; padding: 0; border: 0; }
+.group-title::after { content: ''; flex: 1; height: 1px; background: linear-gradient(90deg, var(--line), transparent); }
+.group-title .count { font-size: .75rem; color: var(--muted); background: var(--panel-2); border: 1px solid var(--line); border-radius: 99px; padding: .05rem .5rem; letter-spacing: 0; }
+.cards.small { grid-template-columns: repeat(auto-fill, minmax(220px, 1fr)); gap: 1rem; }
+.cards.small .card h3 { font-size: 1.05rem; }
+.cards.small .card p { font-size: .88rem; display: -webkit-box; -webkit-line-clamp: 3; -webkit-box-orient: vertical; overflow: hidden; }
+.cards.small .card .body { padding: .85rem .95rem 1rem; }
+.card.wip .thumb img { filter: saturate(.85); }
+
+/* CRT look on game pictures: scanlines and a soft vignette */
+.crt::after { content: ''; position: absolute; inset: 0; pointer-events: none;
+  background:
+    repeating-linear-gradient(to bottom, rgba(0,0,0,0) 0 2px, rgba(0,0,0,.22) 2px 3px),
+    radial-gradient(ellipse at center, rgba(0,0,0,0) 60%, rgba(0,0,0,.45) 100%); }
+.crt .status { z-index: 1; }
+
+/* cartridge / CD marks */
+.systems { display: flex; flex-wrap: wrap; gap: .5rem; }
+.sys { display: inline-flex; align-items: center; gap: .3rem; font-family: var(--mono); font-size: .74rem; text-transform: uppercase; letter-spacing: .06em; color: var(--muted); }
+.sys svg { width: 15px; height: 15px; fill: var(--accent); }
+
+/* "<original> → Neo Geo" */
+.origin { font-family: var(--mono); font-size: .78rem; color: var(--accent); margin: -.15rem 0 .45rem; }
+dd.origin { margin: 0; font-size: .9rem; }
+.sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+
+/* progress of a game in the works */
+.progress { margin-top: .8rem; }
+.progress .bar { height: 8px; border-radius: 99px; background: var(--panel-2); border: 1px solid var(--line); overflow: hidden; }
+.progress .bar span { display: block; height: 100%; background: repeating-linear-gradient(90deg, var(--accent) 0 6px, #e0a800 6px 8px); }
+.progress .note { font-size: .8rem; color: var(--muted); margin-top: .3rem; }
+.game-hero .progress { max-width: 360px; }
+
+/* views and downloads */
+.stats { display: flex; flex-wrap: wrap; gap: .9rem; margin-top: .75rem; font-size: .82rem; color: var(--muted); }
+.stats span { display: inline-flex; align-items: center; gap: .3rem; }
+.stats svg { width: 15px; height: 15px; fill: currentColor; }
+.stats b { color: var(--text); font-weight: 600; }

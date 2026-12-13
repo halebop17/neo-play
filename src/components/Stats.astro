@@ -1,0 +1,17 @@
+---
+// Views and downloads of one game: a starting number (e.g. from itch.io) plus the live GoatCounter
+// counts, which the browser adds when they arrive. Downloads = itch downloads + builds on this site.
+import { GOATCOUNTER, buildsPath, viewsPath } from '../site';
+interface Props { id: string; builder?: string; counts: { views: number; downloads: number }; }
+const { id, builder, counts } = Astro.props;
+const live = !!GOATCOUNTER;
+const showViews = live || counts.views > 0;
+const showDownloads = (live && builder) || counts.downloads > 0;
+const fmt = (n: number) => n.toLocaleString('en-US');
+---
+{(showViews || showDownloads) && (
+  <div class="stats">
+    {showViews && <span title="Page views (including itch.io)"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5C6.5 5 2.7 9.6 1.5 12c1.2 2.4 5 7 10.5 7s9.3-4.6 10.5-7C21.3 9.6 17.5 5 12 5Zm0 11a4 4 0 1 1 0-8 4 4 0 0 1 0 8Z"/></svg><b data-base={counts.views} data-gc={live ? viewsPath(id) : undefined}>{fmt(counts.views)}</b> views</span>}
+    {showDownloads && <span title="itch.io downloads plus builds on this site"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M11 3h2v10l3.5-3.5 1.4 1.4L12 16.8l-5.9-5.9 1.4-1.4L11 13V3ZM4 18h16v2H4v-2Z"/></svg><b data-base={counts.downloads} data-gc={live && builder ? buildsPath(builder) : undefined}>{fmt(counts.downloads)}</b> downloads</span>}
+  </div>
+)}

@@ -6,6 +6,8 @@ source: Mitchell arcade, 1993 (MAME set ladykill)
 genre: Action / puzzle
 status: Almost ready
 order: 4
+origin: Metro arcade
+progress: { percent: 90, note: "Whole game runs; hand testing next" }
 tags: [neogeo, neogeocd, mitchell, recompilation, puzzle]
 cover: images/games/lady-killer/cover.png
 screenshots:

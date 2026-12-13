@@ -1,6 +1,6 @@
 ---
 import Base from '../layouts/Base.astro';
-import GameCard from '../components/GameCard.astro';
+import GameGrid from '../components/GameGrid.astro';
 import PostList from '../components/PostList.astro';
 import { allGames, allPosts } from '../lib';
 import { SITE, url } from '../site';
@@ -35,7 +35,7 @@ const art = [
 
   <section>
     <h2>Games</h2>
-    <div class="cards">{games.map((g) => <GameCard game={g} />)}</div>
+    <GameGrid games={games} heading="h3" />
   </section>
 
   <section id="how">
