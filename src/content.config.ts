@@ -43,6 +43,9 @@ const devlog = defineCollection({
   }),
 });
 
+const setting = z.object({ name: z.string(), value: z.string() });
+const note = z.object({ title: z.string(), text: z.string(), items: z.array(z.string()).default([]) });
+
 // Other people's Neo Geo fan projects, listed on the tracker page (src/content/projects.yaml).
 const projects = defineCollection({
   loader: file('src/content/projects.yaml'),
@@ -65,9 +68,14 @@ const projects = defineCollection({
       poster: z.string().optional(),                // cover art, under public/ (or https://)
       formats: z.array(z.string()).default([]),     // what the download or builder gives you
       controls: z.array(z.object({ key: z.string(), action: z.string() })).default([]),
-      options: z.array(z.string()).default([]),     // settings the game offers
-      changes: z.array(z.string()).default([]),     // differences from the original
-      known: z.array(z.string()).default([]),       // known issues
+      build: z.array(z.string()).default([]),       // how the builder or download works: what it reads, where files go
+      controlNotes: z.array(z.string()).default([]),  // starting a game, credits, pause…
+      options: z.array(z.union([z.string(), setting])).default([]),  // settings the game offers: a line, or a name and its values
+      optionNotes: z.array(z.string()).default([]), // how to open and use the options
+      dip: z.object({ intro: z.string(), items: z.array(setting).default([]), notes: z.array(z.string()).default([]) }).optional(), // MVS BIOS soft DIP
+      tips: z.array(note).default([]),
+      changes: z.array(z.union([z.string(), note])).default([]),  // differences from the original
+      known: z.array(z.union([z.string(), note])).default([]),    // known issues
       history: z.array(z.object({ version: z.string(), date: z.coerce.date().optional(), notes: z.array(z.string()).default([]) })).default([]),
       video: z.string().url().optional(),
       source: z.string().url().optional(),          // source code or repository

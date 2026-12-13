@@ -49,33 +49,63 @@ const latest = s.history[0];
 
     <div class="sheet-body">
       {s.formats.length > 0 && (
-        <section>
+        <section class:list={{ wide: s.build.length === 0 }}>
           <h2>What you get</h2>
           <ul>{s.formats.map((f) => <li>{f}</li>)}</ul>
         </section>
       )}
-      {s.controls.length > 0 && (
-        <section>
+      {s.build.length > 0 && (
+        <section class:list={{ wide: s.formats.length === 0 }}>
+          <h2>How to build it</h2>
+          <ul>{s.build.map((f) => <li>{f}</li>)}</ul>
+        </section>
+      )}
+      {(s.controls.length > 0 || s.controlNotes.length > 0) && (
+        <section class:list={{ wide: s.tips.length === 0 }}>
           <h2>Controls</h2>
-          <dl class="keys">{s.controls.map((c) => <><dt>{c.key}</dt><dd>{c.action}</dd></>)}</dl>
+          {s.controls.length > 0 && <dl class="keys">{s.controls.map((c) => <><dt>{c.key}</dt><dd>{c.action}</dd></>)}</dl>}
+          {s.controlNotes.length > 0 && <ul>{s.controlNotes.map((n) => <li>{n}</li>)}</ul>}
+        </section>
+      )}
+      {s.tips.length > 0 && (
+        <section>
+          <h2>Tips</h2>
+          {s.tips.map((n) => <div class="note"><h3>{n.title}</h3><p>{n.text}</p>{n.items.length > 0 && <ul>{n.items.map((i) => <li>{i}</li>)}</ul>}</div>)}
         </section>
       )}
       {s.options.length > 0 && (
-        <section>
+        <section class="wide">
           <h2>Options</h2>
-          <ul>{s.options.map((o) => <li>{o}</li>)}</ul>
+          {s.optionNotes.length > 0 && <p class="lead">{s.optionNotes[0]}</p>}
+          {s.options.some((o) => typeof o !== 'string') && (
+            <table class="settings">{s.options.filter((o) => typeof o !== 'string').map((o) => <tr><th>{o.name}</th><td>{o.value}</td></tr>)}</table>
+          )}
+          {s.options.some((o) => typeof o === 'string') && <ul>{s.options.filter((o) => typeof o === 'string').map((o) => <li>{o}</li>)}</ul>}
+          {s.optionNotes.length > 1 && <ul>{s.optionNotes.slice(1).map((n) => <li>{n}</li>)}</ul>}
+          {s.dip && (
+            <div class="dip">
+              <h3>MVS: BIOS settings (soft DIP)</h3>
+              <p>{s.dip.intro}</p>
+              {s.dip.items.length > 0 && <table class="settings">{s.dip.items.map((o) => <tr><th>{o.name}</th><td>{o.value}</td></tr>)}</table>}
+              {s.dip.notes.length > 0 && <ul>{s.dip.notes.map((n) => <li>{n}</li>)}</ul>}
+            </div>
+          )}
         </section>
       )}
       {s.changes.length > 0 && (
-        <section>
+        <section class="wide">
           <h2>Changes from the original</h2>
-          <ul>{s.changes.map((c) => <li>{c}</li>)}</ul>
+          {s.changes.map((c) => typeof c === 'string'
+            ? <ul><li>{c}</li></ul>
+            : <div class="note"><h3>{c.title}</h3><p>{c.text}</p>{c.items.length > 0 && <ul>{c.items.map((i) => <li>{i}</li>)}</ul>}</div>)}
         </section>
       )}
       {s.known.length > 0 && (
         <section class="wide">
           <h2>Known issues</h2>
-          <ul>{s.known.map((k) => <li>{k}</li>)}</ul>
+          {s.known.map((k) => typeof k === 'string'
+            ? <ul><li>{k}</li></ul>
+            : <div class="note"><h3>{k.title}</h3><p>{k.text}</p>{k.items.length > 0 && <ul>{k.items.map((i) => <li>{i}</li>)}</ul>}</div>)}
         </section>
       )}
       {s.history.length > 0 && (

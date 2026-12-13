@@ -399,39 +399,98 @@
     checked: 2026-12-13
     banner: images/tracker/salamander-neogeo/title.svg
     summary: >-
-      Konami's 1986 arcade shooter on the Neo Geo, with the original arcade program running on the Neo Geo itself.
-      The builder page makes the cartridge files from your own copy of the arcade game, right in the browser.
-      Tested on a real AES with NeoSD, on the MiSTer Neo Geo core and in MAME.
+      Konami's 1986 arcade shooter on the Neo Geo (MVS and AES), with the original arcade program running on the
+      Neo Geo itself. The builder page makes the cartridge files from your own copy of the arcade game, right in the
+      browser. Tested on a real AES with NeoSD, on the MiSTer Neo Geo core and in MAME 0.289.
     formats:
-      - ".neo file for NeoSD and the MiSTer Neo Geo core"
-      - "Folder for the Darksoft multi cartridge (not tested on a real Darksoft yet)"
-      - "MAME files with a software list, and a script that starts the game"
+      - "Salamander.neo: the whole cartridge in one file, for NeoSD and the MiSTer Neo Geo core"
+      - "A folder for the Darksoft multi cartridge, which the MiSTer core can also run (not tested on a real Darksoft yet)"
+      - "MAME files: the cartridge with its own software list, plus a batch file that starts the game in a 4× window"
+    build:
+      - "Needs 7 ROM files from the MAME sets salamand (parent) and salamandj (Japan); the two program ROMs must be the Japanese ones"
+      - "Files are recognised by size and checksum, so zip names and set types don't matter"
+      - "Runs in the browser and takes about 10 seconds to a minute; nothing is uploaded, and the saved page also works offline"
+      - "Tested in recent Chrome and Edge"
     controls:
       - { key: "Stick", action: "Move" }
       - { key: "A", action: "Shot" }
       - { key: "B", action: "Missile" }
-      - { key: "C", action: "Auto shot: rapid fire plus missiles" }
-      - { key: "D", action: "On the title screen: option screen (AES). On an MVS, hold C + D for a second" }
-      - { key: "START", action: "Start; during play, pause" }
+      - { key: "C", action: "Auto shot (fast fire plus missiles)" }
+      - { key: "D", action: "Title screen: option screen (AES). MVS: hold C + D for a second" }
+      - { key: "START", action: "Start; during play, pause and resume" }
       - { key: "SELECT", action: "AES: insert a coin" }
+    controlNotes:
+      - "A short start-up screen appears after power-on; any button skips it"
+      - "MVS: insert a coin, then START. AES: SELECT for a coin, START once there are credits"
+      - "As in the arcade, all credits at the start of a game become lives (up to 9), and a coin inserted during play adds lives at once"
+      - "Shot, missile and auto shot can be moved to other buttons for each player on the option screen"
+    tips:
+      - title: "Holding A or holding C"
+        text: >-
+          Holding the shot button fires slowly, as in the original, where tapping fast fires more. Holding C (auto shot)
+          fires as fast as rapid tapping and launches missiles too. The laser fires for as long as a button is held.
+    optionNotes:
+      - >-
+        Added by the port. On an AES, press D on the title screen ("PRESS D FOR OPTIONS" is shown). On an MVS, hold C and D
+        together for one second on the title screen; nothing is shown, and the operator can switch this off.
+      - "Up/down picks a line, left/right changes it. On BGM, SE and VOICE, A plays and B stops. Leave with A or B on EXIT, or D anywhere"
+      - "On SHOT, MISSILE and AUTO SHOT, left/right sets the button for the player whose controller you use. One button can do several jobs, but SHOT plus AUTO SHOT on one button loses the fast fire"
+      - "AES: settings last until the console is switched off. MVS: until power-off, reset or opening the BIOS menu, then the soft DIP settings apply again"
+      - "MVS: high scores and rankings are kept in the board's backup memory"
     options:
-      - "Lives, difficulty, starting stage and starting loop"
-      - "Button layout for shot, missile and auto shot, per player"
-      - "Music and sound effect tests, demo sound on or off"
-      - "MVS: how many credits turn into lives in one game"
+      - { name: "LIVES", value: "2 / 3 / 5 / 7" }
+      - { name: "DIFFICULTY", value: "EASY / NORMAL / HARD / HARDEST" }
+      - { name: "START STAGE", value: "1–6" }
+      - { name: "LOOP", value: "Starting loop, 1–9" }
+      - { name: "BGM", value: "Music test" }
+      - { name: "SE", value: "Sound effect test" }
+      - { name: "VOICE", value: "Voice test" }
+      - { name: "SHOT", value: "Shot button, per player" }
+      - { name: "MISSILE", value: "Missile button, per player" }
+      - { name: "AUTO SHOT", value: "Auto shot button, per player" }
+      - { name: "EXIT", value: "Back to the title screen" }
+    dip:
+      intro: >-
+        Operators can set things in the MVS BIOS menu too: press TEST on the board (F2 in MAME) and choose SETTING UP THE
+        SOFT DIP. It has LIVES, DIFFICULTY, START STAGE, LOOP, SHOT, MISSILE and AUTO SHOT, plus:
+      items:
+        - { name: "DEMO SOUND", value: "Sound in the demo: ON / OFF" }
+        - { name: "MAX CREDIT", value: "Most credits turned into lives in one game: 1 / 3 / 5 / 9 (9 by default)" }
+        - { name: "TITLE MENU", value: "ON: C + D on the title screen opens the option screen. OFF: it doesn't, only the soft DIP applies" }
+      notes:
+        - "The soft DIP button settings apply to both players at once"
+        - "The BIOS menu only shows soft DIP values, not changes made on the option screen"
     changes:
-      - "A boss music bug from the arcade board is fixed"
-      - "A few display glitches of the original are not drawn"
+      - title: "Three display glitches of the original are left out"
+        text: "They happen on the arcade board too, but would look like bugs of the port:"
+        items:
+          - "a broken-looking object at the bottom left of the ranking and name entry screen"
+          - "specks flashing on the first frame an object appears, e.g. when the stage 5 boss enters"
+          - "the ship's picture changing one frame early at the end of a stage"
+      - title: "Boss music bug fixed"
+        text: >-
+          On the arcade board, when many sound requests come in at once they are all thrown away, music changes included,
+          so firing non-stop while fully powered up can stop the boss music from starting. The port never loses a music request.
+      - title: "Extras added by the port"
+        text: "The start-up screen, the option screen, pause, button setup and the MVS soft DIP settings are new; the arcade has none of them."
     known:
-      - "Stage 6: when many craters open at once, some can show up a few frames late"
-      - "With very many sprites on one line, part of the line can drop out for a moment"
-      - "MAME only: the edges of the star field bands sit two lines higher than on real hardware"
+      - title: "Craters in stage 6 can appear late"
+        text: >-
+          The arcade draws craters by changing the floor graphics, which the Neo Geo can't do, so the port shows ready-made
+          crater pictures as sprites. There are only so many sprites for this, so when missiles open many craters at once,
+          some wait a few frames for a free sprite.
+      - title: "Too many sprites on one line"
+        text: "In rare busy scenes the Neo Geo can draw only part of a line, so your ship can vanish for a moment."
+      - title: "Star field bands in MAME"
+        text: >-
+          In MAME (as of 0.289), the edges between the scrolling star field bands (title screen, stages 3 and 5) sit two lines
+          higher than on real hardware. The port is timed for real hardware, where it looks right.
     history:
       - version: V20261212
         date: 2026-12-12
         notes:
           - "Boss music now plays when you keep firing fully powered up (a bug the arcade has too)"
-          - "Work-around for the stage 2 music getting too loud in MAME 0.283 and older"
+          - "Work-around for the stage 2 music getting too loud after it loops in MAME 0.283 and older"
       - version: V20261206
         date: 2026-12-06
         notes:
@@ -439,3 +498,1086 @@
     video: https://www.youtube.com/watch?v=2kLN6NpTT5I
     source: https://github.com/saebaryo/salamander-neogeo
     archive: https://web.archive.org/web/20261213072408/https://saebaryo.github.io/salamander-neogeo/
+
+# bendk97.itch.io (BenDk97)
+- id: blazing-star-plusplus
+  name: "Blazing Star ++"
+  original: "Blazing Star"
+  from: "Neo Geo"
+  type: "Hack"
+  platform: "Neo Geo (AES / MVS)"
+  link: "https://bendk97.itch.io/blazing-star-plus-neogeo"
+  thumb: "images/tracker/blazing-star-plusplus/cover.png"
+  author: "BenDk97"
+  authorLink: "https://bendk97.itch.io/"
+  sheet:
+    checked: 2026-12-13
+    poster: "images/tracker/blazing-star-plusplus/cover.png"
+    summary:
+      "Yumekobo's 1998 Neo Geo shooter with about two thirds of its slowdown taken out. The graphics, sound, difficulty
+      and gameplay are the same as the original; it just holds its speed far better when the screen gets busy. It is a
+      beta for MVS and AES, tested in Geolith and MAME."
+    formats:
+      - "MAME: a software list entry, started with mame neogeo blazstarpp"
+      - "NeoSD, MiSTer and Geolith: one .neo file"
+      - "DarkSoft"
+      - "BackBit"
+      - "Each archive has a README with the install steps"
+      - "No Neo Geo CD version: the game is much too big for the CD system's memory"
+    changes:
+      - title: "Much less slowdown"
+        text:
+          "About two thirds fewer slowed-down frames. Over 30,000 frames of play the count went from 1,926 to 609, and over
+          the whole attract demo from 236 to 81."
+      - title: "Gameplay unchanged"
+        text:
+          "At every game frame, memory, video, palettes and CPU state match the original game exactly."
+      - "A red ++ is added to the title screen"
+    known:
+      - "Beta: tested only in Geolith and MAME so far, not yet on real hardware"
+    history:
+      - version: "0.1.0"
+        date: 2026-12-11
+        notes:
+          - "First release (beta)"
+    video: "https://www.youtube.com/watch?v=fZYWdZIVkW8"
+    archive: https://web.archive.org/web/20261213080033/https://bendk97.itch.io/blazing-star-plus-neogeo
+
+- id: caveman-ninja-neo
+  name: "Joe & Mac: Caveman Ninja Neo Geo"
+  original: "Joe & Mac: Caveman Ninja"
+  from: "Data East arcade"
+  type: "Recomp / Port"
+  platform: "Neo Geo (AES / MVS / CD)"
+  link: "https://bendk97.itch.io/caveman-ninja-neo-geo"
+  thumb: "images/tracker/caveman-ninja-neo/cover.png"
+  author: "BenDk97"
+  authorLink: "https://bendk97.itch.io/"
+  sheet:
+    checked: 2026-12-13
+    poster: "images/tracker/caveman-ninja-neo/cover.png"
+    summary:
+      "Data East's 1991 caveman platformer, ported to the Neo Geo cartridge systems and the Neo Geo CD. The original
+      arcade program runs on the Neo Geo's own 68000, with the backgrounds, sprites, sound and protection chip rebuilt for
+      Neo Geo hardware. The whole game is there, with all stages, branching paths, bosses and the ending, for one or two
+      players at once."
+    formats:
+      - "MAME: roms/neogeo/cninjang.zip plus its hash entry (or a complete neogeo.xml); start it with mame neogeo cninjang"
+      - "NeoSD and MiSTer (Neo Geo core): one .neo file"
+      - "BackBit: a stored zip, to be kept zipped"
+      - "DarkSoft: a cninjang folder, ready for a homebrew slot"
+      - "Neo Geo CD, bin/cue: for CD-R, optical drive emulators and SD loaders; works on front loader, top loader and CDZ"
+      - "Neo Geo CD, CHD: the same disc in a smaller file, for emulators (mame neocdz -cdrom cninjacd.chd)"
+      - "Runs on MVS and AES; each package has a README with install steps and controls"
+    controls:
+      - { key: "Stick", action: "Walk, look up, crouch" }
+      - { key: "A", action: "Attack; hold, then let go for a charged throw" }
+      - { key: "B", action: "Jump; up + B for a high jump" }
+      - { key: "START", action: "Start, or join in as player 2" }
+      - { key: "SELECT", action: "Coin on AES and Neo Geo CD (MVS: the coin slot; MAME: your coin key)" }
+    controlNotes:
+      - "One or two players at the same time"
+    optionNotes:
+      -
+        "Secret menu: on the title screen, press A B C D C B A on the player 1 controls. A caveman grunt confirms it, and
+        the menu opens"
+      - "Up/down picks a line, left/right changes it, START goes back to the title screen"
+      - "The settings stay on until the console is switched off"
+    options:
+      - { name: "Start stage", value: "The stage your next game starts on" }
+      - { name: "Infinite lives", value: "Lives never run out" }
+      - { name: "Invincible", value: "Enemies and hazards can't hurt you" }
+      - { name: "Stone borders", value: "Show or hide the stone wall on both sides of the picture (shown by default)" }
+    dip:
+      intro:
+        "On an MVS, the arcade settings are in the BIOS soft DIP menu:"
+      items:
+        - { name: "Lives", value: "Starting lives" }
+        - { name: "Difficulty", value: "Game difficulty" }
+        - { name: "Life refill", value: "Whether health is refilled after a boss" }
+        - { name: "Demo sound", value: "Sound in the attract demo" }
+    changes:
+      - "The arcade graphics are redrawn as Neo Geo sprites and kept at the arcade width of 256 pixels, centred on screen, with a stone wall drawn on each side"
+      - "The arcade music and sound effects play on the Neo Geo's YM2610"
+      - "Neo Geo CD: the whole game loads once at start-up, so there is no loading during play; the music comes from CD audio tracks"
+      - "Added by the port: the secret menu and the MVS soft DIP settings"
+    history:
+      - version: "1.0.3"
+        date: 2026-12-06
+      - version: "1.0.2"
+        date: 2026-12-04
+      - version: "1.0.1"
+        date: 2026-11-28
+      - version: "1.0.0"
+        date: 2026-11-27
+        notes:
+          - "First full release, after a public beta"
+    video: "https://www.youtube.com/watch?v=JnPwJN27hZk"
+    archive: https://web.archive.org/web/20261213080051/https://bendk97.itch.io/caveman-ninja-neo-geo
+
+- id: cosmo-gang-neo
+  name: "Cosmo Gang the Video (Neo Geo port)"
+  original: "Cosmo Gang the Video"
+  from: "Namco System 2"
+  type: "Recomp / Port"
+  platform: "Neo Geo (AES / MVS / CD)"
+  link: "https://bendk97.itch.io/cosmo-gang-the-video-neogeo"
+  thumb: "images/tracker/cosmo-gang-neo/cover.png"
+  author: "BenDk97"
+  authorLink: "https://bendk97.itch.io/"
+  sheet:
+    checked: 2026-12-13
+    poster: "images/tracker/cosmo-gang-neo/cover.png"
+    summary:
+      "Namco's 1991 arcade shooter, ported to the Neo Geo cartridge systems and the Neo Geo CD. The original 68000
+      program runs directly on the Neo Geo's own 68000, while the graphics and sound are rebuilt for Neo Geo hardware. All
+      33 stages are there, for one or two players at once, either on a normal TV or on a monitor turned on its side."
+    formats:
+      - "MAME: the ROM zip plus a hash entry to add (neogeo driver)"
+      - "NeoSD and MiSTer (Neo Geo core): one .neo file"
+      - "BackBit: the MAME set, ready for the card"
+      - "DarkSoft: the raw ROMs, to be converted with the DarkSoft tools"
+      - "Neo Geo CD: a zip with a cue/bin image, to burn to CD-R or put on an optical drive emulator; in MAME it runs on neocdz with the official BIOS"
+      - "Runs on MVS and AES; each package has a README with install steps and controls"
+    controls:
+      - { key: "Stick", action: "Move; picks YOKO or TATE after the intro" }
+      - { key: "A", action: "Fire; confirms the screen mode" }
+      - { key: "START", action: "Start (1 or 2 players); confirms the screen mode" }
+      - { key: "SELECT", action: "AES: insert a coin" }
+    controlNotes:
+      - "A BenDk97 intro with its own tune plays first, then you choose the screen mode"
+      - "One or two players at the same time; credits work as in the arcade"
+    options:
+      - { name: "YOKO", value: "For any TV: the playfield is turned and scaled, with scores and lives in side bars" }
+      - { name: "TATE", value: "For a monitor turned on its side: the arcade picture pixel for pixel" }
+    optionNotes:
+      - "The screen mode is chosen after the intro with the stick, then A or START"
+    changes:
+      - "Runs at exactly the arcade's speed, without slowdown"
+      - "Sprite zoom, the rotating and zooming backgrounds and the palette fades are recreated on Neo Geo hardware"
+      - "All arcade music and sound effects are played by a new Z80 sound driver on the YM2610"
+      - "Neo Geo CD: the music is on CD audio tracks, and each stage loads its graphics from the disc"
+      - "Added by the port: the intro screen and the YOKO mode for horizontal screens"
+    history:
+      - version: "1.1.5"
+        date: 2026-12-04
+      - version: "1.1.4"
+        date: 2026-11-07
+      - version: "1.1.3"
+        date: 2026-10-30
+      - version: "1.1.2"
+        date: 2026-10-26
+      - version: "1.1.1"
+        date: 2026-10-25
+      - version: "1.1"
+        date: 2026-10-25
+      - version: "1.0"
+        date: 2026-10-24
+        notes:
+          - "First release, after betas tested on real hardware and MiSTer"
+    video: "https://www.youtube.com/watch?v=QstemB6d8I4"
+    archive: https://web.archive.org/web/20261213080111/https://bendk97.itch.io/cosmo-gang-the-video-neogeo
+
+- id: knights-of-the-round-neo
+  name: "Knights of the Round (Neo Geo port)"
+  original: "Knights of the Round"
+  from: "Capcom CPS-1"
+  type: "Recomp / Port"
+  platform: "Neo Geo (AES / MVS / CD)"
+  link: "https://bendk97.itch.io/knights-of-the-round-neo-geo-port-fan-project"
+  thumb: "images/tracker/knights-of-the-round-neo/cover.png"
+  author: "BenDk97"
+  authorLink: "https://bendk97.itch.io/"
+  sheet:
+    checked: 2026-12-13
+    poster: "images/tracker/knights-of-the-round-neo/cover.png"
+    summary:
+      "Capcom's 1991 medieval beat 'em up, ported to the Neo Geo. The original 68000 game code runs on the Neo Geo's own
+      CPU, with the video, sound and controls rebuilt for Neo Geo hardware. All seven stages play through to the ending,
+      for one or two players at once."
+    formats:
+      - "MAME: neogeo driver, UniBIOS recommended"
+      - "NeoSD and MiSTer (Neo Geo core)"
+      - "BackBit"
+      - "DarkSoft"
+      - "Other flash carts need room for 16 MB of C ROM and 16 MB of V ROM"
+      - "The same ROM runs on AES and MVS, and credits work on both"
+      - "A Neo Geo CD download is also offered (see Known issues)"
+    controls:
+      - { key: "Stick / D-pad", action: "Move" }
+      - { key: "A", action: "Attack" }
+      - { key: "B", action: "Jump" }
+      - { key: "C", action: "Special move (attack + jump)" }
+      - { key: "START", action: "Start (1 or 2 players)" }
+      - { key: "SELECT", action: "AES: insert a coin (MVS: the coin slot; MAME: your coin key)" }
+    controlNotes:
+      - "A BenDk97 intro with a chiptune plays first; any button skips it"
+      - "One or two players at the same time; credits work as in the arcade"
+    optionNotes:
+      -
+        "Secret menu: on the title screen or during the attract mode, press A, B, C, D, C, B, A on either controller, one
+        button at a time. A bell rings and the menu opens"
+      - "Leave no more than about a second between presses; a wrong button starts the code over"
+      - "The game is paused while the menu is open"
+    options:
+      - { name: "Stage select", value: "Stages 1 to 7" }
+      - { name: "Invincibility", value: "On / off" }
+      - { name: "Infinite lives", value: "On / off" }
+      - { name: "Infinite credits", value: "On / off" }
+      - { name: "Hitbox viewer", value: "Shows hit boxes" }
+      - { name: "CPU meter", value: "Shows CPU load" }
+      - { name: "Sound test", value: "Plays music and effects" }
+    changes:
+      - title: "Two players instead of three"
+        text: "The arcade board has three player slots, but the Neo Geo has two controller ports, so this version is for up to two players."
+      - "The original graphics, music and sound effects are rebuilt for Neo Geo hardware, with the sound on the YM2610"
+      - "Continues, game over, the ranking screen and the ending are all in"
+      - "Added by the port: the intro screen and the secret menu"
+    known:
+      - "The page still calls this a beta: tested in MAME (MVS and AES drivers, UniBIOS) through all seven stages, continue, game over, ranking and ending, but not yet on real hardware"
+      - "In busy scenes the display can skip a frame now and then; the game itself keeps its speed"
+      - "On the attract mode's ranking screen, a line of text appears doubled for one frame while it scrolls"
+      - "The page text only talks about cartridge systems, but the downloads include a Neo Geo CD version, with no notes about it on the page"
+    history:
+      - version: "1.1.4"
+        date: 2026-12-04
+      - version: "1.1.3"
+        date: 2026-12-01
+      - version: "1.1.2"
+        date: 2026-11-21
+      - version: "1.1.1"
+        date: 2026-11-18
+      - version: "1.1.0"
+        date: 2026-11-16
+      - version: "1.0.2"
+        date: 2026-11-14
+        notes:
+          - "Neo Geo CD update"
+      - version: "1.0.1"
+        date: 2026-11-13
+        notes:
+          - "Neo Geo CD only"
+      - version: "1.0.0"
+        date: 2026-11-11
+        notes:
+          - "First release"
+    video: "https://www.youtube.com/watch?v=I-a3L5yShyY"
+    archive: https://web.archive.org/web/20261213080130/https://bendk97.itch.io/knights-of-the-round-neo-geo-port-fan-project
+
+- id: last-resort-plusplus
+  name: "Last Resort ++"
+  original: "Last Resort"
+  from: "Neo Geo"
+  type: "Hack"
+  platform: "Neo Geo (AES / MVS / CD)"
+  link: "https://bendk97.itch.io/last-resort-plus-neogeo"
+  thumb: "images/tracker/last-resort-plusplus/cover.png"
+  author: "BenDk97"
+  authorLink: "https://bendk97.itch.io/"
+  sheet:
+    checked: 2026-12-13
+    poster: "images/tracker/last-resort-plusplus/cover.png"
+    summary: "SNK's 1992 Neo Geo shooter, changed so that most of its slowdown is gone. The game, graphics, sound and difficulty stay the same; it just holds its speed when the screen gets busy. The author has tested it in Geolith and MAME and asks for reports from real hardware."
+    formats:
+      - "MAME: a software list entry, started with \"mame neogeo lresortpp\""
+      - "NeoSD, MiSTer and Geolith: one .neo file"
+      - "DarkSoft: its own package"
+      - "BackBit: its own package"
+      - "Neo Geo CD: a separate CD package (added in 0.1.1-cd; the page text doesn't describe it)"
+      - "The cartridge versions work on MVS and AES. Each archive has a README with install notes"
+    changes:
+      - title: "Much less slowdown"
+        text: "About 75 % fewer slowed-down frames than the original. In level 2, slowed frames drop from 253 to 61."
+      - title: "Gameplay unchanged"
+        text: "Memory and video match the original game on every game frame, so it plays exactly the same."
+      - title: "Title screen mark"
+        text: "A red ++ is added to the title screen."
+    history:
+      - version: "0.1.1-cd"
+        notes:
+          - "Neo Geo CD version"
+      - version: "0.1.1"
+      - version: "0.1.0"
+        notes:
+          - "First release"
+    archive: https://web.archive.org/web/20261213080149/https://bendk97.itch.io/last-resort-plus-neogeo
+
+- id: mystic-riders-neo
+  name: "Mystic Riders"
+  original: "Mystic Riders"
+  from: "Irem M92 arcade"
+  type: "Recomp / Port"
+  platform: "Neo Geo (AES / MVS / CD)"
+  link: "https://bendk97.itch.io/mystic-riders-neo-geo"
+  thumb: "images/tracker/mystic-riders-neo/cover.png"
+  author: "BenDk97"
+  authorLink: "https://bendk97.itch.io/"
+  sheet:
+    checked: 2026-12-13
+    poster: "images/tracker/mystic-riders-neo/cover.png"
+    summary: "Irem's 1992 horizontal shooter (Gun Hohki in Japan), where two young wizards on brooms fight ghosts, gargoyles and dragons, on the Neo Geo and the Neo Geo CD. It is not emulation: the arcade's NEC V33 code is translated to 68000 and runs on the Neo Geo's own CPU, with sprites, backgrounds and sound rebuilt for the Neo Geo. The whole game can be played from the first stage to the ending, though the busiest scenes run a little slower and less smoothly than the arcade."
+    formats:
+      - "MAME: the ROM zip plus a hash entry to add to MAME (neogeo driver)"
+      - "NeoSD and MiSTer: one .neo file (MiSTer Neo Geo core)"
+      - "BackBit: its own package"
+      - "DarkSoft: its own package"
+      - "Neo Geo CD: a bin/cue image, for a burned disc, an optical drive emulator or an SD loader; runs in MAME with the neocdz driver"
+      - "Neo Geo CD: the same image as CHD"
+      - "Cartridge: music and sound effects on the YM2610"
+      - "Neo Geo CD: the same game on one disc. All music plays as CD audio tracks recorded from the arcade; sound effects stay on the console's sound chip"
+      - "Neo Geo CD: works with the CDZ, front loader and top loader BIOS and with the Universe BIOS CD. On the front and top loader the CD player screen comes first: press START to boot the game"
+    controls:
+      - { key: "Stick", action: "Fly" }
+      - { key: "A", action: "Shot. Hold, then let go for a magic shot" }
+      - { key: "B", action: "Broom attack: the broom is thrown backward, hits enemies behind you and comes back like a boomerang" }
+      - { key: "Down, then up quickly", action: "Broom twirl" }
+      - { key: "START", action: "Start, or join in as player 2. Also skips the HOW TO PLAY screen" }
+      - { key: "Coin", action: "Coin slot on MVS, SELECT on AES and Neo Geo CD, the coin key in MAME" }
+    controlNotes:
+      - "1 or 2 players"
+      - "A BenDk97 intro with its own music plays at power-on; any button leaves it. The version number shows there and on the title screen"
+      - "A HOW TO PLAY screen appears when a game starts; START skips it"
+    options:
+      - { name: "Stage select", value: "Start from any of the 6 stages" }
+      - { name: "Invincibility", value: "On / off" }
+      - { name: "Infinite lives", value: "On / off" }
+    optionNotes:
+      - "Secret menu: insert a coin, then on the title screen enter A B C D C B A on the first controller. A sound plays and the menu opens"
+      - "Useful to see the later stages or practise a boss"
+      - "MVS: the arcade game's settings are in the BIOS soft DIP menu"
+    changes:
+      - title: "Same game as the arcade"
+        text: "All 6 stages, the bosses and the ending, with the arcade game logic: the same enemies, attack patterns and scoring. The graphics are the arcade's, rebuilt for Neo Geo sprites and backgrounds."
+      - title: "Extras added by the port"
+        text: "The power-on intro, the HOW TO PLAY screen, the secret menu and the MVS soft DIP settings are new."
+      - title: "Neo Geo CD loading"
+        text: "Loads take about 2 seconds, when the attract mode starts, when a game starts and between stages. A loading screen shows the rider crossing on her broom. There is no loading in the middle of a stage."
+    known:
+      - title: "Slower in busy scenes"
+        text: "The Neo Geo's CPU is much slower than the arcade board's. In the busiest scenes the picture is less smooth and the game slows down a little, often at the same places where the arcade slows down too. Most of the time it runs at full speed."
+      - title: "Uneven motion when busy"
+        text: "When the game is busy, it keeps the arcade's speed but some frames stay on screen twice as long as others, so motion looks jerky. The author says in the comments he is working on a smoother version."
+    history:
+      - version: "2.1.0"
+        notes:
+          - "Fixes white dots (snow) that showed on real hardware and MiSTer but not in emulators, on cartridge and Neo Geo CD"
+          - "Fixes large objects, such as the bell in stage 1, being drawn slightly too tall with stepped edges since the HOW TO PLAY screen was added"
+      - version: "2.0.5"
+      - version: "2.0.4"
+      - version: "2.0.3"
+      - version: "2.0.2"
+      - version: "2.0.1"
+      - version: "2.0.0"
+      - version: "1.0.5"
+      - version: "1.0.2"
+        notes:
+          - "Fixes parts of the magic charge bar not being drawn as it filled"
+      - version: "1.0"
+        notes:
+          - "First full release, on cartridge and Neo Geo CD"
+    archive: https://web.archive.org/web/20261213080246/https://bendk97.itch.io/mystic-riders-neo-geo
+
+- id: outrun-neo
+  name: "OutRun on Neo Geo"
+  original: "OutRun"
+  from: "Sega OutRun arcade"
+  type: "Recomp / Port"
+  platform: "Neo Geo (AES / MVS)"
+  link: "https://bendk97.itch.io/outrun-on-neo-geo"
+  thumb: "images/tracker/outrun-neo/cover.png"
+  author: "BenDk97"
+  authorLink: "https://bendk97.itch.io/"
+  sheet:
+    checked: 2026-12-13
+    poster: "images/tracker/outrun-neo/cover.png"
+    summary: "Sega's 1986 racing game on an unmodified Neo Geo, with no extra chips or RAM on the cartridge; the page calls it a work in progress. The original arcade program runs on the Neo Geo's 68000, and everything the arcade did with special hardware (the road, sprite scaling) is rebuilt in software. The whole game works in MAME, but it has not been tested on real hardware yet."
+    formats:
+      - "MAME: its own package"
+      - "NeoSD and MiSTer: a .neo file"
+      - "DarkSoft: its own package"
+      - "BackBit: its own package (a fixed BackBit build)"
+      - "One cartridge for AES and MVS. It fits in the 64 KB work RAM of a stock AES while keeping the road and the 60 fps display"
+      - "MiSTer: the author says in the comments that the cartridge is 88 MB (64 MB of it graphics), so the Neo Geo core needs a 128 MB SDRAM module; with 32 or 64 MB the sprite graphics come out garbled"
+      - "Only tested in MAME so far; the author asks for reports from consoles and flash cartridges"
+    changes:
+      - title: "The road in software"
+        text: "The arcade has a road chip and the Neo Geo doesn't. The road is drawn line by line with sprites, by code generated on the fly and run while the picture is drawn."
+      - title: "Sprite scaling"
+        text: "The arcade scales sprites freely. The port converts them live into chains of Neo Geo sprites."
+      - title: "Backgrounds and colours as on the arcade"
+        text: "All 15 stages with their palettes and sky fades, plus the course map at the end of a game."
+      - title: "Arcade sound on the YM2610"
+        text: "Music, effects, voices and engine come from the arcade's own sound data, played on the Neo Geo's sound chip."
+      - "Complete in MAME: attract mode, music select, all 15 stages and 5 routes, the 5 goals and their endings, the course map, the score table and name entry"
+    known:
+      - "The road data is refreshed 10 to 15 times a second, while the display stays at 60 fps"
+      - title: "Thinner crowds"
+        text: "The crowds at the start and the goal are about half as dense as on the arcade, because the Neo Geo can show only 96 sprites on one line."
+      - "Some sprites tear for one frame under the stone arches in stage 2"
+      - "The music is mono, and the engine and traffic sounds are approximations"
+      - "Not tested on real hardware yet"
+    history:
+      - version: "1.0.4"
+      - version: "1.0.3"
+      - version: "1.0.2"
+      - version: "1.0.1"
+      - version: "1.0.0"
+    archive: https://web.archive.org/web/20261213080303/https://bendk97.itch.io/outrun-on-neo-geo
+
+- id: pole-position-2-neo
+  name: "Pole Position II"
+  original: "Pole Position II"
+  from: "Namco arcade"
+  type: "Recomp / Port"
+  platform: "Neo Geo (AES / MVS / CD)"
+  link: "https://bendk97.itch.io/pole-position-ii-neogeo"
+  thumb: "images/tracker/pole-position-2-neo/cover.png"
+  author: "BenDk97"
+  authorLink: "https://bendk97.itch.io/"
+  sheet:
+    checked: 2026-12-13
+    poster: "images/tracker/pole-position-2-neo/cover.png"
+    summary: "Namco's 1983 Formula 1 racer on the Neo Geo and the Neo Geo CD: qualify against the clock, then race on Fuji, Test, Seaside or Suzuka. It is not emulation: the arcade's Z80 and Z8002 code is translated to 68000 and runs on the Neo Geo's CPU, with the road, sprites and sound rebuilt for the Neo Geo. It adds a widescreen picture, optional redrawn graphics, a Japanese mode, saved records and an options menu."
+    formats:
+      - "MAME: the ROM zip plus a hash entry to add to MAME (neogeo driver for the cartridge, neocdz for the CD)"
+      - "NeoSD and MiSTer: one .neo file (MiSTer Neo Geo core)"
+      - "BackBit: the MAME set, ready for the card (a fixed BackBit build)"
+      - "DarkSoft: the raw ROMs, to convert with the DarkSoft tools"
+      - "Neo Geo CD: one zip with a cue/bin image, to burn to a CD-R or use on an optical drive emulator. Everything loads at boot, with no loading during play"
+      - "Each package has a README with install steps and controls"
+      - "Tested in MAME on cartridge (MVS and AES) and Neo Geo CD: all four circuits, qualifying, race, extended play, rankings and name entry, in both languages and both graphics modes. Video timing was checked against real-hardware rules that MAME doesn't enforce"
+      - "Neo Geo CD: the UniBIOS CD works in Geolith. In MAME use the official CDZ BIOS (neocdz), since MAME's CD emulation doesn't run the UniBIOS"
+    controls:
+      - { key: "Left / right", action: "Steer" }
+      - { key: "A", action: "Gas" }
+      - { key: "B", action: "Brake" }
+      - { key: "C", action: "Gear shift (you start in low gear); can be set to hold-for-low-gear" }
+      - { key: "START", action: "Start the game" }
+      - { key: "Coin", action: "Coin slot on MVS, SELECT on AES and Neo Geo CD, the coin key in MAME" }
+    controlNotes:
+      - "The gear in use (LO or HI) shows after the speed. Each qualifying lap and race starts in low gear"
+      - "A BenDk97 intro with its own techno track plays at power-on; any button leaves it"
+      - "Records and settings are saved: MVS backup memory, AES memory card, Neo Geo CD internal memory"
+    options:
+      - { name: "Game time", value: "90 / 120 seconds" }
+      - { name: "Practice and extended play rank", value: "A to D" }
+      - { name: "Goal", value: "3 to 6" }
+      - { name: "Speed", value: "Average / high" }
+      - { name: "Speed unit", value: "mph / km/h" }
+      - { name: "Demo sounds", value: "On / off" }
+      - { name: "Gearbox", value: "C toggles low/high, or hold C for low gear" }
+      - { name: "Steering", value: "1 (slow) to 5 (fast)" }
+      - { name: "Graphics", value: "Enhanced (default) / arcade" }
+      - { name: "Language", value: "English (default) / Japanese" }
+    optionNotes:
+      - "On the title screen, press A+B+C (the title shows \"OPTIONS: A+B+C\" blinking). Works on AES, MVS and Neo Geo CD"
+      - "Up/down picks a line; left, right or A changes it; B leaves"
+      - "MVS: the same settings are also in the BIOS soft DIP menu"
+    tips:
+      - title: "Gears and turns"
+        text: "Start in low gear and shift up once you are moving. In sharp turns, easing off the gas often works better than braking hard."
+      - title: "Avoid contact"
+        text: "Rival cars and roadside signs explode when you touch them. In turns, take the inside line before you reach them."
+      - title: "Qualifying matters"
+        text: "Your qualifying time sets your place on the grid. If you don't make the time limit, you don't race."
+      - title: "Tune the controls"
+        text: "If steering feels too twitchy or too slow on your stick, change the steering setting. Holding C for low gear gives a clutch-like feel instead of a toggle."
+    changes:
+      - "The whole arcade game with its logic: attract mode, course select, qualifying lap, race, extended play, rankings and name entry, with the same handling, rival cars and rules"
+      - "Widescreen: uses the Neo Geo's full 320-pixel width"
+      - "The road is drawn line by line with the hardware raster, with the arcade's stripes and colours"
+      - title: "Enhanced graphics"
+        text: "On by default: redrawn cars, new title and course select backgrounds, a sky gradient and distance haze. The arcade look can be chosen in the options at any time."
+      - "English by default; Japanese in the options, with the arcade texts translated into kana"
+      - "Choice of gearbox, a LO/HI gear display and adjustable steering"
+      - "Sound effects, voices and the engine (its pitch follows your speed) are played by a custom Z80 sound driver on the YM2610"
+    known:
+      - "In the race the game runs at about 70 % of arcade speed, with the picture at about 25 to 40 frames per second"
+      - "In Japanese, the large sprite banners (such as PREPARE TO QUALIFY) stay in English"
+    history:
+      - version: "1.0.2"
+      - version: "1.0.1"
+      - version: "1.0.0"
+    archive: https://web.archive.org/web/20261213080322/https://bendk97.itch.io/pole-position-ii-neogeo
+
+- id: psycho-soldier-neo
+  name: "Psycho Soldier (Neo Geo port)"
+  original: "Psycho Soldier"
+  from: "SNK arcade"
+  type: "Recomp / Port"
+  platform: "Neo Geo (AES / MVS / CD)"
+  link: "https://bendk97.itch.io/psycho-soldier-neo-geo"
+  author: "BenDk97"
+  authorLink: "https://bendk97.itch.io/"
+  thumb: "images/tracker/psycho-soldier-neo/cover.png"
+  sheet:
+    checked: 2026-12-13
+    poster: "images/tracker/psycho-soldier-neo/cover.png"
+    summary: "SNK's 1987 arcade action game, with its sung theme song, as a Neo Geo cartridge and a Neo Geo CD disc. The arcade program itself runs on the Neo Geo's 68000, while graphics, text, colours and sound were rebuilt for the Neo Geo; it is based on the Japanese version, so the song is sung in Japanese. Version 1.0.0 is called the final version; it was tested in MAME, and the author asks for reports from real hardware."
+    formats:
+      - "MAME: psychong.zip for roms/neogeo plus its hash entry (or a complete neogeo.xml); start it with mame neogeo psychong"
+      - "NeoSD and MiSTer (Neo Geo core): a single .neo file"
+      - "BackBit: a psychong folder with the ROM files unzipped, copied to the SD card"
+      - "DarkSoft: a psychong folder ready for a homebrew slot"
+      - "Neo Geo CD (front loader, top loader and CDZ): one disc image (.cue + .bin) in a zip. It loads once at start-up and plays the music as CD audio"
+      - "Every package comes with a README giving the install steps and the controls"
+    controls:
+      - { key: "Stick", action: "Move" }
+      - { key: "A", action: "Shoot" }
+      - { key: "B", action: "Jump" }
+      - { key: "START", action: "Start a 1 or 2 player game" }
+      - { key: "Coin", action: "Coin slot on MVS, SELECT on AES, the coin key in MAME" }
+    controlNotes:
+      - "Two players play at once, as Athena and Kensou, like on the arcade"
+      - "A BenDk97 splash screen with its own music plays before the game"
+    optionNotes:
+      - "Secret menu, added by the port: on the arcade title screen (only there), enter A B C D C B A on player 1's controls"
+      - "Up/down picks a line; left, right or A changes it; START goes back to the title"
+      - "The settings stay on until the console is switched off"
+    options:
+      - { name: "Round", value: "Starting round of the next game, 1–6" }
+      - { name: "Invincible", value: "Shots and enemies can't hurt you; falling into a pit still loses a life" }
+      - { name: "Infinite lives", value: "Player 1 never runs out of lives" }
+      - { name: "Infinite credits", value: "Credits never run out" }
+    dip:
+      intro: "On an MVS, the arcade settings are in the BIOS soft DIP menu:"
+      items:
+        - { name: "Lives", value: "As on the arcade" }
+        - { name: "Difficulty", value: "As on the arcade" }
+        - { name: "Bonus life", value: "As on the arcade" }
+        - { name: "Demo sound", value: "As on the arcade" }
+        - { name: "Coinage", value: "As on the arcade" }
+    changes:
+      - title: "Narrower screen"
+        text: "The arcade picture is 400 pixels wide and the Neo Geo shows 320, so the view follows the player. Graphics are otherwise pixel for pixel, in the arcade colours."
+      - title: "Same game as the arcade"
+        text: "All 6 rounds, every boss and the ending, with the arcade logic: same enemies, patterns and scoring. The attract mode, the top ten score table, the music, the sung theme, the voices and the sound effects are all there."
+      - title: "Extras added by the port"
+        text: "The BenDk97 splash screen, the secret menu and the MVS soft DIP settings."
+    history:
+      - version: "1.0.0"
+        date: 2026-12-11
+        notes:
+          - "First release, called the final version"
+    archive: https://web.archive.org/web/20261213080341/https://bendk97.itch.io/psycho-soldier-neo-geo
+
+- id: pulirula-neo
+  name: "Pu·Li·Ru·La (Neo Geo port)"
+  original: "Pu·Li·Ru·La"
+  from: "Taito arcade"
+  type: "Recomp / Port"
+  platform: "Neo Geo (AES / MVS)"
+  link: "https://bendk97.itch.io/pulirula-neo-geo"
+  author: "BenDk97"
+  authorLink: "https://bendk97.itch.io/"
+  thumb: "images/tracker/pulirula-neo/cover.png"
+  sheet:
+    checked: 2026-12-13
+    poster: "images/tracker/pulirula-neo/cover.png"
+    summary: "Taito's odd and colourful 1991 beat 'em up as a Neo Geo cartridge, for one or two players. The arcade program runs on the Neo Geo's 68000, with graphics, text, colours and sound rebuilt for the Neo Geo. Version 1.0.0 is the final release; it was tested in MAME and Geolith, and the author asks for reports from real hardware."
+    formats:
+      - "MAME: pulirulang.zip for roms/neogeo plus its hash entry (or a complete neogeo.xml); start it with mame neogeo pulirulang"
+      - "NeoSD, MiSTer (Neo Geo core) and Geolith: a single .neo file"
+      - "BackBit: a pulirulang folder with the ROM files unzipped, copied to the SD card"
+      - "DarkSoft: a pulirulang folder ready for a homebrew slot"
+      - "Every package comes with a README giving the install steps and the controls"
+    controls:
+      - { key: "Stick", action: "Move" }
+      - { key: "A", action: "Hit with the magic stick" }
+      - { key: "B", action: "Jump" }
+      - { key: "C", action: "Magic (limited stock)" }
+      - { key: "START", action: "Start, or join in as player 2" }
+      - { key: "Coin", action: "Coin slot on MVS, SELECT on AES (console or arcade mode), the coin key in MAME" }
+      - { key: "D", action: "Title screen (AES): options screen" }
+    controlNotes:
+      - "Two players play at once, and player 2 can join at any time"
+    optionNotes:
+      - "AES: press D on the title screen for an options screen with difficulty, lives, magic and demo sound, the same settings as the MVS soft DIP"
+      - "Secret menu, added by the port: on the title screen (only there), enter A B C D C B A. A chime confirms it and the menu opens"
+      - "Up/down picks a line, left/right changes it, START goes back to the title. The settings stay on until the console is switched off"
+    options:
+      - { name: "Round", value: "Starting round of the next game" }
+      - { name: "Invincible", value: "Enemies can't hurt you" }
+      - { name: "Infinite lives", value: "Lives never run out" }
+      - { name: "Infinite magic", value: "The magic stock never goes down" }
+      - { name: "Infinite credits", value: "Always 9 credits" }
+    dip:
+      intro: "On an MVS, the arcade settings are in the BIOS soft DIP menu:"
+      items:
+        - { name: "Difficulty", value: "As on the arcade" }
+        - { name: "Lives", value: "As on the arcade" }
+        - { name: "Magic", value: "As on the arcade" }
+        - { name: "Coinage", value: "As on the arcade" }
+        - { name: "Demo sound", value: "As on the arcade" }
+      notes:
+        - "The test and service buttons, coin counters and free play work as in any MVS game"
+    changes:
+      - title: "Same game as the arcade"
+        text: "Every round, every boss, the story scenes and the ending, with the arcade logic: same enemies, patterns and scoring. The graphics are at full arcade size, pixel for pixel, in the arcade colours. Music, effects and voices play on the YM2610, the same sound chip the arcade board uses. The high score table with name entry is kept."
+      - title: "Extras added by the port"
+        text: "The AES options screen, the secret menu and the MVS soft DIP settings."
+    history:
+      - version: "1.0.0"
+        date: 2026-12-11
+        notes:
+          - "Final release"
+    archive: https://web.archive.org/web/20261213080540/https://bendk97.itch.io/pulirula-neo-geo
+
+- id: r-type-neo
+  name: "R-Type (Neo Geo port)"
+  original: "R-Type"
+  from: "Irem M72 arcade"
+  type: "Recomp / Port"
+  platform: "Neo Geo (AES / MVS / CD)"
+  link: "https://bendk97.itch.io/r-type-neo-geo-port-fan-project"
+  author: "BenDk97"
+  authorLink: "https://bendk97.itch.io/"
+  thumb: "images/tracker/r-type-neo/cover.png"
+  sheet:
+    checked: 2026-12-13
+    poster: "images/tracker/r-type-neo/cover.png"
+    summary: "Irem's 1987 arcade shooter on the Neo Geo, as a cartridge and a Neo Geo CD disc. The arcade program was translated instruction by instruction from the NEC V30 to the Neo Geo's 68000, so the game logic is the arcade's own. The author compared tens of thousands of frames across all 8 stages with the arcade board running in MAME and found them identical byte for byte."
+    formats:
+      - "MAME"
+      - "NeoSD: for MVS and AES"
+      - "DarkSoft: for MVS and AES"
+      - "BackBit: for MVS and AES"
+      - "Neo Geo CD: a disc image in a zip (about 378 MB)"
+    controls:
+      - { key: "Stick", action: "Move" }
+      - { key: "A", action: "Fire; hold to charge the beam, let go to shoot it" }
+      - { key: "B", action: "Launch the pod, and call it back" }
+    controlNotes:
+      - "Same controls as the arcade"
+      - "1 or 2 players, taking turns"
+      - "An Amiga-style BenDk97 cracktro plays before the game"
+    optionNotes:
+      - "Secret menu, added by the port: on the title screen, enter A B C D C B A on player 1's controls. A bell rings and the menu opens"
+    options:
+      - { name: "Stage select", value: "Start at any of the 8 stages" }
+      - { name: "Keep your equipment", value: "Speed, weapons and pod stay after losing a life" }
+      - { name: "Infinite lives", value: "Lives never run out" }
+      - { name: "Invincibility", value: "Nothing can hurt you" }
+      - { name: "Original slowdowns", value: "On / off" }
+      - { name: "Hitbox viewer", value: "Shows the real collision boxes" }
+      - { name: "CPU meter", value: "Shows how much of each frame the game uses" }
+      - { name: "Sound test", value: "Every music track and sound effect" }
+    tips:
+      - title: "Cheats and high scores"
+        text: "Once any cheat from the secret menu has been used, the game won't let you enter a high score."
+    changes:
+      - title: "No slowdowns"
+        text: "The game runs at the Neo Geo's refresh rate without the arcade's slowdowns. The secret menu can turn them back on."
+      - title: "Same game as the arcade"
+        text: "All 8 stages up to the ending and the second loop, with the same enemy patterns, scoring and checkpoints. The original music and sound effects play on the Neo Geo's YM2610."
+      - title: "Extras added by the port"
+        text: "The BenDk97 cracktro and the secret menu."
+    history:
+      - version: "1.4.3"
+        date: 2026-12-13
+      - version: "1.3.5"
+        date: 2026-12-13
+      - version: "1.2.2"
+        date: 2026-11-12
+      - version: "1.1.0"
+        date: 2026-11-09
+      - version: "1.0.0"
+        date: 2026-11-08
+    archive: https://web.archive.org/web/20261213080559/https://bendk97.itch.io/r-type-neo-geo-port-fan-project
+
+- id: rastan-neo
+  name: "Rastan (Neo Geo port)"
+  original: "Rastan"
+  from: "Taito arcade"
+  type: "Recomp / Port"
+  platform: "Neo Geo (AES / MVS / CD)"
+  link: "https://bendk97.itch.io/rastan-neo-geo"
+  author: "BenDk97"
+  authorLink: "https://bendk97.itch.io/"
+  thumb: "images/tracker/rastan-neo/cover.png"
+  sheet:
+    checked: 2026-12-13
+    poster: "images/tracker/rastan-neo/cover.png"
+    summary: "Taito's 1987 sword-and-sorcery action game as a Neo Geo cartridge, with Neo Geo CD images among the downloads too. The arcade program runs on the Neo Geo's 68000, with graphics, text, colours and sound rebuilt for the Neo Geo. It was tested in MAME and Geolith, the author asks for reports from real hardware, and the page lists the project as still in development."
+    formats:
+      - "MAME: rastanng.zip for roms/neogeo plus its hash entry (or a complete neogeo.xml); start it with mame neogeo rastanng"
+      - "NeoSD, MiSTer (Neo Geo core) and Geolith: a single .neo file"
+      - "BackBit: a stored zip, to be kept zipped"
+      - "DarkSoft: a rastanng folder ready for a homebrew slot"
+      - "Neo Geo CD: a .cue disc image and a CHD image, each in its own zip; the page text doesn't describe them"
+      - "Every package comes with a README giving the install steps and the controls"
+    controls:
+      - { key: "Stick", action: "Walk, crouch, climb ropes and chains" }
+      - { key: "Down (in the air)", action: "Downward stab" }
+      - { key: "A", action: "Attack" }
+      - { key: "B", action: "Jump" }
+      - { key: "START", action: "Start a 1 or 2 player game" }
+      - { key: "Coin", action: "Coin slot on MVS, SELECT on AES, the coin key in MAME" }
+      - { key: "Any button", action: "Skip the BenDk97 intro" }
+      - { key: "D", action: "Title screen (AES): options screen" }
+    controlNotes:
+      - "1 or 2 players, taking turns, as on the arcade"
+      - "A BenDk97 intro with a wireframe demo and its own music plays first"
+    optionNotes:
+      - "AES: press D on the title screen for an options screen with difficulty, lives, bonus life, continue and demo sound, the same settings as the MVS soft DIP"
+      - "Secret menu, added by the port: on the title screen (only there), enter A B C D C B A. A chime confirms it and the menu opens"
+      - "Up/down picks a line; left, right or A changes it; START goes back to the title. The settings stay on until the console is switched off"
+    options:
+      - { name: "Round", value: "Starting round of the next game, 1–6" }
+      - { name: "Invincible", value: "Enemies, traps and falls can't hurt you" }
+      - { name: "Infinite lives", value: "Lives never run out" }
+      - { name: "Infinite credits", value: "Always 9 credits" }
+    dip:
+      intro: "On an MVS, the arcade settings are in the BIOS soft DIP menu:"
+      items:
+        - { name: "Difficulty", value: "As on the arcade" }
+        - { name: "Lives", value: "As on the arcade" }
+        - { name: "Bonus life", value: "As on the arcade" }
+        - { name: "Continue", value: "As on the arcade" }
+        - { name: "Demo sound", value: "As on the arcade" }
+        - { name: "Coinage", value: "As on the arcade" }
+      notes:
+        - "The test and service buttons, coin counters and free play work as in any MVS game"
+    changes:
+      - title: "Picture fitted to the Neo Geo screen"
+        text: "The graphics are at full arcade size, pixel for pixel, in the arcade colours, placed so that neither the ground nor the top of a jump is cut off."
+      - title: "Same game as the arcade"
+        text: "All 6 rounds, every castle, every boss and the ending, with the arcade logic: same enemies, patterns, hitboxes and scoring. The arcade music and sound effects and the high score table with name entry are kept."
+      - title: "Extras added by the port"
+        text: "The BenDk97 intro, the AES options screen, the secret menu and the MVS soft DIP settings."
+    history:
+      - version: "1.0.5"
+        date: 2026-12-10
+      - version: "1.0.4"
+        date: 2026-12-07
+      - version: "1.0.3"
+        date: 2026-12-06
+      - version: "1.0.2"
+        date: 2026-12-06
+      - version: "1.0.1"
+        date: 2026-12-06
+      - version: "1.0.0"
+        date: 2026-12-05
+    archive: https://web.archive.org/web/20261213080404/https://bendk97.itch.io/rastan-neo-geo
+
+- id: shadow-of-the-beast-neo
+  name: "Shadow of the Beast: Neo Geo port"
+  original: "Shadow of the Beast"
+  from: "Commodore Amiga"
+  type: "Recomp / Port"
+  platform: "Neo Geo (AES / MVS / CD)"
+  link: "https://bendk97.itch.io/shadow-of-the-beast-neogeo"
+  thumb: "images/tracker/shadow-of-the-beast-neo/cover.png"
+  author: "BenDk97"
+  authorLink: "https://bendk97.itch.io/"
+  sheet:
+    checked: 2026-12-13
+    poster: "images/tracker/shadow-of-the-beast-neo/cover.png"
+    summary: >-
+      Psygnosis' 1989 Amiga game, known for its 13 parallax layers, on the Neo Geo cartridge (MVS and AES) and the Neo Geo CD.
+      The original 68000 game code runs on the Neo Geo itself; only the Amiga hardware side is rebuilt, so enemies and timing match.
+      The whole game is there, from the intro to the ending, and the CD version plays the music of the 1992 PC Engine CD release.
+    formats:
+      - "MAME: the sotbng romset plus its entry for neogeo.xml"
+      - "BackBit: a MAME romset; the in-game menu hotkey works"
+      - "NeoSD: a .neo file"
+      - "DarkSoft: raw ROMs, to be converted with the DarkSoft tools"
+      - "Neo Geo CD bin/cue (.7z): one .bin per track plus a .cue, for optical drive emulators, SD loaders and burning to CD-R"
+      - "Neo Geo CD CHD: the same disc for emulators (in MAME: mame neocdz -cdrom sotb.chd)"
+      - "Each package comes with a README"
+    controls:
+      - { key: "Stick", action: "Walk and crouch. Up climbs ladders, enters doors and also jumps, as on the Amiga" }
+      - { key: "A", action: "Punch / fire; on the title screen, start the game" }
+      - { key: "B", action: "Jump" }
+      - { key: "Any button", action: "Skip the cracktro and the intro" }
+    controlNotes:
+      - "Neo Geo CD: don't hold A while the console boots, or the CD BIOS opens its own menu"
+    optionNotes:
+      - >-
+        A hidden cheat menu. On the title screen press B, C, D, C, B, one button at a time. A sound confirms the code and the menu opens.
+        A wrong button restarts the code; a single press of A still starts the game as usual.
+      - "All cheats are off by default, so the game plays like the original unless you change something"
+    options:
+      - { name: "Invincibility", value: "On / off" }
+      - { name: "Infinite energy", value: "On / off" }
+      - { name: "Underground colours", value: "Corrected (default) / original" }
+      - { name: "Screen", value: "AMIGA: the original 288-pixel-wide window (default) / WIDE: the full 320 pixels" }
+    changes:
+      - title: "Rebuilt for the Neo Geo"
+        text: >-
+          The 13 scrolling planes are rebuilt from Neo Geo sprites with the original colours. David Whittaker's music and the
+          sound effects play on the YM2610. Every area of both Amiga disks is included: the plains, the well, the home tree,
+          the underground, the castle, the corridor and the graveyard.
+      - title: "Underground colours"
+        text: >-
+          Underground, the Amiga gives a whole band of the screen the colours of an object standing in it. The port's
+          corrected mode (the default) keeps the scenery in its zone's colours; the original look can be picked in the cheat menu.
+      - title: "Neo Geo CD version"
+        text: >-
+          The music comes from the 1992 PC Engine Super CD-ROM2 version, as CD audio tracks. The whole game loads into memory
+          at boot, so there is no loading during play and the music never stops. Jingles and sound effects stay on the YM2610.
+      - "The cheat menu and the wide screen mode are added by the port"
+    known:
+      - "Zone 10 graveyard: with many enemies on screen the display can skip a frame now and then; the game itself keeps its speed"
+      - "Tested in MAME and Geolith (full runs, every area and every disk load); no real hardware reports listed yet"
+    history:
+      - version: "1.0.5"
+        notes:
+          - "Current download, for all six formats"
+    video: "https://www.youtube.com/watch?v=amfXZZVqE0s"
+    archive: https://web.archive.org/web/20261213080422/https://bendk97.itch.io/shadow-of-the-beast-neogeo
+
+- id: snow-bros-neo
+  name: "Snow Bros. for Neo Geo"
+  original: "Snow Bros."
+  from: "Toaplan arcade"
+  type: "Recomp / Port"
+  platform: "Neo Geo (AES / MVS / CD)"
+  link: "https://bendk97.itch.io/snow-bros-neogeo"
+  thumb: "images/tracker/snow-bros-neo/cover.png"
+  author: "BenDk97"
+  authorLink: "https://bendk97.itch.io/"
+  sheet:
+    checked: 2026-12-13
+    poster: "images/tracker/snow-bros-neo/cover.png"
+    summary: >-
+      Toaplan's 1990 arcade game on the Neo Geo cartridge (MVS and AES) and the Neo Geo CD. The original 68000 code is
+      kept unchanged and runs on a layer that adapts it to the Neo Geo, with the sound rebuilt for the YM2610 and CD audio
+      music on the CD version. A secret menu adds the 20 extra floors of the 1993 Mega Drive version.
+    formats:
+      - "MAME: a cartridge set; tested with UniBIOS and the Europe, Japan and USA BIOSes"
+      - "BackBit: tested on real hardware by BackBit owners; the menu hotkey works"
+      - "NeoSD: a .neo file, which also runs on Geolith and the MiSTer Neo Geo core"
+      - "DarkSoft: raw ROM files (p1, p2, s1, m1, v1, c1/c2)"
+      - "Neo Geo CD bin/cue: tested in MAME and FBNeo, not yet on a real console"
+    controlNotes:
+      - "Insert a coin and press START, as in the arcade; two players"
+      - "Runs at full speed with the original board's 59.19 Hz refresh"
+    optionNotes:
+      - "On the title screen or during the attract mode, press A B C D C B A. A short sound plays and the BENDK97 SECRET MENU opens"
+      - "A selects an option"
+      - >-
+        With the Mega Drive mode on, insert a coin and press START to play floors 51 to 70. When that game ends you return
+        to the arcade game with your credits. With it off, the arcade game is unchanged
+      - "Neo Geo CD: the first time the mode starts it is read from the disc (about 20 seconds), then it stays in memory"
+    options:
+      - { name: "MEGADRIVE/GENESIS MODE", value: "On / off: floors 51 to 70 of the Mega Drive version" }
+      - { name: "INFINITE LIVES", value: "On / off; works in the arcade game and in the Mega Drive mode" }
+      - { name: "EXIT", value: "Close the menu" }
+    changes:
+      - title: "Mega Drive floors added"
+        text: >-
+          The Mega Drive version (Tengen, 1993) has 20 more floors after floor 50, with the princesses, new enemies, two new
+          bosses, their music and its own ending. The port runs the original Mega Drive program on the Neo Geo, the same way
+          it runs the arcade one.
+      - "The secret menu is new; the arcade game itself is kept as it was"
+    known:
+      - "The arcade ending and the high score entry have not been fully checked yet"
+      - "Mega Drive mode: the princesses scene runs a little slower than on the Mega Drive"
+      - "Mega Drive mode: tested in MAME (MVS, AES and Neo Geo CD), not yet on real hardware"
+    history:
+      - version: "1.4.4"
+        notes:
+          - "Current download, for all five formats"
+    video: "https://www.youtube.com/watch?v=wD6vnB_9C-s"
+    archive: https://web.archive.org/web/20261213080442/https://bendk97.itch.io/snow-bros-neogeo
+
+- id: sunset-riders-neo
+  name: "Sunset Riders (Neo Geo port)"
+  original: "Sunset Riders"
+  from: "Konami arcade"
+  type: "Recomp / Port"
+  platform: "Neo Geo (AES / MVS / CD)"
+  link: "https://bendk97.itch.io/sunset-riders-neo-geo"
+  thumb: "images/tracker/sunset-riders-neo/cover.png"
+  author: "BenDk97"
+  authorLink: "https://bendk97.itch.io/"
+  sheet:
+    checked: 2026-12-13
+    poster: "images/tracker/sunset-riders-neo/cover.png"
+    summary: >-
+      Konami's 1991 western run-and-gun on the Neo Geo cartridge (MVS and AES) and the Neo Geo CD. The original 68000 game
+      code runs on the Neo Geo's own CPU, while Konami's video chips and the sound are rebuilt for Neo Geo hardware. All 8
+      stages, the bounty posters, the reward screens and the ending are there, for one or two players at once.
+    formats:
+      - "MAME: copy roms/neogeo/ssrng.zip to your roms folder, add the <software> entry from hash/neogeo.xml to MAME's own hash/neogeo.xml, then run mame neogeo ssrng"
+      - "NeoSD and MiSTer: a .neo file for the card or the Neo Geo core's games folder"
+      - "BackBit: roms/neogeo/ssrng.zip (a stored zip), copied to the card like any MAME Neo Geo set; tested on real hardware, sound and menu hotkey confirmed"
+      - "DarkSoft: the raw ROMs"
+      - "Neo Geo CD (.tar.xz, opens with 7-Zip): a cue and bin with the music on CD audio tracks, to burn to CD-R, use on an optical drive emulator, or run in MAME (mame neocdz -cdrom sunsetriders.cue); tested on a real top loader with a burned disc"
+      - "The game needs 32 MB of C ROM and 14 MB of V ROM, so a flash cart must have room for that"
+      - "One archive per system, each with a README"
+    controls:
+      - { key: "Stick / D-pad", action: "Move" }
+      - { key: "A", action: "Shoot" }
+      - { key: "B", action: "Jump; down + B drops from a ledge" }
+      - { key: "SELECT", action: "Insert a coin (AES)" }
+      - { key: "START", action: "Start, 1 or 2 players" }
+    controlNotes:
+      - "Credits work as in the arcade, on AES and MVS alike. On MVS use the coin slot, in MAME your coin key"
+      - "Two players at the same time, one per controller port"
+      - "MAME: UniBIOS recommended"
+    optionNotes:
+      - >-
+        A hidden cheat menu. Insert a coin, then on the title screen press A, B, C, D, C, B, A on the first controller, one
+        button at a time. A gunshot sounds and the menu opens. The code works only on the title screen, not in the attract
+        mode or during a game
+      - "Up/down picks a line; left, right or A changes it; A on EXIT closes the menu. The game is paused while the menu is open"
+    options:
+      - { name: "Start stage", value: "1–8" }
+      - { name: "Invincibility", value: "On / off" }
+      - { name: "Infinite lives", value: "On / off" }
+      - { name: "EXIT", value: "Close the menu" }
+    dip:
+      intro: "On MVS, the arcade settings are in the soft DIP menu of the BIOS. On AES the arcade factory settings are used."
+      items:
+        - { name: "Difficulty", value: "1–8 (default 4)" }
+        - { name: "Lives", value: "1–5 (default 3)" }
+        - { name: "Free play", value: "On / off" }
+        - { name: "Demo sound", value: "On / off" }
+        - { name: "Coin A", value: "1 coin 1 credit up to 4 coins 1 credit" }
+        - { name: "Coin B", value: "1 coin 1 credit up to 4 coins 1 credit" }
+    changes:
+      - "Every stage tune plays (intro, then a seamless loop), with the sound effects and voices, rebuilt for the YM2610"
+      - "SELECT inserts a coin on home consoles; the cheat menu is added by the port"
+      - "The Neo Geo CD version plays the music from CD audio tracks"
+    known:
+      - title: "Less smooth in the busiest scenes"
+        text: >-
+          The Neo Geo CPU runs at 12 MHz against the arcade board's 16 MHz. The game keeps arcade speed everywhere, but in the
+          busiest scenes (stage 7, the horse ride in stage 2) it skips some frames of the display, so motion looks less smooth.
+      - title: "Sprite limit"
+        text: >-
+          The Neo Geo draws at most 96 sprites on one line, so a few sprites can vanish briefly in the most crowded scenes.
+          During the ending gallop, the front trees above the ground are left out so the four riders stay whole.
+      - title: "Shadows as a checkerboard"
+        text: "The arcade darkens the scene under some shadows. The Neo Geo can't, so these are drawn as a checkerboard pattern."
+      - title: "Duller stage music"
+        text: "The stage music is stored at 16 kHz to fit on the cartridge, so it sounds a little less bright than the arcade."
+      - "Neo Geo CD loading is long on a 1x drive"
+    history:
+      - version: "1.6.3"
+        notes:
+          - "Current download, for all five formats"
+    video: "https://www.youtube.com/watch?v=qU_U64ZnpzA"
+    archive: https://web.archive.org/web/20261213080618/https://bendk97.itch.io/sunset-riders-neo-geo
+
+- id: tumble-pop-neo
+  name: "Tumble Pop (Neo Geo port)"
+  original: "Tumble Pop"
+  from: "Data East arcade"
+  type: "Recomp / Port"
+  platform: "Neo Geo (AES / MVS / CD)"
+  link: "https://bendk97.itch.io/tumble-pop-neo-geo"
+  thumb: "images/tracker/tumble-pop-neo/cover.png"
+  author: "BenDk97"
+  authorLink: "https://bendk97.itch.io/"
+  sheet:
+    checked: 2026-12-13
+    poster: "images/tracker/tumble-pop-neo/cover.png"
+    summary: >-
+      Data East's 1991 single-screen game, where two monster hunters suck up enemies with vacuum packs and fire them back
+      as rolling balls, on the Neo Geo cartridge (MVS and AES) and the Neo Geo CD. The original arcade program runs on the
+      Neo Geo's own 68000, with the graphics and sound rebuilt for Neo Geo hardware. The whole game is included, every country,
+      boss and the ending, for one or two players.
+    formats:
+      - "MAME: roms/neogeo/tumblepng.zip and its hash entry (or a full neogeo.xml); run mame neogeo tumblepng"
+      - "NeoSD / MiSTer: a single .neo file"
+      - "BackBit: a stored zip, to be kept zipped"
+      - "DarkSoft: a tumblepng folder, ready for a homebrew slot"
+      - "Neo Geo CD bin/cue: for CD-R, optical drive emulators and SD loaders; the zip uses bzip2 compression, so open it with 7-Zip, WinRAR or macOS"
+      - "Neo Geo CD CHD: the same disc, smaller, for emulators (mame neocdz -cdrom tumblepcd.chd)"
+      - "Each package has a README with install steps and controls"
+      - "The author lists front loader, top loader and CDZ for the CD version"
+    controls:
+      - { key: "Stick", action: "Move" }
+      - { key: "A", action: "Vacuum: suck enemies in, then shoot them out" }
+      - { key: "B", action: "Jump" }
+      - { key: "START", action: "Start, or join in as player 2" }
+      - { key: "SELECT", action: "Insert a coin (AES and Neo Geo CD)" }
+    controlNotes:
+      - "On MVS use the coin slot, in MAME your coin key"
+      - "One or two players at the same time"
+    optionNotes:
+      - "On the title screen press A B C D C B A. A vacuum sound and a bubble pop confirm it, and the BenDk97 secret menu opens"
+      - "Up/down picks a line, left/right changes it, START goes back to the title screen"
+    options:
+      - { name: "Country and stage", value: "Where the next game starts" }
+      - { name: "Invincible", value: "Enemies can't hurt you" }
+      - { name: "Infinite lives", value: "Never run out of lives" }
+      - { name: "Infinite credits", value: "Always 9 credits" }
+      - { name: "Max power", value: "Strongest vacuum and top speed from the start" }
+      - { name: "No hurry", value: "The ghost that chases slow players never comes" }
+    dip:
+      intro: "On MVS, the arcade settings are in the BIOS soft DIP menu: lives, difficulty, continue, demo sound and coinage."
+    changes:
+      - "Arcade graphics at the full arcade width, pixel for pixel, in the arcade colours"
+      - "Arcade music, sound effects and voices rebuilt for the YM2610; the high score table with name entry is kept"
+      - "Neo Geo CD: the whole game loads once at boot, then plays without loading, with the music on CD audio tracks"
+      - "The secret menu is added by the port"
+    history:
+      - version: "1.0.1"
+        notes:
+          - "Current download, for all six formats; follows a public beta"
+    video: "https://www.youtube.com/watch?v=7LSgoQTPHdg"
+    archive: https://web.archive.org/web/20261213080502/https://bendk97.itch.io/tumble-pop-neo-geo
+
+# shinobiz72.itch.io (ShinobiZ)
+- id: wonder-boy-neo
+  name: "Wonder Boy for Neo Geo"
+  original: "Wonder Boy"
+  from: "Sega System 1"
+  type: "Recomp / Port"
+  platform: "Neo Geo (AES)"
+  link: https://shinobiz72.itch.io/wonderboy-for-amiga-megadrive
+  thumb: images/tracker/wonder-boy-neo/cover.png
+  author: "ShinobiZ"
+  authorLink: https://shinobiz72.itch.io/
+  sheet:
+    checked: 2026-12-13
+    poster: images/tracker/wonder-boy-neo/cover.png
+    summary: >-
+      Sega's 1986 arcade platformer as a native Neo Geo game, for one player: all 8 areas and 32 rounds, the eight bosses
+      and both endings. A Windows builder makes the cartridge from your own copy of the arcade game, converting its
+      graphics and sound. The same project also has Amiga, Mega Drive and Atari STE versions.
+    formats:
+      - "wboyng.zip plus a matching neogeo.xml software list, for MAME's AES driver"
+      - "Checked in MAME (AES) only; not yet confirmed on real hardware, MVS or Neo Geo CD"
+    build:
+      - "Download the current ShinobiZ ROM Builder (one program for all his games, about 360 MB) and the Neo Geo package (one recipe file and a README) from the project page, and unzip them into separate folders"
+      - "Put the recipe next to the builder program, or pick it when the builder opens"
+      - "Select the zip(s) with the MAME set wboy (the encrypted Sega 315-5177 version), press Check ROM, then Build game"
+      - "Files are recognised by their contents (size, CRC32, SHA-256), so names and folders don't matter; other versions or incomplete sets are refused"
+      - "Windows 10/11, 64-bit. Works offline, takes a few minutes and needs some temporary disk space; MAME is not needed"
+      - "The builder remembers the ROM and output folders between games"
+    controls:
+      - { key: "Stick", action: "Move" }
+      - { key: "A", action: "Jump" }
+      - { key: "B", action: "Axe" }
+      - { key: "START", action: "Start; during play, pause" }
+      - { key: "D", action: "Title screen or demo: options" }
+    controlNotes:
+      - "Jump and axe can be moved to any of A to D"
+      - "In MAME, use the AES system and add the generated neogeo.xml folder as an extra hash path, instead of overwriting the standard software list"
+    options:
+      - "Lives"
+      - "Difficulty"
+      - "Demo sound"
+      - "Bonus life intervals"
+      - "Continue"
+    optionNotes:
+      - "Press D on the title screen or during the demo to open the options."
+      - "High scores and options last for the session, but are lost at power-off or reset"
+    changes:
+      - title: "Faithful to the arcade"
+        text: "Includes the attract mode, name entry, all 16 music pieces and 21 sound effects, and keeps the original conditions for reaching area 8."
+    known:
+      - title: "Testing so far"
+        text: >-
+          Checked in MAME (AES): every round loads, bosses, both endings, continue, name entry, high scores, options and sound.
+          A full 32-round run without help, real hardware, MVS and Neo Geo CD have not been confirmed yet.
+    history:
+      - version: "1.0"
+        notes:
+          - "First complete Neo Geo release"
+    archive: https://web.archive.org/web/20261213080636/https://shinobiz72.itch.io/wonderboy-for-amiga-megadrive

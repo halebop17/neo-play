@@ -4,3 +4,6 @@ dist/
 .DS_Store
 # never commit original game files used for local builder tests
 test-roms/
+
+# local test files (ROMs, builds): never commit
+work-folder/
