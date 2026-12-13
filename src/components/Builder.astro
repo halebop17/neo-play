@@ -12,12 +12,13 @@ const href = (src: string) => (/^https?:/.test(src) ? src : import.meta.env.BASE
   </p>
   {recipe.input.about?.length ? <ul class="about">{recipe.input.about.map((a) => <li>{a}</li>)}</ul> : null}
 
+  <p class="notice browser-note">Use this builder in <strong>Chrome</strong> on a computer, to avoid problems.</p>
   <div class="step-title">1. Choose what to build <button type="button" class="link all">Select all</button></div>
   <div class="formats">
     {recipe.formats.map((f) => (
       <label class:list={['format', { off: !f.ready }]}>
         <input type="checkbox" value={f.id} checked={f.ready && f.ticked} disabled={!f.ready} data-folder={f.folder ? '' : undefined} />
-        <span class="f-name">{f.name}{!f.ready && <span class="soon">coming soon</span>}{f.ready && f.folder && <span class="soon chrome" title="Saved straight into a folder: Chrome or Edge on a computer">needs Chrome</span>}</span>
+        <span class="f-name">{f.name}{!f.ready && <span class="soon">coming soon</span>}</span>
         <span class="f-makes">{f.makes}</span>
         {f.toPlay && <span class="f-play"><b>To play:</b> {f.toPlay}</span>}
       </label>
