@@ -3667,3 +3667,72 @@
       - "The title follows the region set in the BIOS: Shadow Warriors (Europe), Ninja Gaiden (USA) or Ninja Ryukenden (Japan)"
       - "AES: credits are added with SELECT"
       - "Added by the port: a BenDk97 intro, the secret menu and the MVS soft DIP settings"
+
+# fourcooppop (itch.io)
+- id: street-slam-jam-edition
+  name: "Street Slam: Jam Edition"
+  original: "Street Hoop / Street Slam / Dunk Dream"
+  from: "Neo Geo"
+  type: "Hack"
+  platform: "Neo Geo (AES / MVS)"
+  link: "https://fourcooppopgmailcom.itch.io/street-slam-jam-edition-neo-geo-mvsaes"
+  thumb: "images/tracker/street-slam-jam-edition/cover.png"
+  author: "fourcooppop"
+  authorLink: "https://fourcooppopgmailcom.itch.io/"
+  sheet:
+    checked: 2026-12-13
+    archive: "https://web.archive.org/web/20261213092906/https://fourcooppopgmailcom.itch.io/street-slam-jam-edition-neo-geo-mvsaes"
+    poster: "images/tracker/street-slam-jam-edition/cover.png"
+    summary: >-
+      A fan overhaul of Data East's 1994 Neo Geo street basketball game Street Hoop (also sold as Street Slam and
+      Dunk Dream), in the style of the classic arcade "jam" games. It adds new teams, announcer calls, a dunk meter,
+      super dunks that break the rim, a shot clock and quarters. It comes as a patch for your own copy of the game and
+      runs on MVS and AES.
+    formats:
+      - "Street_Slam_Jam_Edition1.13.bps: a BPS patch for the original game (13 MB)"
+      - "Confirmed by the author on NeoSD (MVS and AES) and in MAME; MiSTer should work but is not confirmed"
+    build:
+      - "Apply the BPS patch to your own Street Hoop / Street Slam set with a BPS patcher (for example Flips or an online patcher)"
+      - "The page does not say which file or set the patch expects"
+    controls:
+      - { key: "A", action: "Pass (offence) / steal (defence)" }
+      - { key: "B", action: "Shoot / jump" }
+      - { key: "C", action: "Turbo" }
+      - { key: "Turbo + C", action: "Shove the ball handler to steal the ball" }
+      - { key: "D (title screen, AES)", action: "Open the OPTIONS screen" }
+    controlNotes:
+      - "The author notes the control list follows the usual Street Hoop layout plus the new shove, and not every button has been confirmed"
+    options:
+      - { name: "Difficulty", value: "AES OPTIONS screen" }
+      - { name: "Play time", value: "AES OPTIONS screen" }
+      - { name: "Music", value: "Old or new music" }
+      - { name: "Unlimited turbo", value: "On / off" }
+      - { name: "Power-up dunks", value: "On / off" }
+    optionNotes:
+      - "On a home (AES) system, press D on the title screen to open the OPTIONS screen"
+    changes:
+      - title: "New teams"
+        text: "10 new street teams, each in its own colours."
+        items:
+          - "Crenshaw, Arcadia, South Town, Liberty City, Englewood"
+          - "Chandler Park, Nicetown, Harlem, Roxbury, Holly Park"
+      - title: "Heating up and on fire"
+        text: "Two baskets in a row and the announcer says your team is heating up; three in a row and it is on fire. On-fire teams shoot better, but no shot is certain."
+      - title: "Announcer"
+        text: "New calls for dunks, super dunks, full-court shots, blocks, rebounds, 3-pointers, air balls, shoves and more. They play one at a time at the same volume as the original announcer."
+      - title: "Dunks"
+        text: "A DUNK meter fills as your team shoots. When it is full, your next drive can be a dunk from anywhere on the court. Super dunks can break the rim or bring down the whole backboard."
+      - title: "Long shots"
+        text: "Half-court and full-court shots fly in a high arc, and buzzer beaters in the last 2 seconds have a real chance of going in."
+      - title: "Rules"
+        text: "Closer to real basketball."
+        items:
+          - "24-second shot clock with a violation and turnover; it resets when the ball hits the rim"
+          - "Goaltending: knock a shot away on its way down and the basket counts, then your team inbounds"
+          - "2- and 3-point scoring on every court"
+      - title: "Contact"
+        text: "Turbo + C shoves the ball handler to steal the ball. Jumping into a dunker no longer knocks him out of the air."
+      - title: "Quarters"
+        text: "Four quarters with a scoreboard between them and a stats screen at half time. On MVS each human player pays per quarter, and a new player can join for the next quarter."
+    history:
+      - { version: "1.13", date: 2026-11-18, notes: ["Release on itch.io"] }
