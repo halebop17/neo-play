@@ -10,11 +10,11 @@ export interface RequiredFile {
 }
 
 export interface InputSpec {
-  /** The files to bring, e.g. "fantzone.zip (Rev A) + neogeo.zip": shown in the intro and the sidebar. */
+  /** The files to bring, e.g. "fantzone.zip (Rev A)": shown in the intro and the sidebar. */
   label: string;
   /** What those files are, for "built from your own …", e.g. "MAME romsets". */
   kind: string;
-  /** The same for the drop zone, e.g. "fantzone.zip + neogeo.zip". */
+  /** The same for the drop zone, e.g. "fantzone.zip". */
   drop: string;
   /** Extra hint below the drop zone. */
   hint?: string;
@@ -48,7 +48,7 @@ export interface Format {
   /** What the download holds, e.g. "fzneo.zip + software list". */
   makes: string;
   /** What else the player needs to play it, e.g. "neogeo.zip (Neo Geo BIOS)". */
-  toPlay: string;
+  toPlay?: string;
   /** False: shown greyed out as "coming soon". */
   ready: boolean;
   /** Ticked when the page opens. */

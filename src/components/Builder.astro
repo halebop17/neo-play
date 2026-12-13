@@ -19,7 +19,7 @@ const href = (src: string) => (/^https?:/.test(src) ? src : import.meta.env.BASE
         <input type="checkbox" value={f.id} checked={f.ready && f.ticked} disabled={!f.ready} data-folder={f.folder ? '' : undefined} />
         <span class="f-name">{f.name}{!f.ready && <span class="soon">coming soon</span>}{f.ready && f.folder && <span class="soon chrome" title="Saved straight into a folder: Chrome or Edge on a computer">needs Chrome</span>}</span>
         <span class="f-makes">{f.makes}</span>
-        <span class="f-play"><b>To play:</b> {f.toPlay}</span>
+        {f.toPlay && <span class="f-play"><b>To play:</b> {f.toPlay}</span>}
       </label>
     ))}
   </div>
@@ -28,7 +28,7 @@ const href = (src: string) => (/^https?:/.test(src) ? src : import.meta.env.BASE
   <label class="drop">
     <input type="file" multiple accept={recipe.input.accept} />
     <div class="drop-icon" aria-hidden="true">⬆</div>
-    <div><strong>Choose {recipe.input.drop}</strong> or drop them here</div>
+    <div><strong>Choose {recipe.input.drop}</strong> or drop it here</div>
     {recipe.input.hint && <div class="need">{recipe.input.hint}</div>}
   </label>
   <div class="checks-title">Files the build reads <span class="muted">({recipe.input.files.length})</span></div>
@@ -72,7 +72,7 @@ const href = (src: string) => (/^https?:/.test(src) ? src : import.meta.env.BASE
         b.disabled = true;
         const label = b.closest('.format')!;
         label.classList.add('off');
-        label.querySelector('.f-play')!.insertAdjacentHTML('afterend', '<span class="f-play"><b>Open this page in Chrome or Edge on a computer to build it.</b></span>');
+        label.querySelector('.f-makes')!.insertAdjacentHTML('afterend', '<span class="f-play"><b>Open this page in Chrome or Edge on a computer to build it.</b></span>');
       }
     }
     const boxes = [...root.querySelectorAll<HTMLInputElement>('.formats input:not(:disabled)')];

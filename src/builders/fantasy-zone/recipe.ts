@@ -23,10 +23,10 @@ const recipe: Recipe = {
   id: 'fantasy-zone',
   version: '1.0',
   input: {
-    label: 'fantzone.zip (Rev A) + neogeo.zip',
-    kind: 'MAME romsets',
-    drop: 'fantzone.zip + neogeo.zip',
-    hint: 'Drop both zips as they are. Files are matched by checksum, so names and folders do not matter.',
+    label: 'fantzone.zip (Rev A)',
+    kind: 'MAME romset',
+    drop: 'fantzone.zip',
+    hint: 'Drop the zip as it is. Files are matched by checksum, so names and folders do not matter.',
     about: [
       'Fantasy Zone, Sega 1986, Rev A: the main Fantasy Zone set in MAME.',
     ],
@@ -48,10 +48,10 @@ const recipe: Recipe = {
   },
   faq: [
     { q: 'Which files do I need?',
-      a: 'fantzone.zip (Fantasy Zone, Rev A) from MAME, and neogeo.zip, the Neo Geo BIOS, to play in MAME. If a file shows ✗ after you drop the zip, '
+      a: 'Only fantzone.zip (Fantasy Zone, Rev A) from MAME. If a file shows ✗ after you drop the zip, '
         + 'your set is a different version or damaged: use the fantzone set from a recent MAME romset.' },
     { q: 'Where do I put what I built?',
-      a: 'MAME: fzneo.zip goes next to neogeo.zip in your roms folder. NeoSD and MiSTer: copy fantasyzone.neo to the SD card. '
+      a: 'MAME: put fzneo.zip in your roms folder. NeoSD and MiSTer: copy fantasyzone.neo to the SD card. '
         + 'Darksoft: copy the games/fantzone folder to the card. Neo Geo CD: the build saves a FantasyZone_NeoGeoCD folder; '
         + 'copy it to your ODE, burn fz.cue to a CD-R, or open fz.cue in MAME. Each download and folder has a README with the details.' },
     { q: 'Why does the Neo Geo CD need Chrome?',
@@ -64,11 +64,10 @@ const recipe: Recipe = {
       a: 'No. Everything happens on your computer. The page only downloads its own build tools from this site.' },
   ],
   formats: [
-    { id: 'mame', name: 'MAME', makes: 'fzneo.zip + software list (also for BackBit)', toPlay: 'neogeo.zip in your roms folder, next to fzneo.zip', ready: true, ticked: true },
+    { id: 'mame', name: 'MAME', makes: 'fzneo.zip + software list (also for BackBit)', ready: true, ticked: true },
     { id: 'neosd', name: 'NeoSD / MiSTer', makes: 'fantasyzone.neo', toPlay: 'nothing else: the cart or core has its BIOS', ready: true },
     { id: 'darksoft', name: 'Darksoft', makes: 'games/fantzone folder (untested)', toPlay: 'nothing else: the multicart has its BIOS', ready: true },
-    { id: 'neocd', name: 'Neo Geo CD', makes: 'disc image with CD-audio music (640 MB, saved into a folder you choose)',
-      toPlay: 'a Neo Geo CD with an ODE or a burned CD-R, or MAME neocdz with your neocdz.zip (Neo Geo CD BIOS)', ready: true, folder: true },
+    { id: 'neocd', name: 'Neo Geo CD', makes: 'disc image with CD-audio music (640 MB, saved into a folder you choose)', ready: true, folder: true },
   ],
   uses: [
     { name: 'MAME 0.289', license: 'GPL-2.0-or-later', what: 'records the arcade sound board', source: 'mame/SOURCE.txt' },
