@@ -14,6 +14,8 @@ export interface InputSpec {
   label: string;
   /** Extra hint below the drop zone. */
   hint?: string;
+  /** Which version of the original this must be, and which ones will not work. */
+  about?: string[];
   /** File picker accept attribute. */
   accept: string;
   files: RequiredFile[];
@@ -36,6 +38,8 @@ export interface Recipe {
   input: InputSpec;
   /** What the build produces, shown before building. */
   produces: string[];
+  /** What the player needs besides the build to play it (BIOS files and so on). */
+  toPlay?: string[];
   /** Free software the build runs or ports, credited on the page: source is a URL, or a path under the site's base. */
   uses?: { name: string; license: string; what: string; source: string }[];
   /** False while the build step is still being written: the page can then only check files. */

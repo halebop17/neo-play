@@ -6,7 +6,19 @@ const recipe = await recipes[id]();
 const href = (src: string) => (/^https?:/.test(src) ? src : import.meta.env.BASE_URL + src);
 ---
 <div class="builder" data-builder={id}>
-  <p style="margin-top:0">You need: <strong>{recipe.input.label}</strong></p>
+  <div class="needs">
+    <div>
+      <h4>To build, you need</h4>
+      <p class="need-file">{recipe.input.label}</p>
+      {recipe.input.about?.length ? <ul>{recipe.input.about.map((a) => <li>{a}</li>)}</ul> : null}
+    </div>
+    {recipe.toPlay?.length ? (
+      <div>
+        <h4>To play, you also need</h4>
+        <ul>{recipe.toPlay.map((a) => <li>{a}</li>)}</ul>
+      </div>
+    ) : null}
+  </div>
   <label class="drop">
     <input type="file" multiple accept={recipe.input.accept} />
     <div class="drop-icon" aria-hidden="true">⬆</div>

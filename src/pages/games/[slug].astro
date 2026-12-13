@@ -53,8 +53,14 @@ const recipe = d.builder ? await recipes[d.builder]?.() : undefined;
       </ul>
       {recipe && (
         <>
-          <h4>You need</h4>
+          <h4>To build, you need</h4>
           <p class="need-file">{recipe.input.label}</p>
+          {recipe.toPlay?.length ? (
+            <>
+              <h4>To play</h4>
+              <ul class="need-play">{recipe.toPlay.map((a) => <li>{a}</li>)}</ul>
+            </>
+          ) : null}
           <a class="btn" href="#build">Build it</a>
         </>
       )}

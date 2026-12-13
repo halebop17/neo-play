@@ -23,8 +23,14 @@ const recipe: Recipe = {
   id: 'fantasy-zone',
   version: '1.0',
   input: {
-    label: 'MAME romset fantzone.zip (Fantasy Zone, Rev A)',
+    label: 'fantzone.zip, the MAME romset of Fantasy Zone (Rev A)',
     hint: 'Drop the zip as it is. Files are matched by checksum, so names and folders do not matter.',
+    about: [
+      'Fantasy Zone, Sega 1986, Rev A: the main Fantasy Zone set in MAME.',
+      'There are no separate US, Japan or World versions: the game is in English.',
+      'Split, merged and non-merged romsets all work.',
+      'Other Fantasy Zone sets in MAME have a different program and will not match.',
+    ],
     accept: '.zip',
     files: [
       // 68000 program
@@ -46,6 +52,10 @@ const recipe: Recipe = {
     'FantasyZone_NeoSD: fantasyzone.neo (NeoSD, MiSTer)',
     'FantasyZone_Darksoft: games/fantzone folder (untested)',
     'Neo Geo CD: later',
+  ],
+  toPlay: [
+    'MAME: neogeo.zip (the Neo Geo BIOS romset) in your roms folder, next to fzneo.zip.',
+    'NeoSD, MiSTer and Darksoft use the BIOS that is already set up on the cart or core.',
   ],
   uses: [
     { name: 'MAME 0.289', license: 'GPL-2.0-or-later', what: 'records the arcade sound board', source: 'mame/SOURCE.txt' },

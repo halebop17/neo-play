@@ -129,6 +129,14 @@ main { padding: 2.5rem 0 4rem; }
 .aside ul { list-style: none; padding: 0; margin: 0 0 1rem; }
 .aside li { padding: .15rem 0; }
 .aside .need-file { margin: 0 0 .8rem; }
+.aside .need-play { list-style: none; padding: 0; margin: 0 0 1rem; font-size: .85rem; color: var(--muted); }
+.aside .need-play li { margin-bottom: .35rem; }
+.builder .needs { display: grid; grid-template-columns: 3fr 2fr; gap: 1.5rem; margin-bottom: 1.2rem; }
+.builder .needs h4 { margin: 0 0 .4rem; font-size: .78rem; font-family: var(--mono); text-transform: uppercase; letter-spacing: .06em; color: var(--muted); font-weight: 400; }
+.builder .needs .need-file { margin: 0 0 .5rem; font-weight: 600; font-size: 1.05rem; }
+.builder .needs ul { margin: 0; padding-left: 1.1rem; font-size: .9rem; color: var(--muted); }
+.builder .needs li { margin-bottom: .3rem; }
+@media (max-width: 700px) { .builder .needs { grid-template-columns: 1fr; } }
 .aside .btn { display: block; text-align: center; }
 @media (max-width: 860px) { .game-body { grid-template-columns: 1fr; } .aside { display: none; } }
 .prose li { margin: .2rem 0; }
