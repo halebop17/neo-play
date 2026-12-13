@@ -1,5 +1,6 @@
 // Fantasy Zone P-ROM: the release's P1 from the arcade ROMs and the patch (p1-patch.bin, made by tools/fantasy-zone/export_p1_patch.py).
 // The patch copies what the arcade ROMs hold and carries the port's own bytes; see that script for the format.
+// The Neo Geo CD program (FZPROG.PRG) comes the same way from P1 and prog-patch.bin (export_p1_patch.py --base).
 import { inflateSync } from 'fflate';
 import { sha1 } from '../core/checksum';
 
@@ -28,44 +29,53 @@ function source(files: Map<string, Uint8Array>): Uint8Array {
 
 /** P1 in plain 68000 byte order (the MAME zip stores it word-swapped: see swap16). Throws unless it matches the patch's SHA-1. */
 export async function buildP1(files: Map<string, Uint8Array>, patch: Uint8Array): Promise<Uint8Array> {
+  return applyPatch(source(files), patch, 'p1-patch.bin', 'P1');
+}
+
+/** The Neo Geo CD program (1 MB, loaded at 0): P1 (plain byte order) with the CD's vectors and glue. Throws unless it matches the patch's SHA-1. */
+export async function buildCdProgram(p1: Uint8Array, patch: Uint8Array): Promise<Uint8Array> {
+  return applyPatch(p1, patch, 'prog-patch.bin', 'The Neo Geo CD program');
+}
+
+/** An FZPP patch applied to its source; file and what name them in errors */
+async function applyPatch(src: Uint8Array, patch: Uint8Array, file: string, what: string): Promise<Uint8Array> {
   const dv = new DataView(patch.buffer, patch.byteOffset, patch.byteLength);
-  if (String.fromCharCode(...patch.subarray(0, 4)) !== 'FZPP' || dv.getUint32(4, true) !== 1) throw new Error('p1-patch.bin: not a version 1 patch');
+  if (patch.length < 36 || String.fromCharCode(...patch.subarray(0, 4)) !== 'FZPP' || dv.getUint32(4, true) !== 1) throw new Error(`${file}: not a version 1 patch`);
   const size = dv.getUint32(8, true);
   const want = [...patch.subarray(12, 32)].map((b) => b.toString(16).padStart(2, '0')).join('');
   const ops = inflateSync(patch.subarray(36), { out: new Uint8Array(dv.getUint32(32, true)) });
-  const src = source(files);
   const out = new Uint8Array(size);
   let p = 0, o = 0, last = 0;
   const varint = () => {
     let v = 0, s = 0, b;
     do {
-      if (p >= ops.length || s > 49) throw new Error('p1-patch.bin: damaged (bad number)');
+      if (p >= ops.length || s > 49) throw new Error(`${file}: damaged (bad number)`);
       b = ops[p++]; v += (b & 0x7f) * 2 ** s; s += 7;
     } while (b & 0x80);
     return v;
   };
-  const room = (n: number) => { if (o + n > size) throw new Error('p1-patch.bin: writes past the end'); };
+  const room = (n: number) => { if (o + n > size) throw new Error(`${file}: writes past the end`); };
   while (p < ops.length) {
     const op = ops[p++];
     if (op === 0) {
       const n = varint(); room(n);
-      if (p + n > ops.length) throw new Error('p1-patch.bin: damaged (short literal)');
+      if (p + n > ops.length) throw new Error(`${file}: damaged (short literal)`);
       out.set(ops.subarray(p, p + n), o); p += n; o += n;
     } else if (op === 1) {
       const z = varint(), n = varint();
       const from = last + (z % 2 ? -(z + 1) / 2 : z / 2);
-      if (from < 0 || from + n > src.length) throw new Error('p1-patch.bin: copy outside the ROMs');
+      if (from < 0 || from + n > src.length) throw new Error(`${file}: copy outside its source`);
       room(n);
       out.set(src.subarray(from, from + n), o); o += n; last = from + n;
     } else if (op === 2) {
-      if (p >= ops.length) throw new Error('p1-patch.bin: damaged (short fill)');
+      if (p >= ops.length) throw new Error(`${file}: damaged (short fill)`);
       const b = ops[p++], n = varint(); room(n);
       out.fill(b, o, o + n); o += n;
-    } else throw new Error(`p1-patch.bin: unknown op ${op}`);
+    } else throw new Error(`${file}: unknown op ${op}`);
   }
-  if (o !== size) throw new Error('p1-patch.bin: P1 is incomplete');
+  if (o !== size) throw new Error(`${file}: ${what} is incomplete`);
   const got = await sha1(out);
-  if (got !== want) throw new Error(`P1 came out different from the release (SHA-1 ${got}); the ROMs or the patch do not match`);
+  if (got !== want) throw new Error(`${what} came out different from the release (SHA-1 ${got}); the ROMs or the patch do not match`);
   return out;
 }
 

@@ -24,7 +24,7 @@ const same = (a: Uint8Array, b: Uint8Array) => a.length === b.length && a.every(
 let bad = 0;
 for (const sys of ['MAME', 'NeoSD', 'Darksoft']) {
   const f = out.find((o) => o.name === `FantasyZone_${sys}_1.0.zip`)!;
-  const got = unzipSync(f.data), want = rel(sys);
+  const got = unzipSync(f.data!), want = rel(sys);
   const names = new Set([...Object.keys(got), ...Object.keys(want)].filter((n) => !n.endsWith('/')));
   for (const n of [...names].sort()) {
     let ok: boolean;
@@ -36,6 +36,6 @@ for (const sys of ['MAME', 'NeoSD', 'Darksoft']) {
     console.log(`${ok ? 'same     ' : 'DIFFERENT'} ${n}${got[n] ? '' : ' (missing)'}${want[n] ? '' : ' (extra)'}`);
     bad += +!ok;
   }
-  console.log(`  ${f.name}: ${(f.data.length / 1048576).toFixed(1)} MB`);
+  console.log(`  ${f.name}: ${(f.data!.length / 1048576).toFixed(1)} MB`);
 }
 process.exitCode = bad ? 2 : 0;

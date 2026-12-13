@@ -23,6 +23,11 @@ const CONTROLS = 'CONTROLS\n  A = shot   B = bomb   START = start\n'
   + '  MVS mode: insert a coin, then START, as on the arcade.\n'
   + '  Settings are the arcade defaults: 1 coin 1 credit (MVS), 3 lives, extra ship at 5,000, normal difficulty.\n';
 
+/** README.txt of one system's folder, as fz_release.py writes it */
+export function readmeText(title: string, body: string, status: string): Uint8Array {
+  return text(`FANTASY ZONE for Neo Geo - ${title}\n${'='.repeat(26 + title.length)}\n\n${status}\n${body}\n${CONTROLS}\n${DISCLAIMER}`);
+}
+
 function interleave(x: Uint8Array, y: Uint8Array, w: number): Uint8Array {
   const o = new Uint8Array(x.length + y.length);
   for (let k = 0; k < x.length; k += w) {
@@ -77,8 +82,7 @@ function neoFile(P: Uint8Array, c: Cart): Uint8Array {
 /** The release zips of the ticked formats, each with one top folder (FantasyZone_<system>) and its README, as fz_release.py makes them. */
 export async function packageRelease(c: Cart, version: string, status: string, formats = ['mame', 'neosd', 'darksoft']): Promise<OutputFile[]> {
   if (c.p1.length !== 0x100000 || c.c1.length !== c.c2.length || c.v1.length > 16 << 20) throw new Error('cartridge files have the wrong sizes');
-  const readme = (title: string, body: string) =>
-    text(`FANTASY ZONE for Neo Geo - ${title}\n${'='.repeat(26 + title.length)}\n\n${status}\n${body}\n${CONTROLS}\n${DISCLAIMER}`);
+  const readme = (title: string, body: string) => readmeText(title, body, status);
   const P = swap16(c.p1);
   const roms: Record<string, Uint8Array> = { 'fz-c1.c1': c.c1, 'fz-c2.c2': c.c2, 'fz-m1.m1': c.m1, 'fz-p1.p1': P, 'fz-s1.s1': c.s1, 'fz-v1.v1': c.v1 };
   const stored = { level: 0 as const };

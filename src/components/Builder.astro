@@ -16,8 +16,8 @@ const href = (src: string) => (/^https?:/.test(src) ? src : import.meta.env.BASE
   <div class="formats">
     {recipe.formats.map((f) => (
       <label class:list={['format', { off: !f.ready }]}>
-        <input type="checkbox" value={f.id} checked={f.ready && f.ticked} disabled={!f.ready} />
-        <span class="f-name">{f.name}{!f.ready && <span class="soon">coming soon</span>}</span>
+        <input type="checkbox" value={f.id} checked={f.ready && f.ticked} disabled={!f.ready} data-folder={f.folder ? '' : undefined} />
+        <span class="f-name">{f.name}{!f.ready && <span class="soon">coming soon</span>}{f.ready && f.folder && <span class="soon chrome" title="Saved straight into a folder: Chrome or Edge on a computer">needs Chrome</span>}</span>
         <span class="f-makes">{f.makes}</span>
         <span class="f-play"><b>To play:</b> {f.toPlay}</span>
       </label>
@@ -58,12 +58,23 @@ const href = (src: string) => (/^https?:/.test(src) ? src : import.meta.env.BASE
 <script>
   import { recipes } from '../builders';
   import { expand, match, packZip } from '../builders/core/collect';
+  import { canPickFolder } from '../builders/core/folder';
 
   for (const root of document.querySelectorAll<HTMLElement>('.builder[data-builder]')) {
     const id = root.dataset.builder!;
     const input = root.querySelector<HTMLInputElement>('input[type=file]')!;
     const drop = root.querySelector<HTMLElement>('.drop')!;
     const button = root.querySelector<HTMLButtonElement>('button.build')!;
+    // formats saved into a folder need Chrome or Edge: elsewhere they stay off, with a note
+    if (!canPickFolder()) {
+      for (const b of root.querySelectorAll<HTMLInputElement>('.formats input[data-folder]')) {
+        b.checked = false;
+        b.disabled = true;
+        const label = b.closest('.format')!;
+        label.classList.add('off');
+        label.querySelector('.f-play')!.insertAdjacentHTML('afterend', '<span class="f-play"><b>Open this page in Chrome or Edge on a computer to build it.</b></span>');
+      }
+    }
     const boxes = [...root.querySelectorAll<HTMLInputElement>('.formats input:not(:disabled)')];
     const ticked = () => boxes.filter((b) => b.checked).map((b) => b.value);
     const status = root.querySelector<HTMLElement>('.status')!;
@@ -146,6 +157,18 @@ const href = (src: string) => (/^https?:/.test(src) ? src : import.meta.env.BASE
     button.addEventListener('click', async () => {
       const formats = ticked();
       if (!found || building || !formats.length) return;
+      // a format saved into a folder: ask for it now (the browser only opens the picker right after a click)
+      let folder: FileSystemDirectoryHandle | undefined;
+      if (boxes.some((b) => b.checked && b.dataset.folder !== undefined)) {
+        try {
+          folder = await (window as unknown as { showDirectoryPicker(o: object): Promise<FileSystemDirectoryHandle> })
+            .showDirectoryPicker({ id: `build-${id}`, mode: 'readwrite' });
+        } catch (err) {
+          setStatus((err as Error).name === 'AbortError' ? 'Choose a folder to save the Neo Geo CD in, or untick it.' : `Could not open the folder: ${(err as Error).message}`, true);
+          return;
+        }
+        if (building || !found) return;                  // other files were dropped while the folder dialog was open
+      }
       building = true;
       button.disabled = true;
       bar.hidden = false;
@@ -159,10 +182,12 @@ const href = (src: string) => (/^https?:/.test(src) ? src : import.meta.env.BASE
         const files = await recipe.build(found, {
           progress(f, msg) { bar.value = f; if (msg) setStatus(msg); },
           log(msg) { log.textContent += msg + '\n'; log.scrollTop = log.scrollHeight; },
+          folder,
         }, formats);
-        // Each output whose name ends in .zip is offered as its own download; the rest are bundled.
-        const singles = files.filter((f) => f.name.endsWith('.zip'));
-        const loose = files.filter((f) => !f.name.endsWith('.zip'));
+        // Each output whose name ends in .zip is offered as its own download; the rest are bundled. Saved ones are only listed.
+        const downloads = files.filter((f) => f.data);
+        const singles = downloads.filter((f) => f.name.endsWith('.zip'));
+        const loose = downloads.filter((f) => !f.name.endsWith('.zip'));
         if (loose.length) singles.push({ name: `${id}-${recipe.version}.zip`, data: packZip(loose) });
         for (const f of singles) {
           const a = document.createElement('a');
@@ -171,6 +196,12 @@ const href = (src: string) => (/^https?:/.test(src) ? src : import.meta.env.BASE
           a.download = f.name;
           a.textContent = `⬇ ${f.name}`;
           outputs.append(a);
+        }
+        for (const f of files.filter((o) => o.saved)) {
+          const s = document.createElement('span');
+          s.className = 'saved';
+          s.textContent = `✓ saved: ${f.name}`;
+          outputs.append(s);
         }
         setStatus('Done.');
         bar.value = 1;

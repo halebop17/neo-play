@@ -5,7 +5,7 @@ import { encodeAdpcmA, encodeAdpcmB } from '../core/adpcm';
 import { resampleFFT, resamplePoly, toInt16 } from '../core/resample';
 import cutsData from './sound-cuts.json';
 
-interface Cut {
+export interface Cut {
   cmd: string;
   part: 'intro' | 'loop' | 'once' | 'fx';
   ch: 'A' | 'B';
@@ -30,9 +30,11 @@ interface CutsFile {
   cuts: Cut[];
   /** the release's table: per command and part, [start, end] in 256-byte units */
   table: Record<string, Record<string, [number, number]>>;
+  /** the Neo Geo CD (cd-tracks.ts): cdtab's address in the CD program, the release's tracks and disc (SHA-1), the ADPCM-A bytes on the disc */
+  cd: { cdtab: number; loop_min: number; pad: number; rate: number; pcm_bytes: number; tracks: string[]; disc_sha1: string };
 }
 
-export const SOUND = cutsData as CutsFile;
+export const SOUND = cutsData as unknown as CutsFile;
 
 /** A 16-bit mono WAV -> samples as float64 (MAME -wavwrite, 48 kHz) */
 export function readWav(data: Uint8Array, rate = SOUND.sr): Float64Array {
@@ -58,7 +60,7 @@ export function readWav(data: Uint8Array, rate = SOUND.sr): Float64Array {
 }
 
 /** the 48 kHz samples of one cut, before the gain (snd_build.py segments()) */
-function cutSamples(c: Cut, x: Float64Array): Float64Array {
+export function cutSamples(c: Cut, x: Float64Array): Float64Array {
   if (c.to > x.length) throw new Error(`${c.cmd}: the recording is too short (${x.length} samples, need ${c.to})`);
   const a = x.slice(c.from, c.to);
   if (c.xfade) {

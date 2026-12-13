@@ -27,13 +27,18 @@ export interface InputSpec {
 
 export interface OutputFile {
   name: string;
-  data: Uint8Array;
+  /** a download; absent when the build wrote it straight into the player's folder (saved) */
+  data?: Uint8Array;
+  /** written into the folder the player picked (BuildContext.folder): name is its path there */
+  saved?: boolean;
 }
 
 export interface BuildContext {
   /** 0..1 */
   progress(fraction: number, message?: string): void;
   log(message: string): void;
+  /** the folder the player picked for the formats with folder: true (Chrome and Edge only) */
+  folder?: FileSystemDirectoryHandle;
 }
 
 export interface Format {
@@ -48,6 +53,8 @@ export interface Format {
   ready: boolean;
   /** Ticked when the page opens. */
   ticked?: boolean;
+  /** Too big for a download: written straight into a folder the player picks (File System Access API: Chrome and Edge on a computer). */
+  folder?: boolean;
 }
 
 export interface Recipe {

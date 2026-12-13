@@ -4,6 +4,10 @@
 Mirrors neofantzone/recomp/tools/snd_build.py segments(): the same cuts, from the same recordings, so the builder makes the same V-ROM layout
 (the M1 driver's table, compiled into the release's M1, points into it).
 
+Also the Neo Geo CD's numbers ("cd"), from the CD build (neocd_build.py, recomp/build/neocd): the address of cdtab in the CD program
+(snd_cd.py's track table, from glue.sym), the SHA-1 of each CD-audio track and of fz.bin as the release has them (the builder reports which
+match), and the size of the ADPCM-A part that the disc's PCM file holds.
+
 usage: export_sound_cuts.py <neofantzone/recomp> <out cuts.json>
 """
 import hashlib, json, os, sys
@@ -66,5 +70,14 @@ for c in cuts:
 data = {"vrom_sha1": hashlib.sha1(vrom).hexdigest(), "sr": SR, "gain": rep["gain"], "rate_a": rep["rate_a"], "rate_b": rate_b, "b_base": rep["b_base"],
         "vrom_size": 16 << 20, "record_seconds": record, "cuts": cuts,
         "table": {h: {p: [v["start"], v["end"]] for p, v in parts.items()} for h, parts in rep["table"].items()}}
+cdd = os.path.join(recomp, "build", "neocd")
+sym = {l.split()[1]: int(l.split()[0], 16) for l in open(os.path.join(cdd, "glue.sym")) if len(l.split()) == 2}
+disc = os.path.join(cdd, "disc")
+wavs = sorted(f for f in os.listdir(disc) if f.startswith("track") and f.endswith(".wav"))
+sha = lambda p: hashlib.sha1(open(p, "rb").read()).hexdigest()
+data["cd"] = {"cdtab": sym["cdtab"], "loop_min": 120.0, "pad": 10.0, "rate": 44100,
+              "pcm_bytes": max((v["end"] + 1) << 8 for parts in rep["table"].values() for v in parts.values() if v["ch"] == "A"),
+              "tracks": [sha(os.path.join(disc, f)) for f in wavs], "disc_sha1": sha(os.path.join(disc, "fz.bin"))}
+assert [f"track{n:02d}.wav" for n in range(2, 2 + len(wavs))] == wavs
 json.dump(data, open(out, "w"), indent=None, separators=(",", ":"))
 print(f"{len(cuts)} cuts, {len(record)} recordings, {sum(record.values())} s to record")

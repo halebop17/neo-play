@@ -15,7 +15,7 @@ The builder (`src/builders/fantasy-zone/recipe.ts`) makes the 1.0 release from t
 - Every cartridge file is identical to the release, except V1 (the 13 slightly different sounds; see Sound below).
 - The MAME zip boots in MAME 0.289 to the title screen.
 
-The Neo Geo CD package (`snd_cd.py`, `neocd_build.py`) is not in the builder yet.
+The Neo Geo CD package is built too (Chrome and Edge only); see Neo Geo CD below.
 
 ## Graphics (C1, C2, S1)
 
@@ -55,3 +55,22 @@ The builder's sound step makes the Neo Geo V-ROM in the browser. It records ever
 - **In Chrome:** recording plus encoding takes 23 s (4 MAME workers, then the encode workers).
 
 The port matches scipy's `resample_poly` (Kaiser FIR, polyphase) and `resample` (FFT). The ADPCM encoders are ports of ngdevkit's `adpcmtool.py` (LGPL-3.0+).
+
+## Neo Geo CD
+
+The CD version is about 640 MB (29 CD-audio tracks), too big for one download. The builder writes it straight into a folder the player picks
+(`FantasyZone_NeoGeoCD/`: `fz.bin`, `fz.cue`, `track02.wav`–`track30.wav`, `README.txt`). That needs the File System Access API, so Chrome or Edge
+on a computer; in other browsers the format is greyed out with a note.
+
+| File | What it is |
+|---|---|
+| `public/data/fantasy-zone/prog-patch.bin` | The CD program (`FZPROG.PRG`) as a patch on P1 (882 bytes: other interrupt vectors, the CD glue, the track table). `python3 export_p1_patch.py <rom dir> <FZPROG.PRG> ../../public/data/fantasy-zone/prog-patch.bin --base <release fz-p1.p1>` |
+| `export_sound_cuts.py` | Also writes the CD numbers into `sound-cuts.json` (`cd`): where the track table sits in the CD program, and a SHA-1 of each release track and of `fz.bin` |
+| `src/builders/core/neocd.ts` | The disc writer, shared with the other builders: ISO 9660, raw MODE1/2352 sectors with EDC, CUE, WAV, .SPR, IPL.TXT |
+| `src/builders/fantasy-zone/cd-tracks.ts`, `cd.ts` | The music tracks (port of `snd_cd.py`) and the disc layout and README (`neocd_build.py`, `fz_release.py`) |
+| `cd-test.ts` | Node test: builds the CD program from the ROMs and checks its track table, the disc from the release's cartridge files, and every track from a folder of recordings, each compared with the release. Run from the repo root: `node cd-test.mjs <fantzone.zip> <release fzneo.zip> <neofantzone/recomp/build/neocd/disc> <recordings>` |
+
+**Results (2026-12-13):**
+- From the desktop MAME recordings: the CD program, `fz.bin`, `fz.cue` and all 29 tracks are **identical to the 1.0 release**.
+- In Chrome (WebAssembly MAME recordings), 20 s for the whole build: the CD program is identical. `fz.bin` differs only in the 3 sectors holding sound effect AC, the same last-bit difference as on the cartridge. 27 of the 29 tracks differ in about 1 sample in 20,000, by 1 (the smallest step), 99–113 dB below the music.
+- The Chrome-built disc boots in MAME neocdz and plays round 1 with its CD music (checked against the same disc without music tracks).

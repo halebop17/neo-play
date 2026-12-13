@@ -61,6 +61,6 @@ export async function match(spec: InputSpec, candidates: Candidate[]): Promise<M
 /** Pack outputs into one zip (stored, not compressed, for big binaries this is fast). */
 export function packZip(files: OutputFile[], level: 0 | 6 = 0): Uint8Array {
   const tree: Record<string, Uint8Array> = {};
-  for (const f of files) tree[f.name] = f.data;
+  for (const f of files) if (f.data) tree[f.name] = f.data;
   return zipSync(tree, { level });
 }

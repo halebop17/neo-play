@@ -19,6 +19,12 @@ Patch format, p1-patch.bin:
   varint: 7 bits per byte, low first, top bit set = more follows
 
 usage: export_p1_patch.py <rom dir (the recipe ROMs, as named in the MAME set)> <release fz-p1.p1 (from fzneo.zip)> <out p1-patch.bin>
+
+--base: the Neo Geo CD program (prog-patch.bin), made from the release's P1 instead of the arcade ROMs:
+  export_p1_patch.py <rom dir> <FZPROG.PRG (from the release fz.bin, plain byte order)> <out prog-patch.bin> --base <release fz-p1.p1>
+  The source is then P1 in plain byte order (the builder has it already, checked); the target is read as it is (not word-swapped).
+  The CD program is P1 with other interrupt vectors and the CD glue, so the patch is mostly copies. Literals are still checked
+  against the arcade ROMs.
 """
 import collections, hashlib, os, struct, sys, zlib
 
@@ -28,7 +34,12 @@ SOURCES = ["epr-7388.95", "epr-7389.94", "epr-7390.93", "epr-7396.11", "epr-7392
 MIN = 6           # shortest copy; shorter stretches stay literals (also the leak bound checked below)
 FILL = 12         # shortest fill run
 
-romdir, relp1, out = sys.argv[1:4]
+args = sys.argv[1:]
+base = None
+if "--base" in args:
+    k = args.index("--base"); base = args[k + 1]; del args[k:k + 2]
+romdir, relp1, out = args
+unswap = lambda z: bytes(b for pair in zip(z[1::2], z[0::2]) for b in pair)
 rom = lambda n: open(os.path.join(romdir, n), "rb").read()
 src = bytearray()
 for hi, lo in PAIRS:
@@ -38,9 +49,11 @@ for n in SOURCES:
     src += rom(n)
 src = bytes(src)
 z = open(relp1, "rb").read()
-t = bytearray(z); t[0::2], t[1::2] = z[1::2], z[0::2]
-T = bytes(t)
+T = z if base else unswap(z)
 
+leakidx = set(src[i:i + MIN] for i in range(len(src) - MIN + 1))    # the arcade ROMs: no literal may hold MIN bytes from them
+if base:
+    src = unswap(open(base, "rb").read())
 idx = collections.defaultdict(list)
 for i in range(len(src) - MIN + 1):
     idx[src[i:i + MIN]].append(i)
@@ -109,7 +122,7 @@ for op in ops:
 assert bytes(got) == T, "the patch does not rebuild P1"
 
 # ---- leak check: no literal run holds MIN or more bytes in a row from the source
-leaks = sum(1 for op in ops if op[0] == "L" for k in range(len(op[1]) - MIN + 1) if op[1][k:k + MIN] in idx)
+leaks = sum(1 for op in ops if op[0] == "L" for k in range(len(op[1]) - MIN + 1) if op[1][k:k + MIN] in leakidx)
 assert not leaks, f"{leaks} literal windows found in the arcade ROMs"
 
 c = zlib.compressobj(9, zlib.DEFLATED, -15)
@@ -119,5 +132,5 @@ with open(out, "wb") as f:
 n = collections.Counter()
 for op in ops:
     n[op[0]] += len(op[1]) if op[0] == "L" else op[2]
-print(f"P1 {hashlib.sha1(T).hexdigest()} (release zip {hashlib.sha1(z).hexdigest()}): copied {n['C']}, filled {n['F']}, literal {n['L']} bytes;"
+print(f"{'CD program' if base else 'P1'} {hashlib.sha1(T).hexdigest()} (release zip {hashlib.sha1(z).hexdigest()}): copied {n['C']}, filled {n['F']}, literal {n['L']} bytes;"
       f" {len(ops)} ops, stream {len(stream)}, file {36 + len(body)} bytes -> {out}")
