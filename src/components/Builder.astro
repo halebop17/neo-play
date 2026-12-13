@@ -9,9 +9,11 @@ const href = (src: string) => (/^https?:/.test(src) ? src : import.meta.env.BASE
   <p style="margin-top:0">You need: <strong>{recipe.input.label}</strong></p>
   <label class="drop">
     <input type="file" multiple accept={recipe.input.accept} />
+    <div class="drop-icon" aria-hidden="true">⬆</div>
     <div><strong>Choose your file</strong> or drop it here</div>
     {recipe.input.hint && <div class="need">{recipe.input.hint}</div>}
   </label>
+  <div class="checks-title">Files the build needs <span class="muted">({recipe.input.files.length})</span></div>
   <ul class="checks">
     {recipe.input.files.map((f) => <li data-file={f.name}>{f.name}</li>)}
   </ul>
@@ -24,7 +26,7 @@ const href = (src: string) => (/^https?:/.test(src) ? src : import.meta.env.BASE
   <div class="outputs"></div>
   <p class="notice">
     Everything happens in your browser: your files are not uploaded anywhere.
-    This page contains none of the original game's code, graphics or sound; they are taken from your copy.
+    The game's code, graphics and sound come from your copy: this site hosts none of its ROM data.
   </p>
   <details class="muted" style="font-size:.9rem">
     <summary>What the build makes</summary>

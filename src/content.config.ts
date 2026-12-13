@@ -17,6 +17,7 @@ const games = defineCollection({
     tags: z.array(z.string()).default([]),
     itch: z.string().url().optional(),
     builder: z.string().optional(), // id of a recipe in src/builders/<id>/
+    formats: z.array(z.string()).default([]), // where it runs, shown as chips: MAME, NeoSD, …
   }),
 });
 

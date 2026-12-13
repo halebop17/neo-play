@@ -8,6 +8,13 @@ status: "1.0"
 order: 1
 tags: [neogeo, sega, system16, recompilation, shmup]
 builder: fantasy-zone
+cover: images/games/fantasy-zone/cover.png
+screenshots:
+  - images/games/fantasy-zone/shot-1.png
+  - images/games/fantasy-zone/shot-2.png
+  - images/games/fantasy-zone/shot-3.png
+  - images/games/fantasy-zone/shot-4.png
+formats: [MAME, NeoSD, MiSTer, Darksoft, Neo Geo CD]
 ---
 
 This is not a remake or an emulator. The original arcade program runs directly on the Neo Geo's 68000 CPU.

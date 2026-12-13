@@ -8,6 +8,13 @@ status: Beta 3
 order: 2
 tags: [neogeocd, x68000, taito, recompilation, platformer]
 builder: neo-bobble
+cover: images/games/neo-bobble/cover.png
+screenshots:
+  - images/games/neo-bobble/shot-1.png
+  - images/games/neo-bobble/shot-2.png
+  - images/games/neo-bobble/shot-3.png
+  - images/games/neo-bobble/shot-4.png
+formats: [Neo Geo CD, MAME, FBNeo]
 ---
 
 An unofficial port of the X68000 version of Bubble Bobble to the Neo Geo CD. It runs the original X68000 68000

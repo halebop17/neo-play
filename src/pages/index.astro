@@ -5,16 +5,63 @@ import PostList from '../components/PostList.astro';
 import { allGames, allPosts } from '../lib';
 import { SITE, url } from '../site';
 const games = await allGames();
-const posts = (await allPosts()).slice(0, 5);
+const posts = (await allPosts()).slice(0, 4);
+// the hero mosaic: each game's cover, then their first screenshots
+const art = [
+  ...games.filter((g) => g.data.cover).map((g) => ({ src: g.data.cover!, game: g })),
+  ...games.flatMap((g) => g.data.screenshots.slice(0, 1).map((src) => ({ src, game: g }))),
+].slice(0, 4);
 ---
 <Base>
-  <h1>{SITE.name}</h1>
-  <p class="lede">{SITE.tagline}</p>
+  <section class="hero">
+    <div class="hero-text">
+      <div class="kicker">Neo Geo recompilations and ports</div>
+      <h1>Classic games, running <span class="hl">natively</span> on the Neo Geo.</h1>
+      <p class="lede">
+        The original game code runs on the Neo Geo's own 68000. No emulator inside, and no game data on this site:
+        each page builds the ROM in your browser from your own copy of the original.
+      </p>
+      <div class="cta">
+        <a class="btn" href={url('games/')}>See the games</a>
+        <a class="btn ghost" href="#how">How the builder works</a>
+      </div>
+    </div>
+    <div class="hero-art" aria-hidden="true">
+      {art.map((a, i) => (
+        <a href={url(`games/${a.game.id}/`)} class={`tile t${i}`} tabindex="-1"><img src={url(a.src)} alt="" /></a>
+      ))}
+    </div>
+  </section>
 
-  <h2>Games</h2>
-  <div class="cards">{games.map((g) => <GameCard game={g} />)}</div>
+  <section>
+    <h2>Games</h2>
+    <div class="cards">{games.map((g) => <GameCard game={g} />)}</div>
+  </section>
 
-  <h2>Latest devlog posts</h2>
-  <PostList posts={posts} />
-  <p><a href={url('devlog/')}>The whole devlog →</a></p>
+  <section id="how">
+    <h2>How the ROM builder works</h2>
+    <ol class="steps">
+      <li>
+        <span class="step-n">1</span>
+        <h3>Bring your copy</h3>
+        <p>A MAME romset or disk image of the original game. The page recognises its files by checksum, so names and folders don't matter.</p>
+      </li>
+      <li>
+        <span class="step-n">2</span>
+        <h3>Build in your browser</h3>
+        <p>The page turns it into the Neo Geo version on your own computer, in about half a minute. Nothing is uploaded.</p>
+      </li>
+      <li>
+        <span class="step-n">3</span>
+        <h3>Play</h3>
+        <p>You get ready-made packages for MAME, NeoSD, MiSTer, Darksoft or the Neo Geo CD, depending on the game.</p>
+      </li>
+    </ol>
+  </section>
+
+  <section>
+    <h2>Latest from the devlog</h2>
+    <PostList posts={posts} />
+    <p><a href={url('devlog/')}>The whole devlog →</a> <span class="muted">·</span> <a href={url('rss.xml')}>RSS</a> <span class="muted">·</span> <a href={SITE.itch}>itch.io</a></p>
+  </section>
 </Base>
