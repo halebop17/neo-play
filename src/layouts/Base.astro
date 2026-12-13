@@ -9,7 +9,7 @@ const { title, description = SITE.tagline } = Astro.props;
 const fullTitle = title ? `${title} · ${SITE.name}` : SITE.name;
 const path = Astro.url.pathname;
 const nav = [
-  { href: url('games/'), label: 'Games' },
+  { href: `${url()}#games`, label: 'Games' },
   { href: url('tracker/'), label: 'Tracker' },
   { href: url('devlog/'), label: 'Devlog' },
   { href: url('about/'), label: 'About' },

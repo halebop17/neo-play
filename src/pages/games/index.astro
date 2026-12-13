@@ -1,11 +1,5 @@
 ---
-import Base from '../../layouts/Base.astro';
-import GameGrid from '../../components/GameGrid.astro';
-import { allGames } from '../../lib';
-const games = await allGames();
+// The games are listed on the home page; old links to /games/ land there.
+import { url } from '../../site';
+return Astro.redirect(`${url()}#games`);
 ---
-<Base title="Games">
-  <h1>Games</h1>
-  <p class="lede">Ready to play, and still in the works. Games with a builder make the Neo Geo version from your own copy of the original.</p>
-  <GameGrid games={games} filters />
-</Base>
