@@ -30,10 +30,11 @@ export function addIntroTiles(c1: Uint8Array, c2: Uint8Array, it: IntroData, at:
   c2.set(it.c2, o);
 }
 
-/** the intro's sample into the V-ROM (in place); the area must hold ADPCM silence (0x80) and stay in one 1 MB bank */
-export function addIntroSound(v1: Uint8Array, it: IntroData, at: IntroPlace): void {
+/** the intro's sample into the V-ROM (in place); the area must be blank (ADPCM silence 0x80, or the game's own fill, e.g. 0 in
+ *  Parodius) and stay in one 1 MB bank */
+export function addIntroSound(v1: Uint8Array, it: IntroData, at: IntroPlace, blank = 0x80): void {
   const o = at.vromAt, n = it.adpcm.length;
   if (o % 256 || o >> 20 !== (o + n - 1) >> 20 || o + n > v1.length) throw new Error('the intro\'s sound does not fit in the V-ROM');
-  for (let i = o; i < o + n; i++) if (v1[i] !== 0x80) throw new Error('the intro\'s sound would overwrite game sound');
+  for (let i = o; i < o + n; i++) if (v1[i] !== blank) throw new Error('the intro\'s sound would overwrite game sound');
   v1.set(it.adpcm, o);
 }

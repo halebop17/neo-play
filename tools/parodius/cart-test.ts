@@ -7,11 +7,12 @@ import { unzipSync } from 'fflate';
 import { buildProgram } from '../../src/builders/parodius/prom';
 import { buildGfx } from '../../src/builders/parodius/gfx';
 import { swap16 } from '../../src/builders/fantasy-zone/prom';
+import { addIntroTiles } from '../../src/builders/core/intro';
 
 // beta1 (MAME zip: P1 word-swapped, as stored there)
 const WANT: Record<string, string> = {
-  p1: '1c62f42e7d3a46c593340b41cd9c9a11b54decfc', m1: '6b0359c1e3889bc86cf363386380b37303d18db4',
-  c1: '370ebb2eef347208b20a5356d7038b346c650b7c', c2: '0ca7e8a8b6406dc6db86ecc283b6d549245170d0', s1: '9ac0d76074724ef6f3fbfea74cb88d1de2097ab4',
+  p1: '405d7c7795129b1a167c7c42252a57e372fbf2f5', m1: '471caecd6d66c537a89118a204b08139355958a9',
+  c1: '03fdd5c11bb9cf99f35dc733f22b78f9b513944b', c2: '35ea7b129d4b24f727c5a3d9c435a04695ca6d08', s1: '9ac0d76074724ef6f3fbfea74cb88d1de2097ab4',
 };
 const files = new Map<string, Uint8Array>();
 for (const [k, v] of Object.entries(unzipSync(readFileSync(process.argv[2])))) files.set(k.split('/').pop()!, v);
@@ -21,6 +22,8 @@ const { p1, m1 } = await buildProgram(files, d('p1-patch.bin'), d('m1-patch.bin'
 console.log(`program in ${Date.now() - t0} ms`);
 t0 = Date.now();
 const g = buildGfx(files, d('gfx-plan.bin'));
+const intro = (n: string) => new Uint8Array(readFileSync(`public/data/intro/${n}`));
+addIntroTiles(g.c1, g.c2, { c1: intro('c1.bin'), c2: intro('c2.bin'), adpcm: intro('adpcma.bin') }, { tileBase: 0x10C00, vromAt: 0xFD0000 });
 console.log(`graphics in ${Date.now() - t0} ms`);
 let bad = 0;
 for (const [k, b] of Object.entries({ p1: swap16(p1), m1, ...g })) {

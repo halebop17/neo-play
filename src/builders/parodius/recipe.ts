@@ -1,15 +1,20 @@
 import { sha1 } from '../core/checksum';
 import type { Recipe } from '../core/types';
+import { addIntroSound, addIntroTiles, loadIntro } from '../core/intro';
 
 // The beta1 release's cartridge files these steps must give (P1 as the MAME zip stores it: words swapped; the V-ROM may differ by a
 // last bit: see sound.ts)
 const RELEASE = {
-  p1: '1c62f42e7d3a46c593340b41cd9c9a11b54decfc',
-  m1: '6b0359c1e3889bc86cf363386380b37303d18db4',
-  c1: '370ebb2eef347208b20a5356d7038b346c650b7c',
-  c2: '0ca7e8a8b6406dc6db86ecc283b6d549245170d0',
+  p1: '405d7c7795129b1a167c7c42252a57e372fbf2f5',
+  m1: '471caecd6d66c537a89118a204b08139355958a9',
+  c1: '03fdd5c11bb9cf99f35dc733f22b78f9b513944b',
+  c2: '35ea7b129d4b24f727c5a3d9c435a04695ca6d08',
   s1: '9ac0d76074724ef6f3fbfea74cb88d1de2097ab4',
 };
+
+// where beta1 puts the halebop intro (parodiusaes recomp/tools/kxbuild.py): its tiles from tile 0x10C00, its sound in the V-ROM's free end
+// (filled with 0 there); its script is in P1 (the patch) and its driver command in M1
+const INTRO = { tileBase: 0x10C00, vromAt: 0xFD0000 };
 
 /** the builder's data files (numbers and the port's own bytes only): public/data/parodius */
 async function data(name: string): Promise<Uint8Array> {
@@ -74,7 +79,7 @@ const recipe: Recipe = {
     const [{ buildProgram }, { buildGfx }, { makeVrom }, { packageRelease }, { swap16 }] = await Promise.all([
       import('./prom'), import('./gfx'), import('./sound-browser'), import('./package'), import('../fantasy-zone/prom'),
     ]);
-    const [p1Patch, m1Patch, plan] = await Promise.all([data('p1-patch.bin'), data('m1-patch.bin'), data('gfx-plan.bin')]);
+    const [p1Patch, m1Patch, plan, intro] = await Promise.all([data('p1-patch.bin'), data('m1-patch.bin'), data('gfx-plan.bin'), loadIntro()]);
     const check = async (name: keyof typeof RELEASE, b: Uint8Array) => {
       if ((await sha1(b)) !== RELEASE[name]) throw new Error(`${name.toUpperCase()} came out different from the release: please report this`);
     };
@@ -86,10 +91,12 @@ const recipe: Recipe = {
     ctx.log('Program (P1) and sound driver (M1): identical to the release.');
     ctx.progress(0.02, 'Graphics…');
     const g = buildGfx(files, plan);
+    addIntroTiles(g.c1, g.c2, intro, INTRO);
     for (const k of ['c1', 'c2', 's1'] as const) await check(k, g[k]);
-    ctx.log('Graphics (C1, C2, S1): identical to the release.');
+    ctx.log('Graphics (C1, C2, S1) and the halebop intro: identical to the release.');
 
     const sound = await makeVrom(files, ctx, 0.04, 0.92);
+    addIntroSound(sound.vrom, intro, INTRO, 0);
 
     ctx.progress(0.92, 'Packing…');
     const status = `STATUS: ${recipe.version.toUpperCase()}, built in your browser by the Neo Play ROM builder from your parodius romset\n`
