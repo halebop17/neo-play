@@ -3,7 +3,7 @@
 //   in:  {init: {js, wasm}}  then  {id, set, zip, lua, env, files?, args?, channel?}
 //        zip: the romset as bytes (as /roms/<set>.zip); env: variables the Lua script reads; files: more files {path: bytes} (e.g. a disk
 //        image); args: more MAME arguments (e.g. ['-flop1', '/disk.dim']); channel: return only this channel of the recording
-//   out: {id, wav} or, with channel, {id, pcm (Int16Array, 48 kHz), log (the script's printed lines)}; or {id, error}
+//   out: {id, wav, log} or, with channel, {id, pcm (Int16Array, 48 kHz), log (the script's printed lines)}; or {id, error}
 let compiled;
 
 function init({ js, wasm }) {
@@ -50,7 +50,7 @@ async function record({ set, zip, lua, env, files, args, channel }) {
   } catch {
     throw new Error(`MAME made no recording: ${log.slice(-5).join(' / ')}`);
   }
-  if (channel === undefined) return { wav };
+  if (channel === undefined) return { wav, log };
   M.FS.unlink('/rec.wav');
   return { pcm: oneChannel(wav, channel), log };
 }

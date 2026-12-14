@@ -37,8 +37,8 @@ export async function buildCdProgram(p1: Uint8Array, patch: Uint8Array): Promise
   return applyPatch(p1, patch, 'prog-patch.bin', 'The Neo Geo CD program');
 }
 
-/** An FZPP patch applied to its source; file and what name them in errors */
-async function applyPatch(src: Uint8Array, patch: Uint8Array, file: string, what: string): Promise<Uint8Array> {
+/** An FZPP patch applied to its source; file and what name them in errors (also used by the Parodius builder) */
+export async function applyPatch(src: Uint8Array, patch: Uint8Array, file: string, what: string): Promise<Uint8Array> {
   const dv = new DataView(patch.buffer, patch.byteOffset, patch.byteLength);
   if (patch.length < 36 || String.fromCharCode(...patch.subarray(0, 4)) !== 'FZPP' || dv.getUint32(4, true) !== 1) throw new Error(`${file}: not a version 1 patch`);
   const size = dv.getUint32(8, true);
