@@ -1,9 +1,10 @@
 fzrec.js / fzrec.wasm: MAME 0.289 (https://www.mamedev.org), compiled to WebAssembly with only the Sega System 16A driver.
 x68rec.js / x68rec.wasm: the same, with only the Sharp X68000 driver (src/mame/sharp/x68k.cpp).
+cps1rec.js / cps1rec.wasm: the same, with only the Capcom CPS-1 driver (src/mame/capcom/cps1.cpp).
 MAME is free software, licensed under the GNU General Public License, version 2 or later.
 
 Source: MAME's tag mame0289 (https://github.com/mamedev/mame/tree/mame0289), with the patch and build script in
 https://github.com/halebop17/neo-play/tree/main/tools/mame-wasm (mame0289-batch.patch, build.sh).
 
-record-worker.js runs it in a Web Worker. fz_sndcap.lua (the recording script) is from the Fantasy Zone port; bb_sndcap.lua from the Neo Bobble port.
+record-worker.js runs it in a Web Worker. fz_sndcap.lua (the recording script) is from the Fantasy Zone port; bb_sndcap.lua from the Neo Bobble port; gng_sndcap.lua from the Ghouls'n Ghosts port.
 No ROM data is in this folder: the builders record from the player's own files (romset, disk image, BIOS), in the player's browser.

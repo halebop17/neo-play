@@ -16,6 +16,8 @@ program in MAME, exactly as the release tools do with `mame -wavwrite` on the de
 |---|---|---|---|
 | Fantasy Zone | `fzrec` | `src/mame/sega/segas16a.cpp` | c81 identical; c90, c8F: a few samples differ by 1 LSB (float rounding, native FMA) |
 | Neo Bobble | `x68rec` | `src/mame/sharp/x68k.cpp` | `x68000 -bios ipl11` (needs only cgrom.dat + iplromxv.dat); runs ~4.5x real time under Node. The X68000's sound is not sample-exact from run to run (here or native): music 0.997 correlation with the 0.5 release's recordings; see tools/neo-bobble |
+| Ghouls'n Ghosts | `cps1rec` | `src/mame/capcom/cps1.cpp` | the recordings are the same from run to run (here and in the browser); compared with the desktop MAME captures of the release: same loudness and envelope, ~10 ms timing offset and small waveform differences (sub-frame timing of the command). The set's PAL files can be blank stand-ins |
+| (tests) | `ngcdrec` | `src/mame/snk/neogeocd.cpp` | not on the site: runs built Neo Geo CD discs off-screen under Node (tools/neo-ghouls/ngcdrun.mjs) |
 
 ## License
 
