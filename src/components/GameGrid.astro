@@ -1,13 +1,10 @@
 ---
-// All games in two groups, "Play now" (released) and "In the works", with optional filter buttons.
+// All games in one grid: the released ones first, then the ones in the works (their covers in black and white), with optional filter buttons.
 import type { CollectionEntry } from 'astro:content';
 import GameCard from './GameCard.astro';
 interface Props { games: CollectionEntry<'games'>[]; filters?: boolean; heading?: 'h2' | 'h3'; }
-const { games, filters = false, heading: H = 'h2' } = Astro.props;
-const groups = [
-  { title: 'Play now', cls: 'cards', list: games.filter((g) => g.data.released) },
-  { title: 'In the works', cls: 'cards small', list: games.filter((g) => !g.data.released) },
-].filter((g) => g.list.length);
+const { games, filters = false } = Astro.props;
+const list = [...games.filter((g) => g.data.released), ...games.filter((g) => !g.data.released)];
 const buttons = [
   { key: '', label: 'All' },
   { key: 'cart', label: 'Cartridge' },
@@ -22,12 +19,9 @@ const buttons = [
       {buttons.map((b, i) => <button type="button" data-filter={b.key} aria-pressed={i === 0 ? 'true' : 'false'}>{b.label}</button>)}
     </div>
   )}
-  {groups.map((g) => (
-    <section class="game-group">
-      <H class="group-title">{g.title} <span class="count">{g.list.length}</span></H>
-      <div class={g.cls}>{g.list.map((game) => <GameCard game={game} />)}</div>
-    </section>
-  ))}
+  <section class="game-group">
+    <div class="cards">{list.map((game) => <GameCard game={game} />)}</div>
+  </section>
   {filters && <p class="none muted" hidden>No games match.</p>}
 </div>
 
@@ -48,7 +42,6 @@ const buttons = [
             if (on) n++;
           }
           group.hidden = n === 0;
-          group.querySelector('.count')!.textContent = String(n);
           shown += n;
         }
         if (none) none.hidden = shown > 0;

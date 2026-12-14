@@ -81,8 +81,7 @@ main { padding: 2.5rem 0 4rem; }
 }
 
 /* game cards */
-.cards { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 1.25rem; }
-.cards:has(> .card:only-child) { grid-template-columns: minmax(300px, 500px); }
+.cards { display: grid; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); gap: 1.25rem; }
 .card { background: var(--panel); border: 1px solid var(--line); border-radius: var(--radius); overflow: hidden; display: flex; flex-direction: column; transition: border-color .15s, transform .15s; }
 .card:hover { border-color: #4a4430; transform: translateY(-2px); }
 .card .thumb { position: relative; display: block; aspect-ratio: 4 / 3; background: #000; overflow: hidden; }
@@ -208,11 +207,9 @@ main { padding: 2.5rem 0 4rem; }
 .group-title { display: flex; align-items: center; gap: .6rem; font-family: var(--mono); font-size: .9rem; text-transform: uppercase; letter-spacing: .1em; color: var(--accent); margin: 0 0 1rem; padding: 0; border: 0; }
 .group-title::after { content: ''; flex: 1; height: 1px; background: linear-gradient(90deg, var(--line), transparent); }
 .group-title .count { font-size: .75rem; color: var(--muted); background: var(--panel-2); border: 1px solid var(--line); border-radius: 99px; padding: .05rem .5rem; letter-spacing: 0; }
-.cards.small { grid-template-columns: repeat(auto-fill, minmax(220px, 1fr)); gap: 1rem; }
-.cards.small .card h3 { font-size: 1.05rem; }
-.cards.small .card p { font-size: .88rem; display: -webkit-box; -webkit-line-clamp: 3; -webkit-box-orient: vertical; overflow: hidden; }
-.cards.small .card .body { padding: .85rem .95rem 1rem; }
-.card.wip .thumb img { filter: saturate(.85); }
+/* games in the works: the same tiles as the released ones, the cover in black and white (colour on hover) */
+.card.wip .thumb img { filter: grayscale(1) contrast(1.05); transition: transform .3s, filter .3s; }
+.card.wip:hover .thumb img { filter: none; }
 
 /* CRT look on game pictures: scanlines and a soft vignette */
 .crt::after { content: ''; position: absolute; inset: 0; pointer-events: none;
