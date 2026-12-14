@@ -1,6 +1,6 @@
 // The animated "halebop" logo on the home page: the release intro
-// (design/intro/, draft 4) without the "presents" line and the fade-out. It plays once on the first
-// visit, then stays still; clicking it plays it again, with sound.
+// (design/intro/, draft 4) without the "presents" line and the fade-out. It plays once each time the home page opens, with its
+// sound when the browser allows it (most allow sound only after a click on the page); clicking it plays it again, with sound.
 import { GLYPHS, LX, WW, COLORS } from '../lib/halebop-logo';
 
 const S = 2;            // the word at 2x, as on the Neo Geo screen
@@ -8,7 +8,6 @@ const W = WW * S, H = 46; // canvas size in screen pixels: just the word, so it 
 const BX = Math.round((W - WW * S) / 2), BY = 8;
 const LEN = 1500;
 const PENTA = [330, 392, 440, 523, 587, 659, 784];
-const SEEN = 'halebop-intro-seen';
 
 const clamp = (v: number, a = 0, b = 1) => Math.max(a, Math.min(b, v));
 const easeOut = (p: number) => 1 - Math.pow(1 - p, 3);
@@ -83,8 +82,12 @@ export function mount(canvas: HTMLCanvasElement) {
     raf = requestAnimationFrame(frame);
   };
   const still = matchMedia('(prefers-reduced-motion: reduce)').matches;
-  let seen = false;
-  try { seen = localStorage.getItem(SEEN) === '1'; localStorage.setItem(SEEN, '1'); } catch {}
-  if (seen || still) draw(ctx, LEN); else play(false);
+  if (still) draw(ctx, LEN);
+  else {
+    // sound only if the browser lets the page start it now (e.g. after a click on an earlier page of the site, in some browsers)
+    let sound = false;
+    try { audio(); sound = ac!.state === 'running'; } catch {}
+    play(sound);
+  }
   canvas.closest('button')?.addEventListener('click', () => play(true));
 }

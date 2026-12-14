@@ -41,7 +41,7 @@ pre code { background: none; padding: 0; }
 .logo-text span { color: var(--accent); }
 .intro-logo { display: block; background: none; border: 0; padding: 0; margin: 0 0 1.25rem; cursor: pointer; }
 .intro-logo canvas { display: block; width: 320px; max-width: 100%; height: auto; image-rendering: pixelated; }
-.site-header nav { display: flex; gap: 1.1rem; margin-left: auto; }
+.site-header nav { display: flex; gap: 1.1rem; order: -1; margin-right: auto; }   /* menu on the left, the logo on the right */
 .site-header nav a { color: var(--muted); }
 .site-header nav a[aria-current='page'], .site-header nav a:hover { color: var(--text); text-decoration: none; }
 
