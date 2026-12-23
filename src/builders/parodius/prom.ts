@@ -1,4 +1,4 @@
-// Parodius P-ROM (3 MB) and M-ROM: the beta1 release's files from the arcade ROMs and the patches (p1-patch.bin, m1-patch.bin, made by
+// Parodius P-ROM (3 MB) and M-ROM: the release's files from the arcade ROMs and the patches (p1-patch.bin, m1-patch.bin, made by
 // tools/parodius/export_patch.py). The patches copy what the arcade ROMs hold (the program banks, the fixed ROM) and carry the port's
 // own bytes (translated code, tables, the sound driver); the format is Fantasy Zone's (FZPP).
 import { applyPatch } from '../fantasy-zone/prom';

@@ -1,4 +1,4 @@
-// Node test of the JS sound build: recordings (record-all.mjs: cXX.wav + cXX.cue) -> V-ROM, compared with the beta1 V-ROM.
+// Node test of the JS sound build: recordings (record-all.mjs: cXX.wav + cXX.cue) -> V-ROM, compared with the release's V-ROM (the same in beta1 and beta2).
 //   bundle: npx esbuild tools/parodius/sound-test.ts --bundle --platform=node --format=esm --outfile=<scratch>/sound-test.mjs
 //   run: node <scratch>/sound-test.mjs <recordings dir> [release pdx-v1.v1] [out.bin]
 import { readFileSync, writeFileSync } from 'node:fs';
@@ -19,7 +19,7 @@ const parts = SOUND.cuts.map((c, i) => {
 });
 const sha1 = async (b: Uint8Array) => createHash('sha1').update(b).digest('hex');
 const r = await assembleVrom(parts, sha1);
-console.log(`built in ${((Date.now() - t0) / 1000).toFixed(1)} s; layout matches the release; ${r.identical ? 'IDENTICAL to beta1'
+console.log(`built in ${((Date.now() - t0) / 1000).toFixed(1)} s; layout matches the release; ${r.identical ? 'IDENTICAL to the release'
   : `${r.differs.length} of ${SOUND.cuts.length} sounds differ: ${r.differs.join(', ')}`}`);
 if (out) writeFileSync(out, r.vrom);
 if (ref) {

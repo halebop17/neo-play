@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Export a Parodius cartridge file patch for the web builder: how to make the beta1 release's P1 (or M1) from the player's
+"""Export a Parodius cartridge file patch for the web builder: how to make the release's P1 (or M1) from the player's
 parodius.zip. A copy of tools/fantasy-zone/export_p1_patch.py with the Parodius ROMs as the source; the format (FZPP) and the checks
 are the same: every stretch of at least MIN bytes the arcade ROMs hold is copied from them, runs of one byte are filled, the rest
 (the port's own bytes: translated code, tables) is carried as literals. Before writing it rebuilds the target from the patch and

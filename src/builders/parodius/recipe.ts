@@ -2,17 +2,17 @@ import { sha1 } from '../core/checksum';
 import type { Recipe } from '../core/types';
 import { addIntroSound, addIntroTiles, loadIntro } from '../core/intro';
 
-// The beta1 release's cartridge files these steps must give (P1 as the MAME zip stores it: words swapped; the V-ROM may differ by a
+// The beta2 release's cartridge files these steps must give (P1 as the MAME zip stores it: words swapped; the V-ROM may differ by a
 // last bit: see sound.ts)
 const RELEASE = {
-  p1: '405d7c7795129b1a167c7c42252a57e372fbf2f5',
+  p1: 'be056a90b4fc0dedee8da6748026db6faefed6b8',
   m1: '471caecd6d66c537a89118a204b08139355958a9',
   c1: '03fdd5c11bb9cf99f35dc733f22b78f9b513944b',
   c2: '35ea7b129d4b24f727c5a3d9c435a04695ca6d08',
   s1: '9ac0d76074724ef6f3fbfea74cb88d1de2097ab4',
 };
 
-// where beta1 puts the halebop intro (parodiusaes recomp/tools/kxbuild.py): its tiles from tile 0x10C00, its sound in the V-ROM's free end
+// where the release puts the halebop intro (parodiusaes recomp/tools/kxbuild.py): its tiles from tile 0x10C00, its sound in the V-ROM's free end
 // (filled with 0 there); its script is in P1 (the patch) and its driver command in M1
 const INTRO = { tileBase: 0x10C00, vromAt: 0xFD0000 };
 
@@ -28,7 +28,7 @@ const rom = (name: string, crc: string, size: number) => ({ name, crc, size });
 
 const recipe: Recipe = {
   id: 'parodius',
-  version: 'beta1',
+  version: 'beta2',
   input: {
     label: 'parodius.zip',
     kind: 'MAME romset',
@@ -105,7 +105,8 @@ const recipe: Recipe = {
       + '  * Tested in MAME: the whole game (every stage, boss and the ending) against the arcade original.\n'
       + '  * Not yet tested on real hardware. Reports are welcome (hardware, BIOS, what happened, a phone video).\n'
       + '\nKNOWN ISSUES (beta)\n'
-      + '  * Speed: 3-14 % slower than the arcade, depending on the stage; slowest at the big ship in stage 5.\n'
+      + '  * Speed: stages 7-10 run at arcade speed, stages 1-6 are 1-7 % slower; slowest at the big ship in stage 5 (17 %).\n'
+      + '  * In busy scenes the sprites move in larger steps than on the arcade (about 16 updates a second at worst).\n'
       + '  * At scene changes (a new stage, a story panel) some colours can appear 1-3 frames late.\n'
       + '  * A few sprites can show in front of or behind another sprite in the wrong order where they overlap.\n';
     const out = await packageRelease({ p1, s1: g.s1, m1, v1: sound.vrom, c1: g.c1, c2: g.c2 }, recipe.version, status, formats);
