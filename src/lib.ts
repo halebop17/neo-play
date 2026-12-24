@@ -24,16 +24,24 @@ export type TrackerRow = {
   type: string;
   platform: string;
   link: string;
+  /** Its itch.io page, when link goes to the author's own site. */
+  itch?: string;
   thumb?: string;
   author?: string;
   own: boolean;
   /** Our info sheet about it, when there is one. */
   info?: string;
   offline?: boolean;
+  /** Still being made: nothing to download yet. */
+  wip?: boolean;
+  /** The newest version, as its author writes it, and when it came out. */
+  version?: string;
+  versionDate?: Date;
 };
 
 /** All tracker rows, ours included, sorted by name. */
 export async function trackerRows(): Promise<TrackerRow[]> {
+  const posts = await allPosts();
   // only games people can get now: with a builder or a download
   const own: TrackerRow[] = (await allGames()).filter((g) => g.data.builder || g.data.itch).map((g) => ({
     id: g.id,
@@ -47,6 +55,8 @@ export async function trackerRows(): Promise<TrackerRow[]> {
     thumb: g.data.cover && url(g.data.cover),
     author: SITE.author,
     own: true,
+    version: g.data.status,
+    versionDate: posts.find((p) => p.data.game?.id === g.id && p.data.version === g.data.status)?.data.date,
   }));
   const others: TrackerRow[] = (await getCollection('projects')).map((p) => ({
     id: p.id,
@@ -56,11 +66,15 @@ export async function trackerRows(): Promise<TrackerRow[]> {
     type: p.data.type,
     platform: p.data.platform,
     link: p.data.link,
+    itch: p.data.itch,
     thumb: p.data.thumb && pic(p.data.thumb),
     author: p.data.author,
     own: false,
     info: p.data.sheet && url(`tracker/${p.id}/`),
     offline: p.data.offline,
+    wip: p.data.status === 'in development',
+    version: p.data.sheet?.history[0]?.version, // the history lists the newest version first
+    versionDate: p.data.sheet?.history[0]?.date,
   }));
   return [...own, ...others].sort((a, b) => a.name.localeCompare(b.name, 'en', { sensitivity: 'base' }));
 }

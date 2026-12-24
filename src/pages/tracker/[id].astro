@@ -15,6 +15,7 @@ const s = d.sheet!;
 const day = (date: Date) => date.toLocaleDateString('en-GB', { day: 'numeric', month: 'short', year: 'numeric', timeZone: 'UTC' });
 const host = (link: string) => new URL(link).hostname.replace(/^www\./, '');
 const latest = s.history[0];
+const wip = d.status === 'in development';
 ---
 <Base title={`${d.name}: info sheet`} description={s.summary}>
   <a class="sheet-close" href={url('tracker/')}>← Back to the tracker</a>
@@ -27,12 +28,14 @@ const latest = s.history[0];
         <div class="kicker">{d.type} · {d.from ? `${d.from} → Neo Geo` : 'Neo Geo'}</div>
         <h1>{d.name}</h1>
         <SystemIcons platform={d.platform} />
+        {wip && <span class="wip-tag">In development</span>}
         <p class="summary">{s.summary}</p>
         <dl class="facts">
           <dt>Original</dt><dd>{d.original}{d.from && <span class="muted"> · {d.from}</span>}</dd>
           {d.author && <><dt>Author</dt><dd>{d.authorLink ? <a href={d.authorLink}>{d.author}</a> : d.author}</dd></>}
           {latest && <><dt>Version</dt><dd>{latest.version}{latest.date && <span class="muted"> · {day(latest.date)}</span>}</dd></>}
-          <dt>Runs on</dt><dd>{d.platform}</dd>
+          {wip && <><dt>Status</dt><dd>In development<span class="muted"> · no download yet</span></dd></>}
+          <dt>{wip ? 'Made for' : 'Runs on'}</dt><dd>{d.platform}</dd>
         </dl>
       </div>
     </div>
@@ -40,7 +43,8 @@ const latest = s.history[0];
     <div class="sheet-links">
       {d.offline
         ? <span class="btn ghost" aria-disabled="true">Project page offline</span>
-        : <a class="btn" href={d.link}>Go to the project ↗</a>}
+        : <a class="btn" href={d.link}>{wip ? 'Follow the project' : 'Go to the project'} ↗</a>}
+      {d.itch && <a class="btn" href={d.itch}>{wip ? 'Follow on itch.io' : 'Get it on itch.io'} ↗</a>}
       {d.authorLink && <a class="btn ghost" href={d.authorLink}>{d.author} on {host(d.authorLink) === 'x.com' ? 'X' : host(d.authorLink)} ↗</a>}
       {d.authorX && <a class="btn ghost" href={d.authorX}>{d.author} on X ↗</a>}
       {s.source && <a class="btn ghost" href={s.source}>Source ↗</a>}
@@ -59,6 +63,18 @@ const latest = s.history[0];
         <section class:list={{ wide: s.formats.length === 0 }}>
           <h2>How to build it</h2>
           <ul>{s.build.map((f) => <li>{f}</li>)}</ul>
+        </section>
+      )}
+      {s.works.length > 0 && (
+        <section class:list={{ wide: s.todo.length === 0 }}>
+          <h2>Working so far</h2>
+          <ul>{s.works.map((w) => <li>{w}</li>)}</ul>
+        </section>
+      )}
+      {s.todo.length > 0 && (
+        <section class:list={{ wide: s.works.length === 0 }}>
+          <h2>Still to do</h2>
+          <ul>{s.todo.map((w) => <li>{w}</li>)}</ul>
         </section>
       )}
       {(s.controls.length > 0 || s.controlNotes.length > 0) && (

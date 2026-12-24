@@ -56,10 +56,12 @@ const projects = defineCollection({
     type: z.enum(['Recomp / Port', 'Hack', 'Homebrew']), // a conversion to the Neo Geo, a patch to a Neo Geo game, or a new original game
     platform: z.string(),          // where it runs, as on the games: "Neo Geo (AES / MVS)", "Neo Geo CD", "Neo Geo (AES / MVS / CD)"
     link: z.string().url(),
+    itch: z.string().url().optional(), // the project's itch.io page, when link goes to the author's own site
     thumb: z.string().optional(),
     author: z.string().optional(),
     authorLink: z.string().url().optional(),
     authorX: z.string().url().optional(), // the author's X account, as a second link next to authorLink
+    status: z.enum(['available', 'in development']).default('available'), // in development: shown on the web, but nothing to play yet
     offline: z.boolean().default(false), // the project's own page is gone: the link is struck out, the sheet stays
     // The info sheet (its own page under /tracker/<id>/): facts in our own words, so they survive the project's site.
     sheet: z.object({
@@ -68,6 +70,8 @@ const projects = defineCollection({
       banner: z.string().optional(),                // a wide title picture, under public/ (or https://)
       poster: z.string().optional(),                // cover art, under public/ (or https://)
       formats: z.array(z.string()).default([]),     // what the download or builder gives you
+      works: z.array(z.string()).default([]),       // in development: what already works
+      todo: z.array(z.string()).default([]),        // in development: what the author still plans
       controls: z.array(z.object({ key: z.string(), action: z.string() })).default([]),
       build: z.array(z.string()).default([]),       // how the builder or download works: what it reads, where files go
       controlNotes: z.array(z.string()).default([]),  // starting a game, credits, pause…

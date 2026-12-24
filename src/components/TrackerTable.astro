@@ -5,6 +5,7 @@ import { systemsOf, type TrackerRow } from '../lib';
 interface Props { rows: TrackerRow[]; }
 const { rows } = Astro.props;
 
+const day = (date: Date) => date.toLocaleDateString('en-GB', { day: 'numeric', month: 'short', year: 'numeric', timeZone: 'UTC' });
 const types = [...new Set(rows.map((r) => r.type))].sort();
 /** "itch.io", "GitHub", … the site a project's own page is on. */
 function linkLabel(r: TrackerRow) {
@@ -26,6 +27,11 @@ function linkLabel(r: TrackerRow) {
       <button type="button" data-sys="cart" aria-pressed="false">Cartridge</button>
       <button type="button" data-sys="cd" aria-pressed="false">CD</button>
     </div>
+    <div class="filters" role="group" aria-label="Status">
+      <button type="button" data-status="" aria-pressed="true">Any status</button>
+      <button type="button" data-status="available" aria-pressed="false">Available</button>
+      <button type="button" data-status="wip" aria-pressed="false">In development</button>
+    </div>
   </div>
 
   <div class="tracker-scroll">
@@ -34,6 +40,7 @@ function linkLabel(r: TrackerRow) {
         <tr>
           <th class="c-thumb"><span class="sr">Picture</span></th>
           <th><button type="button" data-sort="name" aria-sort="ascending">Name</button></th>
+          <th><button type="button" data-sort="date" title="Sort by release date, newest first">Version</button></th>
           <th><button type="button" data-sort="original">Original game</button></th>
           <th><button type="button" data-sort="type">Type</button></th>
           <th>Runs on</th>
@@ -42,7 +49,7 @@ function linkLabel(r: TrackerRow) {
       </thead>
       <tbody>
         {rows.map((r) => (
-          <tr data-name={r.name} data-original={`${r.original} ${r.from ?? ''}`} data-type={r.type}
+          <tr class:list={{ wip: r.wip }} data-status={r.wip ? 'wip' : r.offline ? 'offline' : 'available'} data-name={r.name} data-original={`${r.original} ${r.from ?? ''}`} data-type={r.type} data-date={r.versionDate?.toISOString().slice(0, 10)}
             data-cart={systemsOf(r).cart ? '' : undefined} data-cd={systemsOf(r).cd ? '' : undefined}>
             <td class="c-thumb">
               <a href={r.info ?? r.link} tabindex="-1" aria-hidden="true">
@@ -52,6 +59,11 @@ function linkLabel(r: TrackerRow) {
             <td class="c-name">
               <a href={r.info ?? r.link}>{r.name}</a>
               {r.author && <div class="by muted">by {r.author}</div>}
+              {r.wip && <span class="wip-tag" title="Still being made: nothing to download yet">In development</span>}
+            </td>
+            <td class="c-ver">
+              {r.version ? <b>{r.version}</b> : <span class="muted" title={r.wip ? 'Nothing to download yet' : 'The project gives no version number'}>–</span>}
+              {r.versionDate && <div class="by muted">{day(r.versionDate)}</div>}
             </td>
             <td class="c-orig">
               {r.original}
@@ -64,7 +76,10 @@ function linkLabel(r: TrackerRow) {
                 {r.info && <a class="info-btn" href={r.info}>Info</a>}
                 {r.offline
                   ? <span class="offline" title="The project's page is gone">Offline</span>
-                  : <a href={r.link}>{linkLabel(r)} ↗</a>}
+                  : <div class="sites">
+                      <a href={r.link}>{linkLabel(r)} ↗</a>
+                      {r.itch && <a href={r.itch}>itch.io ↗</a>}
+                    </div>}
               </div>
             </td>
           </tr>
@@ -83,14 +98,14 @@ function linkLabel(r: TrackerRow) {
     const search = box.querySelector<HTMLInputElement>('.tracker-search')!;
     const count = box.querySelector<HTMLElement>('.tracker-count .n')!;
     const none = box.querySelector<HTMLElement>('.none')!;
-    const pick = { type: '', sys: '' };
+    const pick = { type: '', sys: '', status: '' };
 
     const apply = () => {
       const q = search.value.trim().toLowerCase();
       let n = 0;
       for (const tr of rows) {
         const d = tr.dataset;
-        const on = (!pick.type || d.type === pick.type) && (!pick.sys || tr.hasAttribute(`data-${pick.sys}`))
+        const on = (!pick.type || d.type === pick.type) && (!pick.status || d.status === pick.status) && (!pick.sys || tr.hasAttribute(`data-${pick.sys}`))
           && (!q || `${d.name} ${d.original}`.toLowerCase().includes(q));
         tr.hidden = !on;
         if (on) n++;
@@ -99,7 +114,7 @@ function linkLabel(r: TrackerRow) {
       none.hidden = n > 0;
     };
 
-    for (const key of ['type', 'sys'] as const) {
+    for (const key of ['type', 'sys', 'status'] as const) {
       const buttons = [...box.querySelectorAll<HTMLButtonElement>(`.filters [data-${key}]`)];
       for (const b of buttons) {
         b.addEventListener('click', () => {
@@ -111,15 +126,17 @@ function linkLabel(r: TrackerRow) {
     }
     search.addEventListener('input', apply);
 
-    // Click a column heading to sort by it; click again to reverse.
+    // Click a column heading to sort by it; click again to reverse. Dates start with the newest; rows without one stay last.
     const heads = [...box.querySelectorAll<HTMLButtonElement>('[data-sort]')];
     for (const h of heads) {
       h.addEventListener('click', () => {
         const key = h.dataset.sort!;
-        const dir = h.getAttribute('aria-sort') === 'ascending' ? -1 : 1;
+        const now = h.getAttribute('aria-sort');
+        const dir = now === 'ascending' ? -1 : now === 'descending' ? 1 : key === 'date' ? -1 : 1;
         heads.forEach((o) => o.removeAttribute('aria-sort'));
         h.setAttribute('aria-sort', dir === 1 ? 'ascending' : 'descending');
-        rows.sort((a, b) => dir * (a.dataset[key] ?? '').localeCompare(b.dataset[key] ?? '', 'en', { sensitivity: 'base' })
+        rows.sort((a, b) => (key === 'date' ? Number(!a.dataset.date) - Number(!b.dataset.date) : 0)
+          || dir * (a.dataset[key] ?? '').localeCompare(b.dataset[key] ?? '', 'en', { sensitivity: 'base' })
           || (a.dataset.name ?? '').localeCompare(b.dataset.name ?? ''));
         tbody.append(...rows);
       });
