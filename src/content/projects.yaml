@@ -34,7 +34,7 @@
   author: NicoKlem
   authorLink: https://kanjinan.github.io/en/
   sheet:
-    checked: 2026-12-24
+    checked: 2026-12-25
     poster: images/tracker/legend-of-hero-tonma-neo/cover.png
     summary: "Irem's 1989 arcade platformer on the Neo Geo. The original arcade program was written for a different processor (an NEC V30), so it is translated into Neo Geo code. Levels, enemies and difficulty stay those of the arcade."
     formats:
@@ -80,7 +80,7 @@
   author: NicoKlem
   authorLink: https://kanjinan.github.io/en/
   sheet:
-    checked: 2026-12-24
+    checked: 2026-12-25
     poster: images/tracker/willow-neo/cover.jpg
     summary: "Capcom's 1989 Willow arcade game on the Neo Geo. The original 68000 program runs on the Neo Geo, with the arcade board's graphics and sound redirected to Neo Geo hardware. You play as Willow or Madmartigan through all 6 stages, shops and ending."
     formats:
@@ -126,7 +126,7 @@
   author: NicoKlem
   authorLink: https://kanjinan.github.io/en/
   sheet:
-    checked: 2026-12-24
+    checked: 2026-12-25
     poster: images/tracker/the-punisher-neo/cover.png
     summary: "Capcom's 1993 beat 'em up on the Neo Geo, for one or two players. The original 68000 program runs on the Neo Geo, with the arcade board's graphics and sound redirected to Neo Geo hardware. Still a test version: the whole game runs, but there is some slowdown. It needs a real MVS board or a MiSTer set to MVS."
     formats:
@@ -184,7 +184,7 @@
   author: NicoKlem
   authorLink: https://kanjinan.github.io/en/
   sheet:
-    checked: 2026-12-24
+    checked: 2026-12-25
     poster: images/tracker/in-the-hunt-neo/cover.png
     summary: "Irem's 1993 underwater shooter on the Neo Geo, for one or two players at once. The arcade board uses a different processor, so the game was rewritten in C by following the original code and comparing it frame by frame with the arcade."
     formats:
@@ -249,7 +249,7 @@
   author: NicoKlem
   authorLink: https://kanjinan.github.io/en/
   sheet:
-    checked: 2026-12-24
+    checked: 2026-12-25
     poster: images/tracker/un-squadron-neo/cover.jpg
     summary: "Capcom's 1989 shooter on the Neo Geo, for one or two players at once. The original 68000 program runs on the Neo Geo, with the arcade board's graphics and sound redirected to Neo Geo hardware. All ten missions, the shop and the ending are in."
     formats:
@@ -297,7 +297,7 @@
   author: NicoKlem
   authorLink: https://kanjinan.github.io/en/
   sheet:
-    checked: 2026-12-24
+    checked: 2026-12-25
     poster: images/tracker/daimakaimura-neo/cover.png
     summary: "Capcom's 1988 Ghouls'n Ghosts on the Neo Geo. The original 68000 arcade program runs on the Neo Geo, with the arcade board's graphics and sound redirected to Neo Geo hardware. All six stages play through to the ending, with the full music and sound."
     formats:
@@ -322,7 +322,7 @@
       - "Still slows down in the stage 1 storm, the second half of stage 2 and the end of stage 4"
       - "In very crowded scenes, foreground objects can briefly appear behind characters"
       - "Scene changes are about twice as slow as in the arcade"
-      - "A player reports on itch.io that 1.6 resets after a few seconds on an AES with a NeoSD Pro"
+      - "Two players report on itch.io that it resets after a few seconds of play on an AES with a NeoSD"
       - "One tester saw 2.5 seconds of yellow stripes after START on a Japanese AES with NeoSD Pro"
     history:
       - version: "v1.6"
@@ -358,7 +358,7 @@
   author: NicoKlem
   authorLink: https://kanjinan.github.io/en/
   sheet:
-    checked: 2026-12-24
+    checked: 2026-12-25
     poster: images/tracker/metal-slug-enhanced/cover.png
     summary: "A hack of the first Metal Slug (1996) that adds an options menu before each game: starting weapon, infinite ammo or grenades, lives, timer, starting mission and more. With the default settings the game plays exactly like the original."
     formats:
@@ -398,7 +398,7 @@
   author: NicoKlem
   authorLink: https://kanjinan.github.io/en/
   sheet:
-    checked: 2026-12-24
+    checked: 2026-12-25
     poster: images/tracker/samurai-spirits-rpg/cover.jpg
     summary: "SNK's 1997 Samurai Shodown RPG came out only on the Neo Geo CD. This project turns it into a cartridge ROM for the MiSTer, with no loading times, and translates it fully into English, French and Spanish. Translated Neo Geo CD versions are now offered too, as a first beta."
     formats:
@@ -448,7 +448,7 @@
   author: NicoKlem
   authorLink: https://kanjinan.github.io/en/
   sheet:
-    checked: 2026-12-24
+    checked: 2026-12-25
     poster: images/tracker/burning-force-neo/cover.png
     summary: "Namco's 1989 shooter seen from behind, where Hiromi skims over the water on a flying bike, on the Neo Geo. The original program runs on the Neo Geo's 68000, with the graphics and sound code rewritten. All 21 zones, the bosses, the music and the ending are in."
     formats:
@@ -491,7 +491,7 @@
   author: NicoKlem
   authorLink: https://kanjinan.github.io/en/
   sheet:
-    checked: 2026-12-24
+    checked: 2026-12-25
     poster: images/tracker/warrior-man/cover.png
     summary: "A new pixel-art game for the Neo Geo, inspired by SNK's arcade classics. Marius or Lisa crosses Neo Geo City to rescue Marius's girlfriend Lena from the gangs, in three modes: racing, shoot 'em up and beat 'em up. In English, Spanish, French and Japanese."
     formats:
@@ -535,7 +535,7 @@
   author: NicoKlem
   authorLink: https://kanjinan.github.io/en/
   sheet:
-    checked: 2026-12-24
+    checked: 2026-12-25
     poster: images/tracker/r-type-leo-neo/cover.png
     summary: "Irem's 1992 R-Type for up to two players at once, where two satellites, the Psy Bits, replace the Force. The game is being rewritten in C for the Neo Geo, following the arcade game running in MAME. Started on 22 December 2026, it already runs from the title screen to the ending."
     works:
@@ -559,7 +559,6 @@
   original: "Devil Crash MD"
   from: "Sega Mega Drive"
   type: "Recomp / Port"
-  status: in development
   platform: Neo Geo (AES / MVS)
   link: https://kanjinan.github.io/en/games/devil-crash-neo-geo/
   itch: https://nicoklem.itch.io/devil-crash-neo-geo
@@ -567,30 +566,45 @@
   author: NicoKlem
   authorLink: https://kanjinan.github.io/en/
   sheet:
-    checked: 2026-12-24
+    checked: 2026-12-25
     poster: images/tracker/devil-crash-neo/cover.png
-    summary: "Technosoft's 1991 Mega Drive version of the infernal pinball game also known as Devil's Crush. The Mega Drive and the Neo Geo share the same processor, so the original program is kept and only the graphics, controller and sound code is rewritten. Started on 23 December 2026."
-    works:
-      - "All tables: the main one from top to bottom, the six bonus tables and the final table"
-      - "Music, sound effects, voices, fades and pause"
-      - "Opening logo, title screen, demo and the complete ending"
-    todo:
-      - "Fast scrolling at full speed"
-      - "Credits for MVS arcade cabinets"
-      - "Tests on a real console"
+    summary: "Technosoft's 1991 Mega Drive version of the infernal pinball game also known as Devil's Crush. The Mega Drive and the Neo Geo share the same processor, so the original program is kept and only the graphics, controller and sound code is rewritten. All the tables, the ending and the password system are in."
+    formats:
+      - "Ready-made zips on the author's itch.io page, one per system"
+      - "NeoSD (.neo): not confirmed yet"
+      - "MiSTer (.neo): not confirmed yet"
+      - "Darksoft: not confirmed yet"
+      - "BackBit Platinum MVS: not confirmed yet"
+      - "MAME: works"
+      - "AES console: not confirmed yet"
     controls:
       - { key: "Left", action: "Left flipper" }
-      - { key: "B", action: "Right flipper, launch the ball" }
+      - { key: "B", action: "Right flipper; hold, then let go to launch the ball" }
+      - { key: "A", action: "Shake the table" }
+      - { key: "C", action: "Confirm a letter (passwords and initials)" }
+      - { key: "START", action: "Start the game, and pause" }
+    controlNotes:
+      - "MVS: insert a coin first; one credit buys one game. The service button and free play work too"
+    tips:
+      - title: "Keep your score"
+        text: "High scores are lost when the console is switched off, so write down the password shown at the end of the game."
+    changes:
+      - "MVS credits are added by the port"
+      - "The music is mono and, unlike the original, keeps playing during the voices"
     known:
-      - "Slows down during fast scrolling, to between 70 and 95 % of Mega Drive speed"
-      - "The music is mono; loading takes longer than on the Mega Drive"
-      - "Display glitches on MiSTer; two-player games not tested yet"
+      - "Runs at 98 % of Mega Drive speed on average in the author's tests; the top of the main table is the heaviest part, at 95 %"
+      - "Bonus tables take a little longer to load than on the Mega Drive"
+      - "Two-player games not tested yet; 1.0 has not been tried on MiSTer or a real console yet"
+    history:
+      - version: "v1.0"
+        date: 2026-12-24
+        notes:
+          - "First release: the main table, the six bonus tables, the final table and the ending, with music, sound effects, voices and MVS credits"
 - id: dragon-breed-neo
   name: "Dragon Breed Neo"
   original: "Dragon Breed"
   from: "Irem M81 arcade"
   type: "Recomp / Port"
-  status: in development
   platform: Neo Geo (AES / MVS)
   link: https://kanjinan.github.io/en/games/dragon-breed-neo-geo/
   itch: https://nicoklem.itch.io/dragon-breed-neo-geo
@@ -598,26 +612,41 @@
   author: NicoKlem
   authorLink: https://kanjinan.github.io/en/
   sheet:
-    checked: 2026-12-24
+    checked: 2026-12-25
     poster: images/tracker/dragon-breed-neo/cover.png
-    summary: "Irem's 1989 shooter where you ride a dragon whose long body is both weapon and shield. The arcade program, written for an NEC V30, is translated instruction by instruction into Neo Geo code. Started on 22 December 2026, and the complete game already runs."
-    works:
-      - "All six stages and bosses, the second loop, the ending, name entry and the ranking"
-      - "Backgrounds, sprites, colours, music and sound effects"
-      - "Two players taking turns, as on the arcade"
-    todo:
-      - "How far the player can move on the Neo Geo's narrower screen"
-      - "Game settings and high score saving"
-      - "Polish on the title screen and the ending"
-      - "Tests on real hardware and MiSTer"
+    summary: "Irem's 1989 shooter where you ride a dragon whose long body is both weapon and shield. The arcade program, written for an NEC V30, is translated instruction by instruction into Neo Geo code. The complete game is in: all six stages, the second loop and the ending."
+    formats:
+      - "Ready-made zips on the author's itch.io page, one per system"
+      - "NeoSD (.neo): not confirmed yet"
+      - "MiSTer (.neo): not confirmed yet"
+      - "Darksoft: not confirmed yet"
+      - "BackBit Platinum MVS: not confirmed yet"
+      - "MAME: works"
+      - "AES console: not confirmed yet"
     controls:
       - { key: "A / B", action: "The arcade cabinet's two buttons" }
       - { key: "SELECT", action: "Insert a coin" }
-      - { key: "START", action: "Play" }
+      - { key: "START", action: "Play, then pause" }
+    controlNotes:
+      - "Two players take turns, as on the arcade"
+    optionNotes:
+      - "Press D on the title screen, with no credit in, to open the options"
+      - "MVS: the same settings are in the BIOS menu"
+    options:
+      - "Lives, difficulty, starting stage, continue, demo sounds, free play"
+    changes:
+      - "The Neo Geo shows a window of the arcade's larger picture, not shrunk; the player can't leave the visible part"
+      - "The score display is kept away from the screen edges for CRT TVs"
+      - "High scores are saved on MVS"
     known:
       - "The edges of the arcade picture are cropped"
-      - "Some text, such as STAGE CLEARED, shows in front of the dragon instead of behind it"
-      - "Only run in MAME so far"
+      - "AES: high scores are lost when the console is switched off"
+      - "Only run in MAME so far; no reports from real hardware or MiSTer yet"
+    history:
+      - version: "v1.0"
+        date: 2026-12-24
+        notes:
+          - "First release: all six stages over two loops, the bosses, the ending, music and sound effects, two players taking turns, pause, options and high scores saved on MVS"
 - id: dragon-ball-advanced-adventure-neo
   name: "Dragon Ball Advanced Adventure Neo"
   original: "Dragon Ball: Advanced Adventure"
@@ -631,7 +660,7 @@
   author: NicoKlem
   authorLink: https://kanjinan.github.io/en/
   sheet:
-    checked: 2026-12-24
+    checked: 2026-12-25
     poster: images/tracker/dragon-ball-advanced-adventure-neo/cover.png
     summary: "Banpresto's 2004 Game Boy Advance platformer about Goku as a child, up to the showdown with Piccolo. The game is rewritten in C, with its stages, sprites and texts converted from the cartridge. Started on 15 December 2026. MVS only: it needs the arcade board's backup memory, which an AES doesn't have."
     works:
@@ -661,7 +690,7 @@
   author: NicoKlem
   authorLink: https://kanjinan.github.io/en/
   sheet:
-    checked: 2026-12-24
+    checked: 2026-12-25
     poster: images/tracker/demon-front-neo/cover.png
     summary: "IGS's 2002 run and gun, with four heroes who each have an animal companion. The arcade game runs on a protected ARM processor, so its code was decoded and rewritten in C for the Neo Geo, with graphics, levels and sounds converted from the original."
     works:
@@ -696,7 +725,7 @@
   author: NicoKlem
   authorLink: https://kanjinan.github.io/en/
   sheet:
-    checked: 2026-12-24
+    checked: 2026-12-25
     poster: images/tracker/cosmic-cop-neo/cover.png
     summary: "Irem's 1991 shooter (Armed Police Unit Gallop in Japan), where the scenery scrolls faster the further right you fly. The game is rewritten in C, with its behaviour taken from the arcade program. Started on 11 December 2026."
     works:
@@ -728,7 +757,7 @@
   author: NicoKlem
   authorLink: https://kanjinan.github.io/en/
   sheet:
-    checked: 2026-12-24
+    checked: 2026-12-25
     poster: images/tracker/undercover-cops-neo/cover.png
     summary: "Irem's 1992 beat 'em up on the Neo Geo, rewritten in C. The aim is accuracy: backgrounds, animations, enemy behaviour and damage are read from the arcade program and checked frame by frame, not recreated by eye."
     works:
@@ -875,7 +904,7 @@
   author: "BenDk97"
   authorLink: "https://bendk97.itch.io/"
   sheet:
-    checked: 2026-12-24
+    checked: 2026-12-25
     poster: "images/tracker/blazing-star-plusplus/cover.png"
     summary:
       "Yumekobo's 1998 Neo Geo shooter with about two thirds of its slowdown taken out. The graphics, sound, difficulty
@@ -923,7 +952,7 @@
   author: "BenDk97"
   authorLink: "https://bendk97.itch.io/"
   sheet:
-    checked: 2026-12-24
+    checked: 2026-12-25
     poster: "images/tracker/caveman-ninja-neo/cover.png"
     summary:
       "Data East's 1991 caveman platformer, ported to the Neo Geo cartridge systems and the Neo Geo CD. The original
@@ -995,7 +1024,7 @@
   author: "BenDk97"
   authorLink: "https://bendk97.itch.io/"
   sheet:
-    checked: 2026-12-24
+    checked: 2026-12-25
     poster: "images/tracker/cosmo-gang-neo/cover.png"
     summary:
       "Namco's 1991 arcade shooter, ported to the Neo Geo cartridge systems and the Neo Geo CD. The original 68000
@@ -1058,7 +1087,7 @@
   author: "BenDk97"
   authorLink: "https://bendk97.itch.io/"
   sheet:
-    checked: 2026-12-24
+    checked: 2026-12-25
     poster: "images/tracker/knights-of-the-round-neo/cover.png"
     summary:
       "Capcom's 1991 medieval beat 'em up, ported to the Neo Geo. The original 68000 game code runs on the Neo Geo's own
@@ -1149,7 +1178,7 @@
   author: "BenDk97"
   authorLink: "https://bendk97.itch.io/"
   sheet:
-    checked: 2026-12-24
+    checked: 2026-12-25
     poster: "images/tracker/last-resort-plusplus/cover.png"
     summary: "SNK's 1992 Neo Geo shooter, changed so that most of its slowdown is gone. The game, graphics, sound and difficulty stay the same; it just holds its speed when the screen gets busy. The author has tested it in Geolith and MAME and asks for reports from real hardware."
     formats:
@@ -1194,7 +1223,7 @@
   author: "BenDk97"
   authorLink: "https://bendk97.itch.io/"
   sheet:
-    checked: 2026-12-24
+    checked: 2026-12-25
     poster: "images/tracker/mystic-riders-neo/cover.png"
     summary: "Irem's 1992 horizontal shooter (Gun Hohki in Japan), where two young wizards on brooms fight ghosts, gargoyles and dragons, on the Neo Geo and the Neo Geo CD. It is not emulation: the arcade's NEC V33 code is translated to 68000 and runs on the Neo Geo's own CPU, with sprites, backgrounds and sound rebuilt for the Neo Geo. The whole game can be played from the first stage to the ending, though the busiest scenes run a little slower and less smoothly than the arcade."
     formats:
@@ -1237,10 +1266,17 @@
       - title: "Slower in busy scenes"
         text: "The Neo Geo's CPU is much slower than the arcade board's. In the busiest scenes the picture is less smooth and the game slows down a little, often at the same places where the arcade slows down too. Most of the time it runs at full speed."
       - "In the turtle boss fight the shell can lag a few frames behind the neck and legs"
+      - "In busy scenes a big moving object, such as the stars of the charged shot, can look cut in two for an instant"
       - "Neo Geo CD: music stops at the end of a fade-out instead of fading"
       - title: "Uneven motion when busy"
-        text: "When the game is busy, it keeps the arcade's speed but some frames stay on screen twice as long as others, so motion looks jerky. The author says in the comments he is working on a smoother version."
+        text: "When the game is busy, it keeps the arcade's speed but some frames stay on screen twice as long as others, so motion looks jerky. Version 2.2.0 made the scenery much smoother."
     history:
+      - version: "2.2.0"
+        date: 2026-12-24
+        notes:
+          - "The scenery scrolls smoothly in all 6 stages: about 50 pictures a second instead of 15"
+          - "The giant serpents move more smoothly"
+          - "In return, the characters lose a few pictures per second in the busiest scenes, and the game is up to 1.5 % slower"
       - version: "2.1.1"
         date: 2026-12-14
         notes:
@@ -1286,35 +1322,54 @@
   author: "BenDk97"
   authorLink: "https://bendk97.itch.io/"
   sheet:
-    checked: 2026-12-24
+    checked: 2026-12-25
     poster: "images/tracker/outrun-neo/cover.png"
-    summary: "Sega's 1986 racing game on an unmodified Neo Geo, with no extra chips or RAM on the cartridge; the page calls it a work in progress. The original arcade program runs on the Neo Geo's 68000, and everything the arcade did with special hardware (the road, sprite scaling) is rebuilt in software. The whole game works in MAME, but it has not been tested on real hardware yet."
+    summary: "Sega's 1986 racing game on an unmodified Neo Geo, with no extra chips or RAM on the cartridge; the page calls it a work in progress. The original arcade program runs the game on the Neo Geo's 68000; since version 2.0 the road and the scenery are prepared in advance and drawn with sprites, which makes them much smoother. The whole game works in MAME, but it has not been tested on real hardware yet."
     formats:
       - "MAME: its own package"
       - "NeoSD and MiSTer: a .neo file"
       - "DarkSoft: its own package"
-      - "BackBit: its own package (a fixed BackBit build)"
-      - "One cartridge for AES and MVS. It fits in the 64 KB work RAM of a stock AES while keeping the road and the 60 fps display"
+      - "BackBit: an outrunng folder to copy to the SD card; don't zip it"
+      - "One cartridge for AES and MVS, on a standard console with no extra RAM"
       - "MiSTer: the author says in the comments that the cartridge is 88 MB (64 MB of it graphics), so the Neo Geo core needs a 128 MB SDRAM module; with 32 or 64 MB the sprite graphics come out garbled"
       - "Only tested in MAME so far; the author asks for reports from consoles and flash cartridges"
+    controls:
+      - { key: "Left / right", action: "Steer; choose the transmission and the music" }
+      - { key: "A", action: "Accelerate" }
+      - { key: "B", action: "Brake" }
+      - { key: "C / D", action: "Low gear / high gear (manual transmission)" }
+      - { key: "START", action: "Start, and confirm the transmission and the music" }
+      - { key: "Coin", action: "Coin slot on MVS, your coin key in MAME; on AES, START is enough" }
     changes:
-      - title: "The road in software"
-        text: "The arcade has a road chip and the Neo Geo doesn't. The road is drawn line by line with sprites, by code generated on the fly and run while the picture is drawn."
-      - title: "Sprite scaling"
-        text: "The arcade scales sprites freely. The port converts them live into chains of Neo Geo sprites."
-      - title: "Backgrounds and colours as on the arcade"
-        text: "All 15 stages with their palettes and sky fades, plus the course map at the end of a game."
+      - title: "Road and scenery prepared in advance"
+        text: "The arcade has a road chip and freely scaling sprites; the Neo Geo has neither. The road and the scenery are worked out beforehand and shown with Neo Geo sprites. Versions 1.0.x did this live, which was slower."
       - title: "Arcade sound on the YM2610"
         text: "Music, effects, voices and engine come from the arcade's own sound data, played on the Neo Geo's sound chip."
-      - "Complete in MAME: attract mode, music select, all 15 stages and 5 routes, the 5 goals and their endings, the course map, the score table and name entry"
+      - "Complete in MAME: attract mode, music select, automatic or manual transmission, all 15 stages, the 5 goals and their endings, the course map, the score table and name entry"
     known:
-      - "The road data is refreshed 10 to 15 times a second, while the display stays at 60 fps"
-      - title: "Thinner crowds"
-        text: "The crowds at the start and the goal are about half as dense as on the arcade, because the Neo Geo can show only 96 sprites on one line."
-      - "Some sprites tear for one frame under the stone arches in stage 2"
-      - "The music is mono, and the engine and traffic sounds are approximations"
+      - "The road is drawn up to 20 times a second, against 30 on the arcade; the car's speed is the same"
+      - "In the busiest places a far piece of scenery can be missing for an instant, because the Neo Geo can show only 96 sprites on one line"
+      - "Far off the road, the nearest flower beds and the near sea are missing, the clouds of stage 3 have holes, and the picture is less smooth"
+      - "Traffic cars are drawn in front of cliffs and bushes close to you"
+      - "In the attract mode, the demo cuts from one landscape to the next instead of blending them"
       - "Not tested on real hardware yet"
     history:
+      - version: "2.0.2"
+        date: 2026-12-24
+        notes:
+          - "Fewer hitches in the heavy places"
+          - "Far flowers no longer stand on the road at the top of hills; the road no longer jumps on the first crest of Gateway"
+      - version: "2.0.1"
+        date: 2026-12-24
+        notes:
+          - "Houses, trees and cliffs are no longer cut when you are off the road; missing palm trees and signs in stage 1 are back"
+          - "The missing pictures in accidents are there"
+      - version: "2.0.0"
+        date: 2026-12-24
+        notes:
+          - "Road, hills and scenery rebuilt from scratch: 17 to 20 road pictures a second instead of 5 to 8"
+          - "The bends push the car outwards, as on the arcade; no more crashes against cars that aren't there"
+          - "The engine sound no longer breaks up during a race"
       - version: "1.0.4"
         date: 2026-12-06
       - version: "1.0.3"
@@ -1338,7 +1393,7 @@
   author: "BenDk97"
   authorLink: "https://bendk97.itch.io/"
   sheet:
-    checked: 2026-12-24
+    checked: 2026-12-25
     poster: "images/tracker/pole-position-2-neo/cover.png"
     summary: "Namco's 1983 Formula 1 racer on the Neo Geo and the Neo Geo CD: qualify against the clock, then race on Fuji, Test, Seaside or Suzuka. It is not emulation: the arcade's Z80 and Z8002 code is translated to 68000 and runs on the Neo Geo's CPU, with the road, sprites and sound rebuilt for the Neo Geo. It adds a widescreen picture, optional redrawn graphics, a Japanese mode, saved records and an options menu."
     formats:
@@ -1417,7 +1472,7 @@
   authorLink: "https://bendk97.itch.io/"
   thumb: "images/tracker/psycho-soldier-neo/cover.png"
   sheet:
-    checked: 2026-12-24
+    checked: 2026-12-25
     poster: "images/tracker/psycho-soldier-neo/cover.png"
     summary: "SNK's 1987 arcade action game, with its sung theme song, as a Neo Geo cartridge and a Neo Geo CD disc. The arcade program itself runs on the Neo Geo's 68000, while graphics, text, colours and sound were rebuilt for the Neo Geo; it is based on the Japanese version, so the song is sung in Japanese. Version 1.0.0 was called the final version, with two small updates since."
     formats:
@@ -1488,7 +1543,7 @@
   authorLink: "https://bendk97.itch.io/"
   thumb: "images/tracker/pulirula-neo/cover.png"
   sheet:
-    checked: 2026-12-24
+    checked: 2026-12-25
     poster: "images/tracker/pulirula-neo/cover.png"
     summary: "Taito's odd and colourful 1991 beat 'em up as a Neo Geo cartridge, for one or two players. The arcade program runs on the Neo Geo's 68000, with graphics, text, colours and sound rebuilt for the Neo Geo. Version 1.0.0 is the final release; it was tested in MAME and Geolith, and the author asks for reports from real hardware."
     formats:
@@ -1550,7 +1605,7 @@
   authorLink: "https://bendk97.itch.io/"
   thumb: "images/tracker/r-type-neo/cover.png"
   sheet:
-    checked: 2026-12-24
+    checked: 2026-12-25
     poster: "images/tracker/r-type-neo/cover.png"
     summary: "Irem's 1987 arcade shooter on the Neo Geo, as a cartridge and a Neo Geo CD disc. The arcade program was translated instruction by instruction from the NEC V30 to the Neo Geo's 68000, so the game logic is the arcade's own. The author compared tens of thousands of frames across all 8 stages with the arcade board running in MAME and found them identical byte for byte."
     formats:
@@ -1635,7 +1690,7 @@
   authorLink: "https://bendk97.itch.io/"
   thumb: "images/tracker/rastan-neo/cover.png"
   sheet:
-    checked: 2026-12-24
+    checked: 2026-12-25
     poster: "images/tracker/rastan-neo/cover.png"
     summary: "Taito's 1987 sword-and-sorcery action game as a Neo Geo cartridge, with Neo Geo CD images among the downloads too. The arcade program runs on the Neo Geo's 68000, with graphics, text, colours and sound rebuilt for the Neo Geo. It was tested in MAME and Geolith, the author asks for reports from real hardware, and the page lists the project as still in development."
     formats:
@@ -1727,7 +1782,7 @@
   author: "BenDk97"
   authorLink: "https://bendk97.itch.io/"
   sheet:
-    checked: 2026-12-24
+    checked: 2026-12-25
     poster: "images/tracker/shadow-of-the-beast-neo/cover.png"
     summary: >-
       Psygnosis' 1989 Amiga game, known for its 13 parallax layers, on the Neo Geo cartridge (MVS and AES) and the Neo Geo CD.
@@ -1820,7 +1875,7 @@
   author: "BenDk97"
   authorLink: "https://bendk97.itch.io/"
   sheet:
-    checked: 2026-12-24
+    checked: 2026-12-25
     poster: "images/tracker/snow-bros-neo/cover.png"
     summary: >-
       Toaplan's 1990 arcade game on the Neo Geo cartridge (MVS and AES) and the Neo Geo CD. The original 68000 code is
@@ -1876,7 +1931,7 @@
   author: "BenDk97"
   authorLink: "https://bendk97.itch.io/"
   sheet:
-    checked: 2026-12-24
+    checked: 2026-12-25
     poster: "images/tracker/sunset-riders-neo/cover.png"
     summary: >-
       Konami's 1991 western run-and-gun on the Neo Geo cartridge (MVS and AES) and the Neo Geo CD. The original 68000 game
@@ -1971,7 +2026,7 @@
   author: "BenDk97"
   authorLink: "https://bendk97.itch.io/"
   sheet:
-    checked: 2026-12-24
+    checked: 2026-12-25
     poster: "images/tracker/tumble-pop-neo/cover.png"
     summary: >-
       Data East's 1991 single-screen game, where two monster hunters suck up enemies with vacuum packs and fire them back
@@ -2032,7 +2087,7 @@
   author: "BenDk97"
   authorLink: "https://bendk97.itch.io/"
   sheet:
-    checked: 2026-12-24
+    checked: 2026-12-25
     poster: "images/tracker/another-world-neo/cover.png"
     summary: "Éric Chahi's 1991 cinematic adventure (Out of This World in the USA) on a Neo Geo cartridge. The original game engine runs on the Neo Geo's 68000, with the polygons turned into sprites and the painted backgrounds of the 3DO version. The whole game can be played to the ending, and a tester has finished it on a real MVS cabinet."
     formats:
@@ -2081,7 +2136,7 @@
   author: "BenDk97"
   authorLink: "https://bendk97.itch.io/"
   sheet:
-    checked: 2026-12-24
+    checked: 2026-12-25
     poster: "images/tracker/dragons-lair-neo/cover.png"
     summary: "The 1983 LaserDisc game, Don Bluth's cartoon you play, on a Neo Geo cartridge. Almost 20 minutes of animation are stored in the cartridge as sprite graphics, with the sound of the disc, every scene, every death and the ending. Played from start to finish in MAME; the author asks for reports from real hardware."
     formats:
@@ -2135,21 +2190,21 @@
   original: "NBA Jam"
   from: "Midway arcade"
   type: "Recomp / Port"
-  status: in development
   platform: "Neo Geo (AES / MVS)"
   link: "https://bendk97.itch.io/nba-jam-neo-geo"
   thumb: "images/tracker/nba-jam-neo/cover.png"
   author: "BenDk97"
   authorLink: "https://bendk97.itch.io/"
   sheet:
-    checked: 2026-12-24
+    checked: 2026-12-25
     poster: "images/tracker/nba-jam-neo/cover.png"
-    summary: "Midway's 1993 two-on-two basketball game on the Neo Geo, for one or two players. The arcade program is translated into code for the Neo Geo's 68000, with the court, players, crowd and menus rebuilt from the arcade graphics. The page is online, but only a licence file can be downloaded so far, not the game."
-    works:
-      - "Whole matches against the computer or a second player, with the arcade's game logic and speed"
-      - "All 27 teams with their players and ratings"
-      - "The halftime report with its 18 filmed clips, statistics, match-up screens, rankings and demo matches"
-      - "Players that grow and shrink with distance, and the big zooms between scenes"
+    summary: "Midway's 1993 two-on-two basketball game on the Neo Geo, for one or two players. The arcade program is translated into code for the Neo Geo's 68000, with the court, players, crowd and menus rebuilt from the arcade graphics. The game logic matches the arcade board step by step in the author's tests."
+    formats:
+      - "MAME: roms/neogeo/nbajamng.zip and its hash entry (or a full neogeo.xml); run mame neogeo nbajamng"
+      - "NeoSD / MiSTer: a single .neo file"
+      - "DarkSoft: a nbajamng folder, ready for a homebrew slot"
+      - "BackBit: a nbajamng folder, to copy as it is"
+      - "Each package has a README with install steps"
     controls:
       - { key: "Stick", action: "Move" }
       - { key: "A", action: "Shoot, or block without the ball" }
@@ -2157,6 +2212,11 @@
       - { key: "C", action: "Turbo" }
       - { key: "START", action: "Join in" }
       - { key: "Coin", action: "Coin slot on MVS, SELECT on AES, the coin key in MAME" }
+    controlNotes:
+      - "As on the arcade: 2 credits to start, 2 to continue, 8 for a whole match"
+      - "Enter your initials and birthday and the game keeps your wins, rank and beaten teams: in the cabinet's memory on MVS, on a memory card on AES"
+    dip:
+      intro: "On MVS, the settings are in the BIOS soft DIP menu: demo sound, difficulty, game timer, player heads, CPU assist and free play."
     tips:
       - title: "Dunks and shots"
         text: "Turbo and shoot near the basket for a dunk. For a jump shot, let go of the button at the top of the jump."
@@ -2165,7 +2225,27 @@
     changes:
       - "The Neo Geo's picture is smaller than the arcade's, so you see a little less of the court and the view follows the ball"
       - "Two players at most, as on the two-player cabinet"
-      - "Same speed as the arcade, with fewer pictures per second; the crowd stays still when the screen is very busy"
+      - "Same speed as the arcade, with a few pictures per second less: about 47 against 55 in the author's test match"
+      - "Some pieces of music loop sooner"
+    known:
+      - "The crowd stays still when the screen is very busy"
+      - "Tested in MAME and Geolith only; not on a real console yet"
+    history:
+      - version: "0.2.2"
+        date: 2026-12-24
+        notes:
+          - "The title screen shows the right version number; the game is the same as 0.2.1"
+      - version: "0.2.1"
+        date: 2026-12-24
+        notes:
+          - "Much smoother matches: the picture changes about twice as often as in 0.1.0 (work started in 0.2.0)"
+          - "Some texts no longer look slightly shrunk after the zoom that starts a match"
+      - version: "0.2.0"
+        date: 2026-12-24
+      - version: "0.1.0"
+        date: 2026-12-24
+        notes:
+          - "First release"
 
 # shinobiz72.itch.io (ShinobiZ)
 - id: wonder-boy-neo
@@ -4324,7 +4404,7 @@
   author: "BenDk97"
   authorLink: "https://bendk97.itch.io/"
   sheet:
-    checked: 2026-12-24
+    checked: 2026-12-25
     archive: "https://web.archive.org/web/20261213090047/https://bendk97.itch.io/ninja-gaiden-neo-geo"
     poster: "images/tracker/ninja-gaiden-neo/cover.png"
     summary:
@@ -4388,6 +4468,10 @@
       - "AES: credits are added with SELECT"
       - "Added by the port: a BenDk97 intro, the secret menu and the MVS soft DIP settings"
     history:
+      - version: "1.0.7"
+        date: 2026-12-24
+        notes:
+          - "Neo Geo CD: the Japanese title logo no longer shows missing parts on a real console"
       - version: "1.0.6"
         date: 2026-12-23
         notes:
