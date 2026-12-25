@@ -4,7 +4,7 @@ blurb: Konami's 1990 arcade shooter Parodius Da!, translated to run on the Neo G
 platform: Neo Geo (AES / MVS)
 source: Konami arcade, 1990 (MAME set parodius)
 genre: Shoot 'em up
-status: beta2
+status: "0.9"
 order: 5
 origin: Konami arcade
 released: true
@@ -26,13 +26,13 @@ sound effects were recorded from the arcade sound board and play on the Neo Geo'
 
 ## Status
 
-- Beta 2. The whole game (every stage, boss and the ending) was tested in MAME against the arcade original.
+- Version 0.9. The whole game (every stage, boss and the ending) was tested in MAME against the arcade original.
 - Not yet tested on real hardware. Reports are welcome: your hardware, BIOS, what happened, a phone video.
 - Cartridge (AES / MVS) first. A Neo Geo CD version is planned after that.
 
 ## Build it yourself
 
-The builder on this page makes beta2 from your own `parodius.zip` (MAME), in your browser. The game and graphics are identical to
+The builder on this page makes version 0.9 from your own `parodius.zip` (MAME), in your browser. The game and graphics are identical to
 the release. The music and sound effects are recorded from your ROM with the same cuts as the release.
 
 ## Controls
@@ -41,8 +41,8 @@ A: shoot · B: missile · C or D: power-up · START: start
 
 ## Known issues
 
-- Stages 7-10 run at arcade speed, stages 1-6 are 1-7 % slower; slowest at the big ship in stage 5 (17 %).
-- In busy scenes the sprites move in larger steps than on the arcade.
+- Very busy moments can still run a little slower than the arcade.
+- In busy scenes of stages 1, 2 and 5 the sprites move in larger steps than on the arcade.
 - At scene changes (a new stage, a story panel) some colours can appear 1-3 frames late.
 - A few sprites can show in front of or behind another sprite in the wrong order where they overlap.
 

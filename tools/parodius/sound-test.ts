@@ -1,4 +1,4 @@
-// Node test of the JS sound build: recordings (record-all.mjs: cXX.wav + cXX.cue) -> V-ROM, compared with the release's V-ROM (the same in beta1 and beta2).
+// Node test of the JS sound build: recordings (record-all.mjs: cXX.wav + cXX.cue) -> V-ROM, compared with the release's V-ROM (the same in beta1, beta2 and 0.9).
 //   bundle: npx esbuild tools/parodius/sound-test.ts --bundle --platform=node --format=esm --outfile=<scratch>/sound-test.mjs
 //   run: node <scratch>/sound-test.mjs <recordings dir> [release pdx-v1.v1] [out.bin]
 import { readFileSync, writeFileSync } from 'node:fs';
