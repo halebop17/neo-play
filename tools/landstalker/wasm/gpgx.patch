@@ -1,0 +1,18 @@
+diff --git a/core/vdp_ctrl.c b/core/vdp_ctrl.c
+--- a/core/vdp_ctrl.c
++++ b/core/vdp_ctrl.c
+@@ -3088,12 +3088,14 @@ static void vdp_dma_68k_ext(unsigned int length)
+ }
+ 
+ /* DMA from 68K bus: $800000-$FFFFFF (internal area) except I/O area */
++extern void mdrun_dma(unsigned int src, unsigned int bytes);
+ static void vdp_dma_68k_ram(unsigned int length)
+ {
+   uint16 data;
+ 
+   /* 68k bus source address */
+   uint32 source = (reg[23] << 17) | (dma_src << 1);
++  mdrun_dma(source, length*2);
+ 
+   do
+   {
