@@ -9,6 +9,7 @@ const day = (date: Date) => date.toLocaleDateString('en-GB', { day: 'numeric', m
 const types = [...new Set(rows.map((r) => r.type))].sort();
 /** "itch.io", "GitHub", … the site a project's own page is on. */
 function linkLabel(r: TrackerRow) {
+  if (r.link.startsWith('/')) return 'neo-play';          // an own game without an itch.io page: its page here
   const host = new URL(r.link).hostname.replace(/^www\./, '');
   if (host.endsWith('itch.io')) return 'itch.io';
   if (host === 'github.com') return 'GitHub';

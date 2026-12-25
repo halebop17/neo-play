@@ -1,0 +1,36 @@
+diff --git a/core/m68k/m68kcpu.h b/core/m68k/m68kcpu.h
+index 3bf06e8..2560d36 100644
+--- a/core/m68k/m68kcpu.h
++++ b/core/m68k/m68kcpu.h
+@@ -538,9 +538,9 @@
+ #define m68ki_read_imm_8() MASK_OUT_ABOVE_8(m68ki_read_imm_16())
+ 
+ /* Map PC-relative reads */
+-#define m68ki_read_pcrel_8(A) m68k_read_pcrelative_8(A)
+-#define m68ki_read_pcrel_16(A) m68k_read_pcrelative_16(A)
+-#define m68ki_read_pcrel_32(A) m68k_read_pcrelative_32(A)
++#define m68ki_read_pcrel_8(A) m68ki_read_8(A)
++#define m68ki_read_pcrel_16(A) m68ki_read_16(A)
++#define m68ki_read_pcrel_32(A) m68ki_read_32(A)
+ 
+ 
+ /* ======================================================================== */
+diff --git a/core/vdp_ctrl.c b/core/vdp_ctrl.c
+index b321afc..0aaa792 100644
+--- a/core/vdp_ctrl.c
++++ b/core/vdp_ctrl.c
+@@ -3088,12 +3088,14 @@ static void vdp_dma_68k_ext(unsigned int length)
+ }
+ 
+ /* DMA from 68K bus: $800000-$FFFFFF (internal area) except I/O area */
++extern void mdrun_dma(unsigned int src, unsigned int bytes);
+ static void vdp_dma_68k_ram(unsigned int length)
+ {
+   uint16 data;
+ 
+   /* 68k bus source address */
+   uint32 source = (reg[23] << 17) | (dma_src << 1);
++  mdrun_dma(source, length*2);
+ 
+   do
+   {
