@@ -23,7 +23,8 @@ The Mega Drive and the Neo Geo have the same main processor, so the original pro
 New code redraws the picture with the Neo Geo hardware every frame. All the music and sound effects were
 recorded from the game's own sound program and play on the Neo Geo's sound chip.
 
-The game is saved on a Neo Geo memory card.
+The game saves to the Neo Geo memory card. Each saved game takes only 192 bytes (3 blocks), so both save slots together need less
+than 0.4 KB and fit easily on a standard 2 KB card. Without a card a saved game is lost when you switch the console off.
 
 ## Status
 
