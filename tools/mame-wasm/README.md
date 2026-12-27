@@ -20,6 +20,15 @@ program in MAME, exactly as the release tools do with `mame -wavwrite` on the de
 | Parodius | `pdxrec` | `src/mame/konami/parodius.cpp` | the same from run to run; against the desktop captures of the beta1 release: 123 of 140 recordings identical, the rest differ by 1 LSB in a few hundred samples (float rounding). The release mixes both channels (the music is stereo) |
 | (tests) | `ngcdrec` | `src/mame/snk/neogeocd.cpp` | not on the site: runs built Neo Geo CD discs off-screen under Node (tools/neo-ghouls/ngcdrun.mjs) |
 
+## Building a new recorder
+
+MAME's build fails in a path with spaces, also through a link. The finished `.js`/`.wasm` recorders run from anywhere, so
+`~/mame-wasm` may be a link to another drive. If that drive has spaces in its name, build in a temporary folder:
+
+1. `./build.sh <subtarget> <driver source> ~/mame-build-tmp` (it downloads MAME into that folder first)
+2. copy the new `.js` and `.wasm` from `~/mame-build-tmp` to `~/mame-wasm`
+3. delete `~/mame-build-tmp`
+
 ## License
 
 MAME is distributed under the GPL-2.0-or-later. Source: https://github.com/mamedev/mame/tree/mame0289 plus

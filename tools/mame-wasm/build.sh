@@ -4,7 +4,7 @@
 #   ./build.sh <subtarget> <driver source> [mame dir]
 #   e.g. ./build.sh fzrec src/mame/sega/segas16a.cpp
 # Needs emscripten (brew install emscripten). MAME's build does not work in a path with spaces,
-# so the source lives in ~/mame-wasm by default. Output: <mame dir>/<subtarget>.js + .wasm
+# so the source lives in ~/mame-wasm by default; if that is a link to such a path, pass another [mame dir] (README.md). Output: <mame dir>/<subtarget>.js + .wasm
 set -e
 SUB=$1; SRC=$2; MAME=${3:-$HOME/mame-wasm}
 HERE=${0:A:h}
