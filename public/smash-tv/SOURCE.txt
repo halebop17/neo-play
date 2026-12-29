@@ -1,0 +1,8 @@
+as, ld, nm, objcopy, objdump (.js, .wasm): GNU binutils 2.44 (https://ftp.gnu.org/gnu/binutils/binutils-2.44.tar.xz) for m68k ELF, unchanged,
+compiled to WebAssembly. Free software under the GNU General Public License, version 3 or later (https://www.gnu.org/licenses/gpl-3.0.html).
+
+dis (.js, .wasm): the TMS34010 disassembler of MAME 0.289 (src/devices/cpu/tms34010/34010dsm.cpp, https://github.com/mamedev/mame),
+BSD-3-Clause, copyright Zsolt Vasvari.
+
+Build scripts and our own small additions: https://github.com/halebop17/neo-play/tree/main/tools/smash-tv/wasm
+No ROM data is in this folder: the builder runs these tools on the player's own files, in the player's browser.

@@ -1,9 +1,11 @@
 // MAME (WebAssembly, batch build: tools/mame-wasm) in a worker: runs a machine with a Lua script and returns MAME's -wavwrite recording.
 // A classic worker, because the emscripten loader is a plain script (importScripts). The .wasm is compiled once per worker.
-//   in:  {init: {js, wasm}}  then  {id, set, zip, lua, env, files?, args?, channel?}
+//   in:  {init: {js, wasm}}  then  {id, set, zip, lua, env, files?, args?, channel?, read?}
 //        zip: the romset as bytes (as /roms/<set>.zip); env: variables the Lua script reads; files: more files {path: bytes} (e.g. a disk
-//        image); args: more MAME arguments (e.g. ['-flop1', '/disk.dim']); channel: return only this channel of the recording
-//   out: {id, wav, log} or, with channel, {id, pcm (Int16Array, 48 kHz), log (the script's printed lines)}; or {id, error}
+//        image); args: more MAME arguments (e.g. ['-flop1', '/disk.dim']); channel: return only this channel of the recording;
+//        read: files the script writes, to be returned too
+//   out: {id, wav, log} or, with channel, {id, pcm (Int16Array, 48 kHz), log (the script's printed lines)}, each with files
+//        {path: bytes} if read was given; or {id, error}
 let compiled;
 
 function init({ js, wasm }) {
@@ -15,7 +17,7 @@ function init({ js, wasm }) {
     }).then((b) => WebAssembly.compile(b)));
 }
 
-async function record({ set, zip, lua, env, files, args, channel }) {
+async function record({ set, zip, lua, env, files, args, channel, read }) {
   const module = await compiled;
   const log = [];
   // emscripten waits for done() forever: a failed instantiation (out of memory, often on phones) must fail the job instead
@@ -50,9 +52,10 @@ async function record({ set, zip, lua, env, files, args, channel }) {
   } catch {
     throw new Error(`MAME made no recording: ${log.slice(-5).join(' / ')}`);
   }
-  if (channel === undefined) return { wav, log };
+  const extra = read && { files: Object.fromEntries(read.map((p) => [p, M.FS.readFile(p)])) };
+  if (channel === undefined) return { wav, log, ...extra };
   M.FS.unlink('/rec.wav');
-  return { pcm: oneChannel(wav, channel), log };
+  return { pcm: oneChannel(wav, channel), log, ...extra };
 }
 
 // one channel of a 16-bit PCM WAV
