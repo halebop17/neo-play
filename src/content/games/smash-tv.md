@@ -4,7 +4,7 @@ blurb: Williams' 1990 arena shooter, with the arcade program translated to run o
 platform: Neo Geo CD
 source: Williams arcade, 1990 (MAME set smashtv5)
 genre: Arena shooter
-status: "Beta 1"
+status: beta2
 order: 7
 origin: Williams arcade
 released: true
@@ -41,7 +41,7 @@ Neo Geo's smaller screen. The music is the arcade's, played as CD audio. The eff
 
 ## Build it yourself
 
-The builder on this page makes beta 1 from your own `smashtv5.zip` (MAME), in your browser. It translates the program, converts the
+The builder on this page makes beta 2 from your own `smashtv5.zip` (MAME), in your browser. It translates the program, converts the
 graphics and records the music, the effects and the speech from your ROMs. Use Chrome on a computer.
 
 ## How to run

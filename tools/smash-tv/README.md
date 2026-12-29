@@ -19,4 +19,5 @@ The recorder `public/mame/stvrec` is built with `tools/mame-wasm/build.sh stvrec
 `pyodide` 314.0.8 (`pyodide.mjs`, `pyodide.asm.*`, `python_stdlib.zip`, `pyodide-lock.json`) and the numpy wheel its lock file names.
 
 After every new release of the port: `neocd_build.py`, `export.py`, `convert-test.ts`, then the browser test.
+The upload for itch.io is the same builder on a page of its own: `node tools/itch/build.mjs <dir>`, then `tools/itch/browser-test.mjs`.
 Leak check: unpack `converter.zip` first and scan the folder. Three hits are plain English ("of the Smash TV", "tion takes place"), also in Python itself.

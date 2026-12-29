@@ -84,7 +84,7 @@ async function recordSound(files: Map<string, Uint8Array>, show: (f: number) => 
 
 const recipe: Recipe = {
   id: 'smash-tv',
-  version: 'beta1',
+  version: 'beta2',
   input: {
     label: 'smashtv5.zip (rev 5.00)',
     kind: 'MAME romset',
@@ -181,7 +181,7 @@ const recipe: Recipe = {
     } finally {
       conv.close();
     }
-    ctx.log(`Done: the ${cd.CD_FOLDER} folder is in the folder you chose.`);
+    ctx.log(`Done: ${ctx.folder.name}/${cd.CD_FOLDER}.`);
     return [{ name: `${ctx.folder.name}/${cd.CD_FOLDER}`, saved: true }];
   },
 };

@@ -1,0 +1,97 @@
+---
+// The Smash TV builder as an itch.io page of its own (tools/itch/build.mjs). itch shows it in an iframe, where the browser does not open the
+// folder dialog: the disc is written into the browser's private storage instead and offered as one zip.
+import '../../../../src/styles/global.css';
+import Builder from '../../../../src/components/Builder.astro';
+import { recipes } from '../../../../src/builders';
+const id = 'smash-tv';
+const recipe = await recipes[id]();
+const faq = recipe.faq!.filter((f) => !/^(Where do I put|Are my files)/.test(f.q));
+---
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Smash TV Neo builder</title>
+    <script is:inline>
+      window.showDirectoryPicker = async () => (await navigator.storage.getDirectory()).getDirectoryHandle('Smash TV Neo', { create: true });
+    </script>
+  </head>
+  <body>
+    <main><div class="wrap">
+      <h1>Smash TV Neo: build the disc</h1>
+      <p>The disc is made here, in your browser, and ends as one download of about 770 MB.
+        If anything does not work inside the itch.io page, <a href="./index.html" target="_blank">open the builder in its own tab</a>.</p>
+      <Builder id={id} />
+      <div class="faq">
+        <h3>Questions</h3>
+        <details><summary>Where do I put what I built?</summary><p>Unpack the zip first. Then open smash.cue in MAME (neocdz), copy the folder to your
+          ODE (SD Loader, NeoSD Pro in CD mode, …), or burn smash.cue to a CD-R. The README in the folder has the details.</p></details>
+        {faq.map((f) => <details><summary>{f.q}</summary><p>{f.a}</p></details>)}
+      </div>
+    </div></main>
+    <script>
+      import { crc32 } from '../../../../src/builders/core/checksum';
+
+      const root = document.querySelector<HTMLElement>('.builder')!, status = root.querySelector<HTMLElement>('.status')!;
+      root.querySelector('.f-makes')!.textContent = 'smash.cue + smash.bin + 13 CD-audio tracks (one zip, about 770 MB)';
+      // the last visit's disc is not needed any more
+      navigator.storage?.getDirectory().then((d) => d.removeEntry('Smash TV Neo', { recursive: true })).catch(() => {});
+
+      /** a zip of the files as they are (stored), put together from references: the disc is never in memory as a whole */
+      async function zip(folder: string, files: File[]): Promise<Blob> {
+        const parts: BlobPart[] = [], directory: BlobPart[] = [];
+        let at = 0, size = 0;
+        for (const f of files) {
+          const name = new TextEncoder().encode(`${folder}/${f.name}`), crc = parseInt(crc32(new Uint8Array(await f.arrayBuffer())), 16);
+          const head = (central: boolean) => {
+            const h = new DataView(new ArrayBuffer(central ? 46 : 30)), o = central ? 6 : 4;
+            h.setUint32(0, central ? 0x02014b50 : 0x04034b50, true);
+            if (central) h.setUint16(4, 20, true);
+            h.setUint16(o, 20, true);
+            h.setUint16(o + 8, 0x5d9d, true);                          // date: 2026-12-29
+            h.setUint32(o + 10, crc, true);
+            h.setUint32(o + 14, f.size, true);
+            h.setUint32(o + 18, f.size, true);
+            h.setUint16(o + 22, name.length, true);
+            if (central) h.setUint32(42, at, true);
+            return h.buffer;
+          };
+          parts.push(head(false), name, f);
+          directory.push(head(true), name);
+          at += 30 + name.length + f.size;
+          size += 46 + name.length;
+        }
+        const end = new DataView(new ArrayBuffer(22));
+        end.setUint32(0, 0x06054b50, true);
+        end.setUint16(8, files.length, true);
+        end.setUint16(10, files.length, true);
+        end.setUint32(12, size, true);
+        end.setUint32(16, at, true);
+        return new Blob([...parts, ...directory, end.buffer], { type: 'application/zip' });
+      }
+
+      root.addEventListener('built', async () => {
+        const outputs = root.querySelector<HTMLElement>('.outputs')!;
+        outputs.replaceChildren();
+        status.textContent = 'Packing the download…';
+        try {
+          const dir = await (await (window as any).showDirectoryPicker()).getDirectoryHandle('SmashTV_NeoGeoCD');
+          const files: File[] = [];
+          for await (const h of dir.values()) files.push(await h.getFile());
+          files.sort((a, b) => (a.name < b.name ? -1 : 1));
+          const a = document.createElement('a');
+          a.href = URL.createObjectURL(await zip('SmashTV_NeoGeoCD', files));
+          a.download = 'SmashTV_NeoGeoCD.zip';
+          a.textContent = `⬇ ${a.download}`;
+          outputs.append(a);
+          status.textContent = 'Done. Click the download and wait until it has finished before you close this page.';
+        } catch (e) {
+          status.textContent = `Could not pack the disc: ${(e as Error).message}`;
+          status.className = 'status err';
+        }
+      });
+    </script>
+  </body>
+</html>

@@ -213,6 +213,7 @@ const href = (src: string) => (/^https?:/.test(src) ? src : import.meta.env.BASE
         }
         setStatus('Done.');
         bar.value = 1;
+        root.dispatchEvent(new CustomEvent('built'));      // the itch.io page (tools/itch) makes a zip of the saved folder
         // one tick per finished build, counted as a download (GoatCounter, if the site has it)
         (window as any).goatcounter?.count?.({ path: buildsPath(id), title: `Build ${id}`, event: true });
       } catch (err) {
