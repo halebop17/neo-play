@@ -4,10 +4,11 @@ cps1rec.js / cps1rec.wasm: the same, with only the Capcom CPS-1 driver (src/mame
 pdxrec.js / pdxrec.wasm: the same, with only the Konami Parodius driver (src/mame/konami/parodius.cpp).
 stvrec.js / stvrec.wasm: the same, with only the Williams / Midway Y unit driver (src/mame/williams/midyunit.cpp).
 s18rec.js / s18rec.wasm: the same, with only the Sega System 18 driver (src/mame/sega/segas18.cpp).
+lkrec.js / lkrec.wasm: the same, with only the Metro / Imagetek driver (src/mame/metro/metro.cpp).
 MAME is free software, licensed under the GNU General Public License, version 2 or later.
 
 Source: MAME's tag mame0289 (https://github.com/mamedev/mame/tree/mame0289), with the patch and build script in
 https://github.com/halebop17/neo-play/tree/main/tools/mame-wasm (mame0289-batch.patch, build.sh).
 
-record-worker.js runs it in a Web Worker. fz_sndcap.lua (the recording script) is from the Fantasy Zone port; bb_sndcap.lua from the Neo Bobble port; gng_sndcap.lua from the Ghouls'n Ghosts port; pdx_sndcap.lua from the Parodius port; stv_sndcap.lua from the Smash TV port; sdn_sndcap.lua from the Shadow Dancer port.
+record-worker.js runs it in a Web Worker. fz_sndcap.lua (the recording script) is from the Fantasy Zone port; bb_sndcap.lua from the Neo Bobble port; gng_sndcap.lua from the Ghouls'n Ghosts port; pdx_sndcap.lua from the Parodius port; stv_sndcap.lua from the Smash TV port; sdn_sndcap.lua from the Shadow Dancer port; lk_sndcap.lua from the Lady Killer port.
 No ROM data is in this folder: the builders record from the player's own files (romset, disk image, BIOS), in the player's browser.

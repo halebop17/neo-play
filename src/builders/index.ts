@@ -10,4 +10,5 @@ export const recipes: Record<string, () => Promise<Recipe>> = {
   'smash-tv': () => import('./smash-tv/recipe').then((m) => m.default),
   'shadow-dancer': () => import('./shadow-dancer/recipe').then((m) => m.default),
   'parodius': () => import('./parodius/recipe').then((m) => m.default),
+  'lady-killer': () => import('./lady-killer/recipe').then((m) => m.default),
 };
