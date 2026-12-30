@@ -65,7 +65,7 @@ function sw(px: Uint8Array): Uint8Array {
 }
 
 /** 256 pixels (16 wide) -> 128 bytes of the .spr format, at out[o] */
-function encodeSpr(px: Uint8Array, out: Uint8Array, o: number): void {
+export function encodeSpr(px: Uint8Array, out: Uint8Array, o: number): void {
   for (const base of [8, 136, 0, 128]) {                 // blocks: top right, bottom right, top left, bottom left
     for (let y = 0; y < 8; y++) {
       let p0 = 0, p1 = 0, p2 = 0, p3 = 0;
@@ -79,7 +79,7 @@ function encodeSpr(px: Uint8Array, out: Uint8Array, o: number): void {
 }
 
 /** 64 pixels (8 wide) -> 32 bytes of the S-ROM format */
-function encodeFix(px: Uint8Array): Uint8Array {
+export function encodeFix(px: Uint8Array): Uint8Array {
   const out = new Uint8Array(32);
   let o = 0;
   for (const [xa, xb] of [[4, 5], [6, 7], [0, 1], [2, 3]]) for (let y = 0; y < 8; y++) out[o++] = (px[y * 8 + xb] << 4) | px[y * 8 + xa];

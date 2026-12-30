@@ -19,6 +19,7 @@ program in MAME, exactly as the release tools do with `mame -wavwrite` on the de
 | Ghouls'n Ghosts | `cps1rec` | `src/mame/capcom/cps1.cpp` | the recordings are the same from run to run (here and in the browser); compared with the desktop MAME captures of the release: same loudness and envelope, ~10 ms timing offset and small waveform differences (sub-frame timing of the command). The set's PAL files can be blank stand-ins |
 | Parodius | `pdxrec` | `src/mame/konami/parodius.cpp` | the same from run to run; against the desktop captures of the beta1 release: 123 of 140 recordings identical, the rest differ by 1 LSB in a few hundred samples (float rounding). The release mixes both channels (the music is stereo) |
 | Smash TV | `stvrec` | `src/mame/williams/midyunit.cpp` | `smashtv5`, about 20x real time; the script halts the main CPU, so only the sound board plays. The recordings are the same from run to run. Against the desktop captures: same chips used, same loudness; the waves differ where the board's own noise and timers run freely. Lua's `emu.wait` does not work in this build. The set's PAL files can be blank stand-ins |
+| Shadow Dancer | `s18rec` | `src/mame/sega/segas18.cpp` | `shdancer`, about 10x real time, mono. Against the desktop captures of the beta1 release: the effects have the same envelopes (correlation above 0.9999) and the same peaks within 4 % |
 | (tests) | `ngcdrec` | `src/mame/snk/neogeocd.cpp` | not on the site: runs built Neo Geo CD discs off-screen under Node (tools/neo-ghouls/ngcdrun.mjs) |
 
 ## Building a new recorder

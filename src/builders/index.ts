@@ -8,5 +8,6 @@ export const recipes: Record<string, () => Promise<Recipe>> = {
   'neo-ghouls': () => import('./neo-ghouls/recipe').then((m) => m.default),
   'monster-world-iv': () => import('./monster-world-iv/recipe').then((m) => m.default),
   'smash-tv': () => import('./smash-tv/recipe').then((m) => m.default),
+  'shadow-dancer': () => import('./shadow-dancer/recipe').then((m) => m.default),
   'parodius': () => import('./parodius/recipe').then((m) => m.default),
 };
