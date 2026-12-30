@@ -14,11 +14,8 @@ cover: images/games/lady-killer/cover.png
 screenshots:
   - images/games/lady-killer/shot-1.png
   - images/games/lady-killer/shot-5.png
-  - images/games/lady-killer/shot-6.png
-  - images/games/lady-killer/shot-7.png
   - images/games/lady-killer/shot-2.png
   - images/games/lady-killer/shot-3.png
-  - images/games/lady-killer/shot-4.png
 formats: [MAME, NeoSD, Darksoft, Neo Geo CD]
 ---
 
