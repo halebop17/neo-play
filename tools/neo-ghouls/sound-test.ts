@@ -41,5 +41,5 @@ for (const m of s.music) {
 verdict('trackend.wav', wavFile(endTrack()), info.reference.tracks['trackend.wav']);
 if (outDir) writeFileSync(`${outDir}/trackend.wav`, wavFile(endTrack()));
 console.log(`  music: ${Date.now() - t} ms`); t = Date.now();
-verdict('GNGINTRO.PCM', introPcm(s, new Uint8Array(readFileSync(`${introDir}/adpcma.bin`)), t27!), info.reference['GNGINTRO.PCM'], new Uint8Array(readFileSync(`${refDir}/GNGINTRO.PCM`)));
+verdict('GNGINTRO.PCM', introPcm(s, new Uint8Array(readFileSync(`${introDir}/adpcma.bin`)), t27!, new Uint8Array(readFileSync(`${dir}/beeps.bin`))), info.reference['GNGINTRO.PCM'], new Uint8Array(readFileSync(`${refDir}/GNGINTRO.PCM`)));
 console.log(`  jingle: ${Date.now() - t} ms`);

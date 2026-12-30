@@ -14,7 +14,7 @@ const rom = (name: string, size: number, crc: string) => ({ name, size, crc });
 
 const recipe: Recipe = {
   id: 'neo-ghouls',
-  version: '0.5.4',
+  version: '0.6.3',
   input: {
     label: 'ghouls.zip (World)',
     kind: 'MAME romset',
@@ -73,8 +73,8 @@ const recipe: Recipe = {
     const [g, snd, { makeSound }, cd, { saveFile }, { wavFile }] = await Promise.all([
       import('./graphics'), import('./sound'), import('./sound-browser'), import('./cd'), import('../core/folder'), import('../core/neocd'),
     ]);
-    const [infoBytes, patch, conv, introPrg, pal, prio, z80, intro] = await Promise.all([
-      data('gng.json'), data('prog-patch.bin'), data('conv.prg'), data('intro.prg'), data('pal.tab'), data('prio.tab'), data('z80.bin'), loadIntro(),
+    const [infoBytes, patch, conv, introPrg, pal, prio, z80, beeps, intro] = await Promise.all([
+      data('gng.json'), data('prog-patch.bin'), data('conv.prg'), data('intro.prg'), data('pal.tab'), data('prio.tab'), data('z80.bin'), data('beeps.bin'), loadIntro(),
     ]);
     const info = JSON.parse(new TextDecoder().decode(infoBytes));
     const release: Record<string, string> = info.release;
@@ -92,7 +92,8 @@ const recipe: Recipe = {
     disc.set('GNGFMAP.PRG', fmap);
     const spr = g.spriteTiles(reg);
     for (let b = 0; b < 3; b++) disc.set(`GNGSPR${b}.SPR`, spr.slice(b << 20, (b + 1) << 20));
-    disc.set('GNGSPR3.SPR', cd.sprBank3(spr.subarray(3 << 20), g.variantTiles(reg, info.variants), intro, info.intro_tile));
+    disc.set('GNGSPR3.SPR', cd.sprBank3(spr.subarray(3 << 20), g.variantTiles(reg, info.variants), g.blockTiles(reg, info.rain), intro,
+      g.blockTiles(reg, info.fire), info));
     disc.set('GNGCONV.PRG', conv);
     disc.set('GNGINTRO.PRG', introPrg);
     disc.set('GNGPAL.PRG', pal);
@@ -111,7 +112,7 @@ const recipe: Recipe = {
     const out = await makeSound(plan, files, ctx, 0.03, 0.94, (name, wav) => saveFile(cdDir, name, wav));
     await saveFile(cdDir, 'trackend.wav', wavFile(snd.endTrack()));
     disc.set('GNGPCM.PCM', snd.makePcm(out.effects, z80));
-    disc.set('GNGINTRO.PCM', snd.introPcm(plan, intro.adpcm, out.track27));
+    disc.set('GNGINTRO.PCM', snd.introPcm(plan, intro.adpcm, out.track27, beeps));
 
     // 3. the disc
     ctx.progress(0.95, 'Writing the Neo Geo CD disc…');

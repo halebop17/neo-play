@@ -6,7 +6,7 @@ Hosted (our own code and numbers only; the game's data comes from the player's g
                   patches. Records: u32 offset, u16 length, bytes; ends with offset 0xFFFFFFFF
   conv.prg        GNGCONV.PRG (the vblank converter), intro.prg GNGINTRO.PRG (intro player + script), pal.tab GNGPAL.PRG (colour table,
                   from measurements of the Neo's levels), prio.tab GNGPRIO.PRG (tile numbers), z80.bin GNGZ80.Z80 (the port's driver + its table
-                  of sample addresses and levels)
+                  of sample addresses and levels), beeps.bin (invincibility on / off: the last two samples of GNGINTRO.PCM, tones made by neocd_build.py)
   gng.json        numbers: disc layout, the front-layer tile variants (scroll2 code, pen mask), the sound plan, the checksums for the tests
 Not hosted: GNGFIX.FIX, GNGFMAP.PRG, GNGSPR0-3.SPR (graphics.ts makes them from the ROM), GNGPCM.PCM and the CD tracks (sound.ts, from
 MAME recordings of the player's ROM), GNGINTRO.PCM (the shared intro sample + the credit jingle, recorded).
@@ -99,7 +99,12 @@ variants = [[var[n][0], var[n][1]] for n in range(FIRST, FIRST + nvar)]
 print(f"front-layer variants: {nvar} (tiles {FIRST}..{FIRST + nvar - 1})")
 INTRO_TILE = 0x6100
 intro_c1 = open(os.path.join(NEOPLAY, "public", "data", "intro", "c1.bin"), "rb").read()
-assert len(spr3) == (INTRO_TILE - 0x6000) * 128 + 2 * len(intro_c1)
+# the rain and Stage 2's ground fire as sprite tiles (neocd_build.py): 2 x 2 fix tiles each, made from these scroll1 units
+RAIN_TILE, FIRE_TILE = 0x60E0, 0x6400
+rain = [0x2200 + 32 * h + 2 * q for h in range(2) for q in range(8)]
+fire = [base + 32 * r + 2 * q for base, rows in ((0x2280, 4), (0x2500, 4), (0x26E0, 1)) for r in range(rows) for q in range(8)]
+assert FIRST + nvar <= RAIN_TILE and RAIN_TILE + len(rain) <= INTRO_TILE and (INTRO_TILE - 0x6000) * 128 + 2 * len(intro_c1) <= (FIRE_TILE - 0x6000) * 128
+assert len(spr3) == (FIRE_TILE - 0x6000 + len(fire) + 1) * 128   # + a blank tile
 
 # ---------------------------------------------------------------- sound: recordings with the browser's MAME
 LUA = os.path.join(NEOPLAY, "public", "mame", "gng_sndcap.lua")
@@ -279,17 +284,30 @@ for m in plan_mu:
     if m["track"] in (28, 30): open(os.path.join(REF, f"track{m['track']}.wav"), "wb").write(wavbytes(st))   # to listen to
 ref_tracks["trackend.wav"] = sha(wavbytes(np.zeros((2 * 44100, 2), "<i2")))
 
-# ---- the credit jingle in PCM bank 1 after the intro's sample (neocd_build.py): track 27 as ADPCM-A, FFT-resampled (scipy.signal.resample here
-# and in the browser; the release used a plain rfft cut), peak -2 dB
+# ---- the credit jingle in PCM bank 1 after the intro's sample (neocd_build.py): track 27 from 5 ms before its onset, as ADPCM-A, through a soft
+# limiter, peak -2 dB; as long as the release's, so that the driver's table fits. FFT-resampled (scipy.signal.resample here and in the browser;
+# the release used a plain rfft cut). After it the release's two beeps (our own tones), as they are.
 intro_a = open(os.path.join(NEOPLAY, "public", "data", "intro", "adpcma.bin"), "rb").read()
-y = jingle_src[:, 0].astype(np.float64) / 32768          # both channels are the same
-nj = int(round(len(y) * 18518.5 / 44100))
+entry = lambda i: struct.unpack("<BHH", z80[0x600 + 8 * i:0x605 + 8 * i])                  # driver commands 0x10, 0x12-0x14: (type, first block, last block)
+BANK1 = 0x800
+assert entry(0) == (1, BANK1, BANK1 + len(intro_a) // 256 - 1)
+assert entry(1)[:2] == (1, entry(0)[2] + 1) and entry(2)[:2] == (1, entry(1)[2] + 1) and entry(3)[:2] == (1, entry(2)[2] + 1)
+beeps = files["GNGINTRO.PCM"][(entry(2)[1] - BANK1) * 256:]
+assert len(beeps) == (entry(3)[2] - entry(2)[1] + 1) * 256
+open(os.path.join(out, "beeps.bin"), "wb").write(beeps)
+al = album_of(27) / 32768
+trim = max(0, int(np.argmax(np.abs(al) > 10 ** (-50 / 20))) - 44100 // 200)
+nj = int(round((len(al) - trim) * 18518.5 / 44100))
+y = jingle_src[trim:, 0].astype(np.float64) / 32768      # both channels are the same
+on = int(np.argmax(np.abs(y) > 10 ** (-50 / 20)))
+print(f"jingle: from {trim / 44100:.3f} s, the recording's onset {on / 44.1:.1f} ms later, {nj / 18518.5:.2f} s")
 y = resample(y, nj)
-y = y / np.abs(y).max() * 10 ** (-2 / 20)
+y = np.tanh(3 * y / np.abs(y).max()) / np.tanh(3) * 10 ** (-2 / 20)
 q = np.round(y * 32767)
 nib = adpcmtool.ym2610_adpcma().encode_s16([int(v) for v in q] + [0] * (-nj % 512))
 jingle = bytes((nib[i] << 4) | nib[i + 1] for i in range(0, len(nib), 2))
-ipcm = intro_a + jingle
+assert len(jingle) == (entry(1)[2] - entry(1)[1] + 1) * 256
+ipcm = intro_a + jingle + beeps
 assert len(ipcm) == len(files["GNGINTRO.PCM"]) and ipcm[:len(intro_a)] == files["GNGINTRO.PCM"][:len(intro_a)]
 open(os.path.join(REF, "GNGINTRO.PCM"), "wb").write(ipcm)
 
@@ -298,9 +316,9 @@ info = {
     "release": {nm: sha(files[nm]) for nm in order},
     "release_tracks": {f: sha(open(os.path.join(build, f), "rb").read()) for f in sorted(os.listdir(build)) if f.endswith(".wav")},
     "order": order, "ipl": ipl, "cue": cue,
-    "variants": variants, "intro_tile": INTRO_TILE,
+    "variants": variants, "intro_tile": INTRO_TILE, "rain_tile": RAIN_TILE, "rain": rain, "fire_tile": FIRE_TILE, "fire": fire,
     "sound": {"cmd_frame": CMD_FRAME, "rec_end": REC_END, "a48": A48, "rate_a": RATE_A, "effects": plan_fx, "music": plan_mu, "fade_win": WIN,
-              "jingle_len": nj},
+              "jingle_at": trim, "jingle_len": nj},
     "reference": {"GNGPCM.PCM": sha(bytes(pcm)), "GNGINTRO.PCM": sha(ipcm), "tracks": ref_tracks},
 }
 json.dump(info, open(os.path.join(out, "gng.json"), "w"), indent=1)

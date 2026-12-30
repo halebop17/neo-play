@@ -3,7 +3,7 @@
 //   effects: one recording per sound (command at frame 150): resampled to the ADPCM-A rate, cut where the release's cut is, faded as
 //            neo-ghouls recomp/tools/sfx_pack.py fades it, at the release's level -> GNGPCM.PCM (the release's layout: the driver's table fits)
 //   music:   one recording per CD track, cut to the album track's length, at its loudness, with its fade (looping tunes), 10 s of silence after
-//   jingle:  the credit jingle (track 27) as an ADPCM-A sample after the intro's (GNGINTRO.PCM)
+//   jingle:  the credit jingle (track 27) as an ADPCM-A sample after the intro's, then the port's two beeps (GNGINTRO.PCM)
 // The recordings are 48 kHz mono (MAME's -wavwrite of the ghouls set). The arithmetic follows export.py step by step (numpy / scipy).
 import { encodeAdpcmA } from '../core/adpcm';
 import { resampleFFT, resamplePoly, toInt16 } from '../core/resample';
@@ -16,6 +16,8 @@ export interface SoundPlan {
   a48: number;
   rate_a: number;
   fade_win: number;
+  /** the credit jingle's start in track 27 (44.1 kHz samples) and its length as ADPCM-A */
+  jingle_at: number;
   jingle_len: number;
   effects: EffectPlan[];
   music: MusicPlan[];
@@ -114,19 +116,20 @@ export function withSilence(st: Int16Array): Int16Array {
 /** trackend.wav: 2 s of silence after the last music track */
 export const endTrack = () => new Int16Array(2 * 2 * 44100);
 
-/** GNGINTRO.PCM: the intro's sample, then the credit jingle (track 27, its left channel) as ADPCM-A, FFT-resampled, peak -2 dB */
-export function introPcm(s: SoundPlan, intro: Uint8Array, track27: Int16Array): Uint8Array {
-  const n = track27.length >> 1;
+/** GNGINTRO.PCM: the intro's sample; the credit jingle (track 27 from jingle_at, its left channel) as ADPCM-A, FFT-resampled, through a soft
+ *  limiter, peak -2 dB; the invincibility beeps (beeps.bin) */
+export function introPcm(s: SoundPlan, intro: Uint8Array, track27: Int16Array, beeps: Uint8Array): Uint8Array {
+  const n = (track27.length >> 1) - s.jingle_at;
   const y = new Float64Array(n);
-  for (let i = 0; i < n; i++) y[i] = track27[2 * i] / 32768;
+  for (let i = 0; i < n; i++) y[i] = track27[2 * (s.jingle_at + i)] / 32768;
   const r = resampleFFT(y, s.jingle_len);
   let peak = 0;
   for (const a of r) peak = Math.max(peak, Math.abs(a));
   const K = 0.7943282347242815;                            // 10 ** (-2 / 20), as Python has it
   const q = new Float64Array(r.length);
-  for (let i = 0; i < r.length; i++) q[i] = ((r[i] / peak) * K) * 32767;
+  for (let i = 0; i < r.length; i++) q[i] = ((Math.tanh((3 * r[i]) / peak) / Math.tanh(3)) * K) * 32767;
   const j = encodeAdpcmA(toInt16(q));
-  const out = new Uint8Array(intro.length + j.length);
-  out.set(intro); out.set(j, intro.length);
+  const out = new Uint8Array(intro.length + j.length + beeps.length);
+  out.set(intro); out.set(j, intro.length); out.set(beeps, intro.length + j.length);
   return out;
 }

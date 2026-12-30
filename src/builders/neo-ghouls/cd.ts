@@ -11,13 +11,20 @@ function sprOf(c1: Uint8Array, c2: Uint8Array): Uint8Array {
   return t;
 }
 
-/** GNGSPR3.SPR: bank 3's own tiles (scroll3 code 0, the blank tile), the front-layer variants, then the intro's tiles from introTile */
-export function sprBank3(own: Uint8Array, variants: Uint8Array, intro: { c1: Uint8Array; c2: Uint8Array }, introTile: number): Uint8Array {
-  const it = sprOf(intro.c1, intro.c2);
-  const base = (introTile - 0x6000) * 128;
-  if (own.length + variants.length > base) throw new Error('sprite bank 3: the tiles reach the intro\'s');
-  const out = new Uint8Array(base + it.length);
-  out.set(own); out.set(variants, own.length); out.set(it, base);
+/** GNGSPR3.SPR: bank 3's own tiles (scroll3 code 0, the blank tile) and the front-layer variants, then the rain's, the intro's and the
+ *  fire's tiles at their places (gng.json), and a blank tile */
+export function sprBank3(own: Uint8Array, variants: Uint8Array, rain: Uint8Array, intro: { c1: Uint8Array; c2: Uint8Array }, fire: Uint8Array,
+  at: { rain_tile: number; intro_tile: number; fire_tile: number }): Uint8Array {
+  const out = new Uint8Array((at.fire_tile - 0x6000 + 1) * 128 + fire.length);
+  let end = 0;
+  const put = (d: Uint8Array, o: number) => {
+    if (o < end) throw new Error('sprite bank 3: tiles overlap');
+    out.set(d, o); end = o + d.length;
+  };
+  put(own, 0); put(variants, own.length);
+  put(rain, (at.rain_tile - 0x6000) * 128);
+  put(sprOf(intro.c1, intro.c2), (at.intro_tile - 0x6000) * 128);
+  put(fire, (at.fire_tile - 0x6000) * 128);
   return out;
 }
 
@@ -51,10 +58,15 @@ HOW TO RUN
 CONTROLS (Neo Geo CD pad)
   D-pad = move      A = attack      B = jump
   SELECT = insert coin      START = start
+  C = pause / go on (during the game)
+  C, then D = reset: back to the title screen
+  D = invincibility on / off (during the game; rising beep = on, falling beep = off). Pits, water and the timer still kill.
+  D = choose the starting stage (title screen, after a coin; shown on screen)
   Two players: pad 2 works the same way (untested).
 
 KNOWN ISSUES
-  * Slight slowdowns can still happen in very busy scenes (for example the Stage 1 rain and the start of Stage 3).
+  * Very busy scenes show fewer pictures per second (about 30 to 50 instead of 59); the game keeps its speed.
+  * Stage 2, burning part: the score line and the TIME box are cut off at the left and right edges.
   * The Neo screen is 320 pixels wide, the arcade's 384: the HUD is squeezed inward and a few text screens are shrunk.
   * Some sound effects the game was never seen to use are shortened (512 KB sample memory); music loops restart from the beginning of the track with a short gap.
   * HUD digits and colour changes (fades) can appear a frame or more late; the top ~24 rows of the picture can show last frame's sprites for a frame.

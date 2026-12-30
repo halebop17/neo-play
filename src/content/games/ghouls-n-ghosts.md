@@ -4,7 +4,7 @@ blurb: Capcom's 1988 arcade classic, with the original arcade program running on
 platform: Neo Geo CD
 source: Capcom CPS-1 arcade (MAME set ghouls)
 genre: Platformer
-status: "0.5.4"
+status: "0.6.3"
 order: 3
 origin: Capcom CPS-1
 released: true
@@ -31,20 +31,21 @@ Enemies, stages and timing are the arcade's.
 - All five stages, the loop and the final fight
 - The arcade music as CD audio, and the arcade sound effects
 - 1 or 2 players, on standard Neo Geo CD pads
+- Pause, reset, stage select and an invincibility cheat
 
 ## Status
 
-- Tested in MAME (`neocdz`). Earlier betas start and play on real Neo Geo CD consoles (SD Loader and NeoSD).
+- Earlier versions start and play on real Neo Geo CD consoles (SD Loader and NeoSD). What is new in 0.6.3 has been tested in MAME
+  (`neocdz`) only.
 - Stages 1 to 3 have been played on the Neo Geo CD build. Stages 4 and 5, the loop, the final fight and the ending
   were checked against the arcade picture by picture, but nobody has played them through yet.
-- The crashes found on real consoles so far are fixed. The Stage 1 slope fix is confirmed on a console; the Stage 1 ladder fix (0.5.1)
-  in the emulator only.
-- Since 0.5: a short "halebop presents" intro (skippable), the whole intro song, the intro demon drawn right, the credit jingle
-  plays over the music, and smaller picture fixes.
+- The crashes found on real consoles so far are fixed.
+- Since 0.5.4: pause, reset, stage select and invincibility; the heavy slowdown in the Stage 1 rain is gone and Stages 2 to 4 keep their
+  speed; the flames in Stage 2 no longer cover Arthur, the chest and the boss's life bar.
 
 ## Build it yourself
 
-The builder on this page makes 0.5.4 from your own `ghouls.zip` (MAME, World set), in your browser. The game, graphics and intro are
+The builder on this page makes 0.6.3 from your own `ghouls.zip` (MAME, World set), in your browser. The game, graphics and intro are
 identical to the release. The music and sound effects are recorded from your ROM, with the same track lengths, loudness and fade-outs.
 
 ## How to run
@@ -58,11 +59,16 @@ identical to the release. The music and sound effects are recorded from your ROM
 
 D-pad: move · A: attack · B: jump · SELECT: insert coin · START: start
 
+- C: pause, and C again to go on. While paused, D goes back to the title screen.
+- D during the game: invincibility on (rising beep) or off (falling beep). Pits, water and the timer still kill.
+- D on the title screen, after inserting a coin: choose the starting stage, then press START.
+
 Pad 2 works the same way (untested).
 
 ## Known issues
 
-- Slight slowdown in very busy scenes, such as the Stage 1 rain and the start of Stage 3.
+- Very busy scenes show fewer pictures per second (about 30 to 50 instead of 59). The game keeps its speed.
+- In the burning part of Stage 2, the score line and the TIME box are cut off at the left and right edges.
 - The Neo Geo screen is narrower than the arcade's, so the score bar is squeezed in and a few text screens are shrunk.
 - Music loops restart with a short gap. A few rarely used effects are shortened.
 - High scores are not saved. Game over, continue and the second loop have not been tested.

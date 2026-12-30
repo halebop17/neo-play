@@ -4,7 +4,7 @@
 //   node gfx-test.mjs <rom dir> <public/data/neo-ghouls> <public/data/intro>
 import { readFileSync, readdirSync } from 'node:fs';
 import { createHash } from 'node:crypto';
-import { fixTiles, loadRegion, makeProg, spriteTiles, variantTiles } from '../../src/builders/neo-ghouls/graphics';
+import { blockTiles, fixTiles, loadRegion, makeProg, spriteTiles, variantTiles } from '../../src/builders/neo-ghouls/graphics';
 import { sprBank3 } from '../../src/builders/neo-ghouls/cd';
 
 const [romDir, dir, introDir] = process.argv.slice(2);
@@ -26,4 +26,4 @@ const spr = spriteTiles(reg); lap('sprites');
 for (let b = 0; b < 3; b++) check(`GNGSPR${b}.SPR`, spr.subarray(b << 20, (b + 1) << 20));
 const vt = variantTiles(reg, info.variants); lap('variants');
 const intro = { c1: new Uint8Array(readFileSync(`${introDir}/c1.bin`)), c2: new Uint8Array(readFileSync(`${introDir}/c2.bin`)) };
-check('GNGSPR3.SPR', sprBank3(spr.subarray(3 << 20), vt, intro, info.intro_tile));
+check('GNGSPR3.SPR', sprBank3(spr.subarray(3 << 20), vt, blockTiles(reg, info.rain), intro, blockTiles(reg, info.fire), info));

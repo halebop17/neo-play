@@ -120,6 +120,20 @@ export function variantTiles(reg: Uint8Array, variants: [number, number][]): Uin
   return out;
 }
 
+/** the rain and Stage 2's ground fire as sprite tiles (neocd_build.py): each of the scroll1 units u, u+1, u+16, u+17 (left half, right half) */
+export function blockTiles(reg: Uint8Array, units: number[]): Uint8Array {
+  const out = new Uint8Array(units.length * 128);
+  units.forEach((u, t) => {
+    const px = new Uint8Array(256);
+    for (let j = 0; j < 2; j++) for (let i = 0; i < 2; i++) {
+      const c = sw(decode8(reg, bankMap('scroll1', u + 16 * j + i), i));
+      for (let y = 0; y < 8; y++) px.set(c.subarray(y * 8, y * 8 + 8), (j * 8 + y) * 16 + i * 8);
+    }
+    encodeSpr(px, out, 128 * t);
+  });
+  return out;
+}
+
 const key = (b: Uint8Array) => String.fromCharCode(...b);
 
 /** GNGFIX.FIX (4096 tiles) and GNGFMAP.TAB (8192 big-endian words: fix tile for scroll1 unit/half, unmirrored then mirrored) */
