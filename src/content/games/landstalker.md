@@ -5,6 +5,7 @@ platform: Neo Geo (AES / MVS)
 source: Sega Mega Drive, 1993 (US version)
 genre: Action adventure
 status: beta1
+statusDate: 2026-12-25
 order: 7
 origin: Mega Drive
 released: true

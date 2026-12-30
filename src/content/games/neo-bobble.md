@@ -5,6 +5,7 @@ platform: Neo Geo CD
 source: Sharp X68000 (Dempa, 1989), disk image
 genre: Platform / puzzle
 status: "0.5"
+statusDate: 2026-12-13
 order: 2
 original: Bubble Bobble
 origin: Sharp X68000

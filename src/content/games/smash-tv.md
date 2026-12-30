@@ -5,6 +5,7 @@ platform: Neo Geo CD
 source: Williams arcade, 1990 (MAME set smashtv5)
 genre: Arena shooter
 status: beta2
+statusDate: 2026-12-29
 order: 7
 origin: Williams arcade
 released: true

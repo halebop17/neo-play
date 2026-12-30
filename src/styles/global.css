@@ -39,8 +39,6 @@ pre code { background: none; padding: 0; }
 .logo:hover .logo-mark { fill: #00a2e4; }
 .logo-sep { width: 1px; height: 18px; background: var(--line); }
 .logo-text span { color: var(--accent); }
-.intro-logo { display: block; background: none; border: 0; padding: 0; margin: 0 0 1.25rem; cursor: pointer; }
-.intro-logo canvas { display: block; width: 320px; max-width: 100%; height: auto; image-rendering: pixelated; }
 .site-header nav { display: flex; gap: 1.1rem; order: -1; margin-right: auto; }   /* menu on the left, the logo on the right */
 .site-header nav a { color: var(--muted); }
 .site-header nav a[aria-current='page'], .site-header nav a:hover { color: var(--text); text-decoration: none; }
@@ -105,11 +103,6 @@ main { padding: 2.5rem 0 4rem; }
 .step-n { display: inline-grid; place-items: center; width: 1.9rem; height: 1.9rem; border-radius: 50%; background: #1f1c10; border: 1px solid #5a4a10; color: var(--accent); font-family: var(--mono); font-weight: 700; }
 
 /* post list */
-.posts { list-style: none; padding: 0; margin: 0; }
-.posts li { padding: 1rem 0; border-bottom: 1px solid var(--line); }
-.posts li:last-child { border-bottom: 0; }
-.posts h3 { margin: .2rem 0 .3rem; font-size: 1.1rem; }
-.posts p { margin: 0; color: var(--muted); }
 
 /* game page */
 .game-hero { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.1fr); gap: 2rem; align-items: center; margin-bottom: 1.5rem; }
@@ -195,7 +188,6 @@ main { padding: 2.5rem 0 4rem; }
 .faq summary::after { content: '+'; color: var(--accent); font-weight: 400; }
 .faq details[open] summary::after { content: '−'; }
 .faq details p { margin: 0; padding: 0 1rem .85rem; color: var(--muted); font-size: .92rem; }
-.posts .release { margin-left: .6rem; font-size: .72rem; font-family: var(--mono); font-weight: 400; vertical-align: middle; color: var(--accent); border: 1px solid var(--accent); border-radius: 99px; padding: .1rem .5rem; white-space: nowrap; }
 
 /* game grid: two groups, filters, retro cards */
 .game-grid [hidden] { display: none !important; }

@@ -1,5 +1,4 @@
-// The "halebop" pixel lettering from the release intro (design/intro/), shared by
-// the still logo in the header and the animated one on the home page.
+// The "halebop" pixel lettering from the release intro (design/intro/), for the logo in the header.
 
 const E10 = '..........';
 const ASC = '##........';
@@ -28,24 +27,6 @@ export const LX: number[] = [];
 { let x = 0; for (const g of GLYPHS) { LX.push(x); x += g[0].length + GAP; } }
 /** Width of the word in glyph pixels (its height is 16). */
 export const WW = LX[LX.length - 1] + GLYPHS[GLYPHS.length - 1][0].length;
-
-/** "PRESENTS" in 5x7 capitals. */
-export const SUB = 'PRESENTS';
-export const SMALL: Record<string, string[]> = {
-  P: ['####.', '#...#', '#...#', '####.', '#....', '#....', '#....'],
-  R: ['####.', '#...#', '#...#', '####.', '#.#..', '#..#.', '#...#'],
-  E: ['#####', '#....', '#....', '####.', '#....', '#....', '#####'],
-  S: ['.####', '#....', '#....', '.###.', '....#', '....#', '####.'],
-  N: ['#...#', '##..#', '#.#.#', '#..##', '#...#', '#...#', '#...#'],
-  T: ['#####', '..#..', '..#..', '..#..', '..#..', '..#..', '..#..'],
-};
-
-export const COLORS = {
-  white: '#eef0f5',
-  blue: '#00a2e4',   // Neo Geo logo blue
-  yellow: '#fcc314', // Neo Geo logo yellow
-  copper: ['#002a40', '#005d8c', '#00a2e4', '#4dc0ef', '#a6e0f7', '#ffffff', '#a6e0f7', '#4dc0ef', '#00a2e4', '#005d8c'],
-};
 
 /** The word as runs of ink per row (x, y, width), for a small SVG. */
 export function wordRuns(): { x: number; y: number; w: number }[] {

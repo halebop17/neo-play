@@ -5,6 +5,7 @@ platform: Neo Geo (AES / MVS / CD)
 source: Sega System 16A arcade (MAME set fantzone)
 genre: Shoot 'em up
 status: "1.0.1"
+statusDate: 2026-12-13
 order: 1
 origin: Sega System 16A
 released: true

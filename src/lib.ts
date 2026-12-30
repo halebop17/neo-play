@@ -5,10 +5,6 @@ export async function allGames() {
   return (await getCollection('games')).sort((a, b) => a.data.order - b.data.order);
 }
 
-export async function allPosts() {
-  return (await getCollection('devlog')).sort((a, b) => b.data.date.valueOf() - a.data.date.valueOf());
-}
-
 type GameData = { platform: string };
 /** Which Neo Geo systems a game runs on, read from its platform line. */
 export function systemsOf(d: GameData) {
@@ -41,7 +37,6 @@ export type TrackerRow = {
 
 /** All tracker rows, ours included, sorted by name. */
 export async function trackerRows(): Promise<TrackerRow[]> {
-  const posts = await allPosts();
   // only games people can get now: with a builder or a download
   const own: TrackerRow[] = (await allGames()).filter((g) => g.data.builder || g.data.itch).map((g) => ({
     id: g.id,
@@ -56,7 +51,7 @@ export async function trackerRows(): Promise<TrackerRow[]> {
     author: SITE.author,
     own: true,
     version: g.data.status,
-    versionDate: posts.find((p) => p.data.game?.id === g.id && p.data.version === g.data.status)?.data.date,
+    versionDate: g.data.statusDate,
   }));
   const others: TrackerRow[] = (await getCollection('projects')).map((p) => ({
     id: p.id,

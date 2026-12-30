@@ -1,4 +1,4 @@
-import { defineCollection, reference } from 'astro:content';
+import { defineCollection } from 'astro:content';
 import { file, glob } from 'astro/loaders';
 import { z } from 'astro/zod';
 
@@ -11,6 +11,7 @@ const games = defineCollection({
     source: z.string(),            // what it is ported from, e.g. "Sega System 16A arcade"
     genre: z.string(),
     status: z.string(),            // e.g. "1.0", "Beta 3"
+    statusDate: z.coerce.date().optional(), // when that version came out, for the tracker: change it together with status
     order: z.number().default(100),
     cover: z.string().optional(),  // path under public/, e.g. "images/games/fantasy-zone/cover.png"
     screenshots: z.array(z.string()).default([]),
@@ -29,17 +30,6 @@ const games = defineCollection({
       views: z.number().default(0),
       downloads: z.number().default(0),
     }).default({ views: 0, downloads: 0 }),
-  }),
-});
-
-const devlog = defineCollection({
-  loader: glob({ pattern: '**/*.md', base: './src/content/devlog' }),
-  schema: z.object({
-    title: z.string(),
-    date: z.coerce.date(),
-    game: reference('games').optional(),
-    summary: z.string(),
-    version: z.string().optional(), // set on a release post: shown as a chip, and the game page's version links to it
   }),
 });
 
@@ -89,4 +79,4 @@ const projects = defineCollection({
   }),
 });
 
-export const collections = { games, devlog, projects };
+export const collections = { games, projects };

@@ -7,3 +7,6 @@ test-roms/
 
 # local test files (ROMs, builds): never commit
 work-folder/
+
+# kept on this computer only: the old devlog and about pages
+local-only/

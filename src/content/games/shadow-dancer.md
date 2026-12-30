@@ -5,6 +5,7 @@ platform: Neo Geo CD
 source: Sega System 18 arcade, 1989 (MAME set shdancer)
 genre: Action / platformer
 status: beta1
+statusDate: 2026-12-30
 order: 6
 origin: Sega System 18
 released: true

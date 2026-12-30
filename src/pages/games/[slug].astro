@@ -3,10 +3,9 @@ import { render } from 'astro:content';
 import Base from '../../layouts/Base.astro';
 import Builder from '../../components/Builder.astro';
 import Comments from '../../components/Comments.astro';
-import PostList from '../../components/PostList.astro';
 import Stats from '../../components/Stats.astro';
 import SystemIcons from '../../components/SystemIcons.astro';
-import { allGames, allPosts } from '../../lib';
+import { allGames } from '../../lib';
 import { recipes } from '../../builders';
 import { url } from '../../site';
 
@@ -16,9 +15,7 @@ export async function getStaticPaths() {
 const { game } = Astro.props;
 const d = game.data;
 const { Content } = await render(game);
-const posts = (await allPosts()).filter((p) => p.data.game?.id === game.id);
 const recipe = d.builder ? await recipes[d.builder]?.() : undefined;
-const release = posts.find((p) => p.data.version === d.status);
 ---
 <Base title={d.title} description={d.blurb}>
   <header class="game-hero" id="about">
@@ -31,7 +28,7 @@ const release = posts.find((p) => p.data.version === d.status);
         <dt>Ported from</dt><dd>{d.source}</dd>
         {d.origin && <><dt>Conversion</dt><dd class="origin">{d.origin} → {d.platform}</dd></>}
         <dt>Genre</dt><dd>{d.genre}</dd>
-        <dt>Version</dt><dd>{release ? <a href={url(`devlog/${release.id}/`)}>{d.status}</a> : d.status}</dd>
+        <dt>Version</dt><dd>{d.status}</dd>
       </dl>
       {!d.released && d.progress && (
         <div class="progress" title={`About ${d.progress.percent}% done`}>
@@ -59,7 +56,6 @@ const release = posts.find((p) => p.data.version === d.status);
       <ul>
         <li><a href="#about">About the port</a></li>
         {d.builder && <li><a href="#build">Build the game</a></li>}
-        <li><a href="#devlog">Releases and devlog</a></li>
         <li><a href="#comments">Comments and test reports</a></li>
       </ul>
       {recipe && (
@@ -86,9 +82,6 @@ const release = posts.find((p) => p.data.version === d.status);
       ) : null}
     </>
   )}
-
-  <h2 id="devlog">Releases and devlog</h2>
-  {posts.length ? <PostList posts={posts} /> : <p class="muted">No posts yet.</p>}
 
   <h2 id="comments">Comments and test reports</h2>
   <p class="muted">A free GitHub account is needed to comment. Tell us your hardware, BIOS and what happened.</p>

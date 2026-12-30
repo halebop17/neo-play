@@ -11,8 +11,6 @@ const path = Astro.url.pathname;
 const nav = [
   { href: url(), label: 'Home' },
   { href: url('tracker/'), label: 'Tracker' },
-  { href: url('devlog/'), label: 'Devlog' },
-  { href: url('about/'), label: 'About' },
 ];
 ---
 <!doctype html>
@@ -23,7 +21,6 @@ const nav = [
     <title>{fullTitle}</title>
     <meta name="description" content={description} />
     <link rel="icon" href={url('favicon.svg')} type="image/svg+xml" />
-    <link rel="alternate" type="application/rss+xml" title={`${SITE.name} devlog`} href={url('rss.xml')} />
   </head>
   <body>
     <header class="site-header">
@@ -44,7 +41,7 @@ const nav = [
     <footer class="site-footer">
       <div class="wrap">
         <span>© {new Date().getFullYear()} {SITE.author}. Unofficial fan projects; all original games belong to their owners.</span>
-        <span><a href={url('rss.xml')}>RSS</a> · <a href={SITE.itch}>itch.io</a> · <a href={SITE.github}>GitHub</a></span>
+        <span><a href={SITE.itch}>itch.io</a> · <a href={SITE.github}>GitHub</a></span>
       </div>
     </footer>
     {GOATCOUNTER && (

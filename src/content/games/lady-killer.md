@@ -5,6 +5,7 @@ platform: Neo Geo (AES / MVS / CD)
 source: Mitchell arcade, 1993 (MAME set ladykill)
 genre: Action / puzzle
 status: beta1
+statusDate: 2026-12-30
 order: 4
 origin: Metro arcade
 released: true

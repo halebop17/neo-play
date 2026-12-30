@@ -5,6 +5,7 @@ platform: Neo Geo (AES / MVS)
 source: Konami arcade, 1990 (MAME set parodius)
 genre: Shoot 'em up
 status: "0.9"
+statusDate: 2026-12-26
 order: 5
 origin: Konami arcade
 released: true

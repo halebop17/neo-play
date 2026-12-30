@@ -5,6 +5,7 @@ platform: Neo Geo CD
 source: Capcom CPS-1 arcade (MAME set ghouls)
 genre: Platformer
 status: "0.6.3"
+statusDate: 2026-12-30
 order: 3
 origin: Capcom CPS-1
 released: true

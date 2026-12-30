@@ -1,11 +1,9 @@
 ---
 import Base from '../layouts/Base.astro';
 import GameGrid from '../components/GameGrid.astro';
-import PostList from '../components/PostList.astro';
-import { allGames, allPosts, trackerRows } from '../lib';
-import { SITE, url } from '../site';
+import { allGames, trackerRows } from '../lib';
+import { url } from '../site';
 const games = await allGames();
-const posts = (await allPosts()).slice(0, 4);
 const tracker = await trackerRows();
 // highlights from the tracker, in this order (ids from src/content/projects.yaml)
 const PICKS = ['salamander-neogeo', 'in-the-hunt-neo', 'tmnt-arcade-neo', 'final-fight-teo-tormo', 'sunset-riders-neo',
@@ -23,9 +21,6 @@ const art = [
 <Base>
   <section class="hero">
     <div class="hero-text">
-      <button class="intro-logo" type="button" title="Click to play it again" aria-label="halebop: click to play the logo again">
-        <canvas width="160" height="46" data-halebop-intro></canvas>
-      </button>
       <div class="kicker">Neo Geo recompilations and ports</div>
       <h1>Classic games, running <span class="hl">natively</span> on the Neo Geo.</h1>
       <p class="lede">
@@ -96,15 +91,4 @@ const art = [
       </li>
     </ol>
   </section>
-
-  <section>
-    <h2>Latest from the devlog</h2>
-    <PostList posts={posts} />
-    <p><a href={url('devlog/')}>The whole devlog →</a> <span class="muted">·</span> <a href={url('rss.xml')}>RSS</a> <span class="muted">·</span> <a href={SITE.itch}>itch.io</a></p>
-  </section>
 </Base>
-
-<script>
-  import { mount } from '../scripts/halebop-intro';
-  document.querySelectorAll<HTMLCanvasElement>('canvas[data-halebop-intro]').forEach(mount);
-</script>
